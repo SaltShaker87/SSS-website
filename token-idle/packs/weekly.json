@@ -1,0 +1,42 @@
+{
+  "id": "weekly_2026_47",
+  "name": "This week on AI Twitter (Nov 22, 2026)",
+  "version": 1,
+  "date": "2026-11-22",
+  "authors": {
+    "thisweek": { "name": "This Week in Slop", "handle": "@this_week_in_slop", "color": "#ffe29a", "glyph": "§" }
+  },
+  "posts": [
+    { "id": "w01", "pool": "ambient", "author": "thisweek", "kind": "original", "tags": ["weekly"], "text": "This week: three new models, two new benchmarks, one new benchmark for the benchmarks." },
+    { "id": "w02", "pool": "ambient", "author": "thisweek", "kind": "original", "tags": ["weekly"], "text": "Someone shipped an agent that writes the weekly roundup. This is that roundup. Hello." },
+    { "id": "w03", "pool": "ambient", "author": "thisweek", "kind": "original", "tags": ["weekly"], "text": "Model card length is now measured in model cards." },
+    { "id": "w04", "pool": "ambient", "author": "bench", "kind": "original", "tags": ["weekly"], "text": "new leaderboard just dropped. it ranks leaderboards." }
+  ],
+  "events": [
+    {
+      "id": "model_card_monday",
+      "author": "thisweek",
+      "kind": "original",
+      "title": "Model Card Monday",
+      "text": "Every lab is publishing a model card today. Yours is currently a sticky note that says “it's good.”",
+      "random": { "cooldown": 900 },
+      "when": { "minBench": 1 },
+      "choices": [
+        {
+          "id": "write",
+          "label": "Write a real model card",
+          "preview": "Costs {cost} Slop. +5 reliability, permanent this run.",
+          "result": "Forty pages. Page 31 admits the model can't count the pages.",
+          "ops": [{ "op": "cost", "secs": 20, "min": 50 }, { "op": "reliability", "n": 5 }]
+        },
+        {
+          "id": "sticky",
+          "label": "Post the sticky note",
+          "preview": "+8 Hype. The benchmark people will have questions (next eval +50%).",
+          "result": "The sticky note goes viral. It is now a benchmark.",
+          "ops": [{ "op": "hype", "n": 8 }, { "op": "scrutiny" }]
+        }
+      ]
+    }
+  ]
+}
