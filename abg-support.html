@@ -78,7 +78,7 @@
       "name": "Where can I get ABG Trainer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ABG Trainer is available on Google Play now. The App Store version is coming soon."
+        "text": "ABG Trainer is free on Google Play for Android phones and tablets, and free in the browser. On iPhone and iPad it is on the App Store for $2.99, paid upfront, with no in-app purchases."
       }
     }
   ]
@@ -103,17 +103,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
-  /* App store badges: official artwork, never restyled or recoloured.
-     Both carry their own clear space (Google's is baked into the PNG, Apple's is
-     the padding below), so the row has no gap. Sized by width so max-width:100%
-     can't squash the aspect ratio; both land on the same 48px artwork height. */
+  /* Store badges: official artwork, never restyled, recoloured, or stretched.
+     Google's clear space is inside the PNG. Apple's minimum clear space is
+     one quarter of the badge height (12px around the 48px-tall badge), so that
+     padding is empty and the row itself has no extra gap. Width sets the size
+     so max-width:100% cannot squash the artwork. */
   .store-buttons{display:flex;gap:0;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
-  .store-badge{display:inline-block;line-height:0;text-align:center;border-radius:8px}
+  .store-badge{display:inline-block;line-height:0}
   .store-badge img{width:186px;height:auto;max-width:100%}
-  .store-badge:active{transform:translateY(1px)}
   .store-badge--apple{padding:12px}
-  .store-badge--apple img{width:145px}
-  .store-badge--apple small{display:block;line-height:1;margin-top:8px;font:600 10px var(--font-mono);letter-spacing:.5px;color:var(--muted)}
+  .store-badge--apple img{width:145px;height:auto}
   /* The support address is one long word. Let it wrap inside the button on a phone. */
   .detail-top .btn-row{width:100%;max-width:100%}
   .detail-top .btn{min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -139,7 +138,7 @@
         <div>
           <h1>ABG Trainer Support</h1>
           <p>Help for ABG Trainer, an arterial blood gas interpretation trainer for medical learners.</p>
-          <p class="dl-facts">Free · No account · The app collects no data</p>
+          <p class="dl-facts">No account · The app collects no data</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="mailto:arman@saltshakerstudio.net">Email arman@saltshakerstudio.net</a>
             <a class="btn" href="abg-detail.html">ABG app page</a>
@@ -190,16 +189,15 @@
 
         <hr class="divider">
 
-        <h2>Where to get it</h2>
-        <p>ABG Trainer is available on Google Play now. The App Store version is coming soon.</p>
+        <h2>Platforms</h2>
+        <p>ABG Trainer is free on Google Play for Android phones and tablets, and free in the browser. On iPhone and iPad it is on the App Store for $2.99, paid upfront, with no in-app purchases.</p>
         <div class="store-buttons">
+          <a class="store-badge store-badge--apple" href="https://apps.apple.com/us/app/abg-trainer/id6835484922" target="_blank" rel="noopener">
+            <img src="images/app-store-badge.svg" alt="Download ABG Trainer on the App Store" width="120" height="40">
+          </a>
           <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&amp;hl=en_US" target="_blank" rel="noopener">
             <img src="images/google-play-badge.png" alt="Get ABG on Google Play for Android" width="646" height="250">
           </a>
-          <span class="store-badge store-badge--apple" role="img" aria-label="Download on the App Store — coming soon">
-            <img src="images/app-store-badge.svg" alt="" width="120" height="40">
-            <small>COMING SOON</small>
-          </span>
         </div>
 
         <hr class="divider">
