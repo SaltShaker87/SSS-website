@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Free ABG game for arterial blood gas practice. Download on Android (Google Play) or play cases in your browser. Tutoring first, then no-hints Expert Mode.">
+<meta name="description" content="Arterial blood gas practice. Free on Android (Google Play) and in the browser. On iPhone and iPad, $2.99 on the App Store, paid upfront, no in-app purchases.">
 <link rel="canonical" href="https://www.saltshakerstudio.net/abg-detail.html">
 <link rel="describedby" href="/llms.txt" type="text/plain">
 <script type="application/ld+json">
@@ -11,14 +11,27 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "ABG: The Acid-Base Learning App",
-  "description": "Free ABG game for arterial blood gas practice. Download on Android (Google Play) or play cases in your browser. Tutoring first, then no-hints Expert Mode.",
-  "operatingSystem": "Android, Web",
+  "description": "Arterial blood gas practice. Free on Android (Google Play) and in the browser. On iPhone and iPad, $2.99 on the App Store, paid upfront, no in-app purchases.",
+  "operatingSystem": "Android, iOS, Web",
   "applicationCategory": "EducationalApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Android and web",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free on Android (Google Play) and free in the web browser.",
+      "url": "https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&hl=en_US"
+    },
+    {
+      "@type": "Offer",
+      "name": "iPhone and iPad",
+      "price": "2.99",
+      "priceCurrency": "USD",
+      "description": "App Store for iPhone and iPad. Paid upfront, no in-app purchases.",
+      "url": "https://apps.apple.com/us/app/abg-trainer/id6835484922"
+    }
+  ],
   "installUrl": "https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&hl=en_US",
   "url": "https://www.saltshakerstudio.net/abg-detail.html",
   "image": "https://www.saltshakerstudio.net/images/web/abg-logo.jpg",
@@ -35,16 +48,16 @@
   }
 }
 </script>
-<title>ABG Game: Free Arterial Blood Gas Practice</title>
-<meta property="og:title" content="ABG Game: Free Arterial Blood Gas Practice">
-<meta property="og:description" content="Free ABG game for arterial blood gas practice. Download on Android (Google Play) or play cases in your browser. Tutoring first, then no-hints Expert Mode.">
+<title>ABG Game: Arterial Blood Gas Practice</title>
+<meta property="og:title" content="ABG Game: Arterial Blood Gas Practice">
+<meta property="og:description" content="Arterial blood gas practice. Free on Android (Google Play) and in the browser. On iPhone and iPad, $2.99 on the App Store, paid upfront, no in-app purchases.">
 <meta property="og:url" content="https://www.saltshakerstudio.net/abg-detail.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Salt Shaker Studio">
 <meta property="og:image" content="https://www.saltshakerstudio.net/images/web/abg-logo.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ABG Game: Free Arterial Blood Gas Practice">
-<meta name="twitter:description" content="Free ABG game for arterial blood gas practice. Download on Android (Google Play) or play cases in your browser. Tutoring first, then no-hints Expert Mode.">
+<meta name="twitter:title" content="ABG Game: Arterial Blood Gas Practice">
+<meta name="twitter:description" content="Arterial blood gas practice. Free on Android (Google Play) and in the browser. On iPhone and iPad, $2.99 on the App Store, paid upfront, no in-app purchases.">
 <link rel="icon" href="images/web/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="images/web/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="images/web/apple-touch-icon.png">
@@ -54,17 +67,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
-  /* App store badges: official artwork, never restyled or recoloured.
-     Both carry their own clear space (Google's is baked into the PNG, Apple's is
-     the padding below), so the row has no gap. Sized by width so max-width:100%
-     can't squash the aspect ratio; both land on the same 48px artwork height. */
+  /* Store badges: official artwork, never restyled, recoloured, or stretched.
+     Google's clear space is inside the PNG. Apple's minimum clear space is
+     one quarter of the badge height (12px around the 48px-tall badge), so that
+     padding is empty and the row itself has no extra gap. Width sets the size
+     so max-width:100% cannot squash the artwork. */
   .store-buttons{display:flex;gap:0;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
-  .store-badge{display:inline-block;line-height:0;text-align:center;border-radius:8px}
+  .store-badge{display:inline-block;line-height:0}
   .store-badge img{width:186px;height:auto;max-width:100%}
-  .store-badge:active{transform:translateY(1px)}
   .store-badge--apple{padding:12px}
-  .store-badge--apple img{width:145px}
-  .store-badge--apple small{display:block;line-height:1;margin-top:8px;font:600 10px var(--font-mono);letter-spacing:.5px;color:var(--muted)}
+  .store-badge--apple img{width:145px;height:auto}
   /* Scan-to-install QR for desktop visitors; phones already have the badge link. */
   .store-qr{display:flex;align-items:center;gap:14px;margin:12px 0 0 12px}
   .store-qr img{width:132px;height:132px;padding:6px;background:#fff;border-radius:6px;image-rendering:pixelated}
@@ -90,9 +102,9 @@
         <img class="detail-logo" src="images/web/abg-logo.jpg" width="256" height="256" alt="ABG logo">
         <div>
           <span class="badge live">Playable now</span>
-          <h1>ABG Game: Free Arterial Blood Gas Practice</h1>
+          <h1>ABG Game: Arterial Blood Gas Practice</h1>
           <p>Practice arterial blood gas interpretation through interactive cases and instant feedback — from step-by-step tutoring all the way to no-hints Expert Mode.</p>
-          <p class="dl-facts">Free · Android phone or tablet (Google Play) or any web browser. iOS is not available yet.</p>
+          <p class="dl-facts">Free on Android (Google Play) and in any web browser. On iPhone and iPad, $2.99 on the App Store, paid upfront, no in-app purchases.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="/abg/">▶ Play the ABG game in your browser</a>
             <a class="btn" href="/abg-support.html">ABG support and troubleshooting</a>
@@ -105,15 +117,14 @@
 
         <!-- App store links -->
         <h2>Download</h2>
-        <p>The Google Play download requires an Android phone or tablet. This site does not list a minimum Android version. You can also <a href="/abg/">play the ABG game free in your browser</a>. Stuck on install? See <a href="/abg-support.html">ABG support and troubleshooting</a>.</p>
+        <p>The Google Play app is free and needs an Android phone or tablet. This site does not list a minimum Android version. On iPhone and iPad, ABG Trainer is on the App Store for $2.99, paid upfront, with no in-app purchases. You can also <a href="/abg/">play the ABG game free in your browser</a>. Stuck on install? See <a href="/abg-support.html">ABG support and troubleshooting</a>.</p>
         <div class="store-buttons">
+          <a class="store-badge store-badge--apple" href="https://apps.apple.com/us/app/abg-trainer/id6835484922" target="_blank" rel="noopener">
+            <img src="images/app-store-badge.svg" alt="Download ABG Trainer on the App Store" width="120" height="40">
+          </a>
           <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&amp;hl=en_US" target="_blank" rel="noopener">
             <img src="images/google-play-badge.png" alt="Get ABG on Google Play for Android" width="646" height="250">
           </a>
-          <span class="store-badge store-badge--apple" role="img" aria-label="Download on the App Store — coming soon">
-            <img src="images/app-store-badge.svg" alt="" width="120" height="40">
-            <small>COMING SOON</small>
-          </span>
         </div>
         <div class="store-qr">
           <img src="images/abg-play-qr.svg" alt="QR code linking to ABG on Google Play" width="132" height="132">
