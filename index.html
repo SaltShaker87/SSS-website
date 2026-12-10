@@ -264,12 +264,16 @@
     .opts{grid-template-columns:1fr}
     .lab-val{font-size:22px}
   }
-  /* Official App Store badge, unaltered. 40px is Apple's on-screen minimum
-     and lines up with the 38px buttons beside it. The 10px row gap is the
-     minimum clear space (one quarter of the badge height). */
+  /* Official store badges, unaltered. 40px is Apple's on-screen minimum and
+     lines up with the 38px buttons beside it. Google's PNG carries ~10px of
+     built-in clear space on each side at 154px wide (leaving a 40px inner
+     badge), matching Apple's 10px minimum clear space with no extra gap inside
+     .store-pair. Width sets the size so max-width:100% cannot squash them. */
+  .feature-card .btn-row{align-items:center}
   .store-badge{display:inline-flex;align-items:center;align-self:center;line-height:0}
-  .store-badge img{height:40px;width:auto}
-  .store-pair{display:inline-flex;align-items:center;align-self:center;gap:10px;flex-wrap:wrap;max-width:100%}
+  .store-badge--apple img{width:120px;height:auto}
+  .store-badge--google img{width:154px;height:auto}
+  .store-pair{display:inline-flex;align-items:center;align-self:center;gap:0;flex-wrap:wrap;max-width:100%}
 </style>
 </head>
 <body>
@@ -349,10 +353,12 @@
             <div class="btn-row">
               <a class="btn btn-primary" href="/abg/">▶ Play free in the browser</a>
               <span class="store-pair">
-                <a class="store-badge" href="https://apps.apple.com/us/app/abg-trainer/id6835484922" target="_blank" rel="noopener">
+                <a class="store-badge store-badge--apple" href="https://apps.apple.com/us/app/abg-trainer/id6835484922" target="_blank" rel="noopener">
                   <img src="images/app-store-badge.svg" alt="Download ABG Trainer on the App Store" width="120" height="40">
                 </a>
-                <a class="btn" href="https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&amp;hl=en_US" target="_blank" rel="noopener">Get it on Google Play for Android</a>
+                <a class="store-badge store-badge--google" href="https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&amp;hl=en_US" target="_blank" rel="noopener">
+                  <img src="images/google-play-badge.png" alt="Get ABG on Google Play for Android" width="646" height="250">
+                </a>
               </span>
               <a class="btn" href="abg-detail.html">Details</a>
             </div>
@@ -432,13 +438,13 @@
           </div>
         </article>
 
-        <!-- ABX -->
+        <!-- Empiric -->
         <article class="card" data-status="dev">
-          <div class="titlebar"><img class="t-icon" src="images/web/abx-logo.jpg" alt=""><span class="t-text">ABX.exe</span></div>
+          <div class="titlebar"><img class="t-icon" src="images/web/abx-logo.jpg" alt=""><span class="t-text">Empiric.exe</span></div>
           <div class="win-body">
             <div class="card-head">
-              <img class="card-logo" src="images/web/abx-logo.jpg" width="256" height="256" alt="ABX logo">
-              <div><span class="badge dev">In development</span><h3>ABX: The Antibiotic Teaching Game</h3></div>
+              <img class="card-logo" src="images/web/abx-logo.jpg" width="256" height="256" alt="Empiric logo">
+              <div><span class="badge dev">In development</span><h3>Empiric: The Antibiotic Teaching Game</h3></div>
             </div>
             <p>Learn antibiotic prescribing through gamified clinical scenarios. Match the right drug to the right bug. Built in Godot, with an alpha prototype in internal testing.</p>
             <div class="meter" style="--c:var(--dev)"><span>Alpha</span><span>30%</span><span class="meter-track" role="img" aria-label="Development progress: 30 percent"><i style="--p:30%"></i></span></div>
@@ -550,6 +556,18 @@ README.TXT          salt to taste</pre>
              Section text. A bold label at the start of a paragraph becomes a small heading.</p>
            </article>
            ============================================= -->
+
+          <article class="post" id="post-2026-12-10">
+            <time datetime="2026-12-10">Dec 10, 2026</time>
+            <h3>TOKEN.IDLE Is Live. Please Do Not Put This on Your CV.</h3>
+            <p>Bad news for anyone hoping I was finally going to ship another serious medical app: I built a parody idle game about AI labs instead. It's called <a href="/token-idle/">TOKEN.IDLE</a>, it's free, and it runs right in your browser so you can irresponsibly leave it open in a tab during noon conference.</p>
+            <p><strong>1. What You Actually Do</strong><br>
+            You run a completely unhinged AI lab. You manufacture Slop, chase Hype, ship benchmarks (and eventually benchmarks for the benchmarks), argue with a fake AI Twitter feed, and declare AGI — only to immediately find out that whatever you just built no longer counts as AGI. Then you keep going anyway, because number must go up.</p>
+            <p><strong>2. Clinical Relevance</strong><br>
+            None. Literally zero. This will not teach you acid-base, antibiotics, or how to impress an attending on rounds. It is not peer-reviewed. It does not offer CME credit. If your program director catches you optimizing Slop per second, you did not get this link from me.</p>
+            <p><strong>3. Go Ruin Your Afternoon</strong><br>
+            Nothing to download, no account, no subscription tier called "Pro Max Ultra Thinking." Just open it and start clicking: <a href="/token-idle/">Play TOKEN.IDLE</a>. If you break it or achieve fake AGI faster than me, yell at me on Discord.</p>
+          </article>
 
           <article class="post" id="post-2026-11-24">
             <time datetime="2026-11-24">Nov 24, 2026</time>
@@ -678,14 +696,14 @@ README.TXT          salt to taste</pre>
 
           <article class="post" id="post-2026-03-31">
             <time datetime="2026-03-31">Mar 31, 2026</time>
-            <h3>SAL Is Here, ABX Has a Prototype, and Yes the Logos Look Different</h3>
+            <h3>SAL Is Here, Empiric Has a Prototype, and Yes the Logos Look Different</h3>
             <p>Three things happened. Not all of them are huge. All of them are worth knowing about.</p>
             <p><strong>1. SAL: A New App for Learning About Hyponatremia</strong><br>
             I decided to create SAL, working title, don't @ me. It's a teaching tool for hyponatremia, one of the most annoying electrolyte disorders in medicine. Study it 100 times and still get confused. Good thing this app generates infinite questions. The app is in early development, but the core concept is the same as ABG: walk you through the logic step by step until it clicks. More updates soon.</p>
-            <p><strong>2. ABX Alpha Prototype Is a Thing That Exists Now</strong><br>
-            We've put together an alpha prototype for ABX — the antibiotic decision-making tool — and this one is built in Godot. It is rough. It is very much a prototype. The entire point right now is to get something in front of people and see if the core concept holds up before we build the real thing around it.</p>
+            <p><strong>2. Empiric Alpha Prototype Is a Thing That Exists Now</strong><br>
+            We've put together an alpha prototype for Empiric — the antibiotic decision-making tool — and this one is built in Godot. It is rough. It is very much a prototype. The entire point right now is to get something in front of people and see if the core concept holds up before we build the real thing around it.</p>
             <p><strong>3. Logos Got Updated</strong><br>
-            The SSS and ABX logos have been updated. They look better now. I forgot to add "SAL" to the SAL logo... oops.</p>
+            The SSS and Empiric logos have been updated. They look better now. I forgot to add "SAL" to the SAL logo... oops.</p>
           </article>
 
           <article class="post" id="post-2026-03-10">
@@ -721,7 +739,7 @@ README.TXT          salt to taste</pre>
             <time datetime="2026-02-13">Feb 13, 2026</time>
             <h3>New Website Launch!</h3>
             <p>Welcome to the new Salt Shaker Studio website! We've gone full retro with a modern functional design. This site will be our home for development updates, game announcements, and behind-the-scenes looks at how we build medical education games.</p>
-            <p>Stay tuned for regular dev updates as we continue building ABG, ABX, and GAS.</p>
+            <p>Stay tuned for regular dev updates as we continue building ABG, Empiric, and GAS.</p>
           </article>
 
           <article class="post" id="post-2026-01-28">
@@ -757,10 +775,10 @@ README.TXT          salt to taste</pre>
       <div class="window quarter">
         <div class="titlebar"><span class="pix t-icon" data-pix="folder"></span><span class="t-text">Q2 2026</span></div>
         <div class="win-body">
-          <div class="task done"><span class="box"></span><span class="t">ABX Prototype</span></div>
+          <div class="task done"><span class="box"></span><span class="t">Empiric Prototype</span></div>
           <div class="task done"><span class="box"></span><span class="t">CRM Proof of Concept</span></div>
           <div class="task done"><span class="box"></span><span class="t">AUC App Beta</span></div>
-          <div class="task wip"><span class="box"></span><span class="t">ABG Beta Testing</span><span class="state">in progress</span></div>
+          <div class="task done"><span class="box"></span><span class="t">ABG Beta Testing</span></div>
         </div>
       </div>
       <div class="window quarter is-now">
@@ -770,10 +788,10 @@ README.TXT          salt to taste</pre>
           <div class="task wip"><span class="box"></span><span class="t">AUC QI Study Data Collection</span><span class="state">in progress</span></div>
           <div class="task done"><span class="box"></span><span class="t">Scrubboard v0.1 Beta</span></div>
           <div class="task done"><span class="box"></span><span class="t">Seasoning Lab</span></div>
-          <div class="task"><span class="box"></span><span class="t">Scrubboard Public Release</span><span class="state">planned</span></div>
-          <div class="task"><span class="box"></span><span class="t">ABG Full Release</span><span class="state">planned</span></div>
-          <div class="task"><span class="box"></span><span class="t">ABX Alpha Release</span><span class="state">planned</span></div>
-          <div class="task"><span class="box"></span><span class="t">ABX Steam Page Launch</span><span class="state">planned</span></div>
+          <div class="task done"><span class="box"></span><span class="t">Scrubboard Public Release</span></div>
+          <div class="task done"><span class="box"></span><span class="t">ABG Full Release</span></div>
+          <div class="task"><span class="box"></span><span class="t">Empiric Alpha Release</span><span class="state">planned</span></div>
+          <div class="task"><span class="box"></span><span class="t">Empiric Steam Page Launch</span><span class="state">planned</span></div>
         </div>
       </div>
     </div>
@@ -795,7 +813,7 @@ README.TXT          salt to taste</pre>
         <div class="titlebar"><span class="pix t-icon" data-pix="mail"></span><span class="t-text">entry_002.txt</span></div>
         <figure class="win-body">
           <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>“ABX finally taught me the full spectrum of piperacillin-tazobactam. The pharmacist cried. With joy. Probably. Or maybe because I asked how much dalbavancin costs? TBD.”</blockquote>
+          <blockquote>“Empiric finally taught me the full spectrum of piperacillin-tazobactam. The pharmacist cried. With joy. Probably. Or maybe because I asked how much dalbavancin costs? TBD.”</blockquote>
           <figcaption class="who"><span class="av" style="--c:#c2410c" aria-hidden="true">PA</span><div><span class="who-name">Dr. Priya Anand <span class="verified">✔ Verified</span></span><span class="who-role">Infectious Disease Fellow</span></div></figcaption>
         </figure>
       </div>
@@ -1095,11 +1113,12 @@ README.TXT          salt to taste</pre>
 
   /* === News balloon by the clock (replaces the old scrolling ticker) === */
   var NEWS = [
+    ['TOKEN.IDLE is playable now', 'Run an unhinged AI lab, manufacture Slop, declare AGI, repeat. <a href="/token-idle/">Play free</a>'],
     ['Seasoning Lab is open', 'Landmark ID trials, a short video, and the numbers that matter. <a href="seasoning-lab/">Enter the Lab</a>'],
     ['ABG is on the App Store and Google Play', 'Free on Android and in the browser. On iPhone and iPad, $2.99, paid upfront, no in-app purchases. <a href="https://apps.apple.com/us/app/abg-trainer/id6835484922" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&amp;hl=en_US" target="_blank" rel="noopener">Google Play</a>'],
     ['AUC v1.0 is out', 'Download it for an Ubuntu PC or a DGX Spark. <a href="auc-detail.html#download">Download</a>'],
-    ['Scrubboard beta is out', 'Free for Windows, Mac and Ubuntu. <a href="scrubboard.html#download">Download</a>'],
-    ['ABX prototype in testing', 'Built in Godot. <a href="https://discord.gg/b4jsEnW2jZ">Get notified on Discord</a>']
+    ['Scrubboard is out', 'Free for Windows, Mac and Ubuntu. <a href="scrubboard.html#download">Download</a>'],
+    ['Empiric prototype in testing', 'Built in Godot. <a href="https://discord.gg/b4jsEnW2jZ">Get notified on Discord</a>']
   ];
   var balloon = document.getElementById('balloon');
   var newsIdx = 0, hideTimer = null;
