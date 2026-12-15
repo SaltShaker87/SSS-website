@@ -217,47 +217,138 @@ var HPEF_COURSE = {
     {
       date: "2027-01-28",
       title: "Conveying & Receiving Feedback",
-      speaker: "Dr. Meredith Atkins"
+      speaker: "Dr. Arman Yalcin"
     },
     {
       date: "2027-02-11",
-      title: "Microskills in Teaching",
-      speaker: "Dr. Chris Smith + Dr. Arman Yalcin"
+      title: "How to Give Effective PowerPoint Presentations",
+      speaker: "Dr. Arman Yalcin"
     },
     {
       date: "2027-02-25",
       title: "Curriculum Development",
-      speaker: "Dr. Anita Vanka"
+      speaker: "Dr. Anita Vanka",
+      overview: "In this session we will have a talk from Dr. Anita Vanka on curriculum development.",
+      optional: [
+        {
+          title: "Martin et al., \"Introduction to Curriculum Development and Medical Education Scholarship for Resident Trainees: A Webinar Series\" (MedEdPORTAL 2016)",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6464455/",
+          note: "Nothing is specifically required and you are not expected to present on this. If you skim it, look at the intro/background and the figures and see how Kern's framework links into building a real curriculum."
+        }
+      ]
     },
     {
       date: "2027-03-11",
       title: "The Hidden Curriculum & Professionalism in Medical Education; Project Check-in",
-      speaker: "Dr. Huma Farid"
+      speaker: "Dr. Huma Farid",
+      overview: "In this session we will have a talk from Dr. Huma Farid on the hidden curriculum. Other than her role as an OB-GYN at BIDMC, she has been very involved in MedEd and is an assistant professor at HMS.\n\nThere is no required preparation for this session, but here is some background reading in case you are interested.",
+      optional: [
+        {
+          title: "Hafferty, \"Beyond curriculum reform: confronting medicine's hidden curriculum\" (Academic Medicine 1998)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/9580717/",
+          note: "The original paper on this topic."
+        }
+      ]
     },
     {
       date: "2027-03-25",
       title: "Chalk Talks",
-      speaker: "Dr. Arman Yalcin"
+      speaker: "Dr. Arman Yalcin",
+      overview: "For this session we will be reviewing a small but difficult-to-implement teaching instrument commonly called the \"chalk talk.\" To really discuss what it's like to do a chalk talk in its entirety, including the preparatory work of creating one, we will be doing our own.\n\nPlan on making a brand new chalk talk about any non-medical topic. Try to keep it a reasonable length so we don't end up staying too late, but there are no other rules. Feel free to use whatever medium you prefer, or none at all. We will present to each other and then practice giving each other feedback on the talks as well.",
+      readings: [
+        {
+          title: "Singh and Phoon, \"Not yet a dinosaur: the chalk talk\" (Advances in Physiology Education 2021)",
+          url: "https://doi.org/10.1152/advan.00126.2020",
+          note: "Read this first."
+        }
+      ],
+      optional: [
+        {
+          title: "Morris, Vaz, and Russo, \"Implementing mini-chalk talks to enhance teaching and learning\" (The Clinical Teacher 2021)",
+          url: "https://doi.org/10.1111/tct.13394"
+        }
+      ],
+      assignments: [
+        { fellow: "Everyone", questions: ["Develop a chalk talk for the group. Any topic other than medical! No other rules."] }
+      ],
+      references: [
+        { title: "ID Chalk Talks", url: "https://idsame.notion.site/ID-Chalk-Talks-37138fc2c0444f66b24b2c676be9ae1a", note: "No need to reinvent the wheel! Check here for chalk talks that are already made. You can also search https://www.mededportal.org to find your own." }
+      ]
     },
     {
       date: "2027-04-08",
       title: "Teaching in the Brave New World: Medical Education in the Age of AI & Other New Technologies",
-      speaker: "Dr. Adam Rodman"
+      speaker: "Dr. Adam Rodman",
+      overview: "In this meeting we will hear from Dr. Adam Rodman, hospitalist at BIDMC, about using AI in medical education. As you are aware, AI is a hot topic right now, and personally I think it will be a huge component of education for various reasons. Medical education has long lagged behind other areas in its use of technology, and I think this area represents a golden opportunity for those just emerging as educators to seize moving into the future.",
+      readings: [
+        {
+          title: "Lee, Bubeck, and Petro, \"Benefits, Limits, and Risks of GPT-4 as an AI Chatbot for Medicine\" (NEJM 2023)",
+          url: "https://doi.org/10.1056/NEJMsr2214184",
+          note: "A concise, well-written NEJM perspective piece, written for clinicians, not engineers. If you only read one of these, read this one."
+        }
+      ],
+      optional: [
+        {
+          title: "AAMC, \"Principles for the Responsible Use of Artificial Intelligence in and for Medical Education\"",
+          url: "https://www.aamc.org/about-us/mission-areas/medical-education/principles-ai-use",
+          note: "A nice article from the AAMC about responsible use of AI."
+        },
+        {
+          title: "AAMC document: how Geisinger College of Health Sciences has built AI into its curriculum",
+          url: "https://www.aamc.org/media/86766/download?attachment",
+          note: "An example of how one medical school has put a plan for AI into its curriculum."
+        },
+        {
+          title: "Kung et al., \"Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models\" (PLOS Digital Health 2023)",
+          url: "https://doi.org/10.1371/journal.pdig.0000198"
+        },
+        {
+          title: "Bender et al., \"On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?\" (FAccT 2021)",
+          url: "https://doi.org/10.1145/3442188.3445922",
+          note: "This is the paper that coined the term \"stochastic parrot\": the idea that LLMs produce statistically plausible text without any understanding. It is more technical than the others, but the core argument is readable and important. Basically a counterpoint article."
+        }
+      ]
     },
     {
       date: "2027-04-22",
       title: "Podcast Design for Medical Education",
-      speaker: "Dr. Sara Dong"
+      speaker: "Dr. Sara Dong",
+      overview: "This meeting will be with Dr. Sara Dong from BIDMC. She is an infectious disease physician and my former co-fellow, and she runs the excellent podcast Febrile. She will be discussing with us how to design educational materials such as her podcast.\n\nThere are no required readings for this, but I highly recommend checking out her podcast.",
+      optional: [
+        { title: "Febrile (podcast)", url: "https://open.spotify.com/show/4NkEBt3uRsk6YCNnDpILjz", note: "Optional" }
+      ]
     },
     {
       date: "2027-05-06",
-      title: "Critical Thinking in Teaching",
-      speaker: "Dr. Richard Schwartzstein"
+      title: "Microskills in Teaching",
+      speaker: "Dr. Chris Smith",
+      overview: "In this session we will have the privilege of having a talk by Dr. Chris Smith from BIDMC. He will be discussing microskills in teaching. You might be wondering exactly what that is, and the readings below will provide some context.",
+      readings: [
+        {
+          title: "Neher et al., \"A five-step 'microskills' model of clinical teaching\" (Journal of the American Board of Family Practice 1992)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/1496899/",
+          note: "Top priority."
+        }
+      ],
+      optional: [
+        {
+          title: "Wolpaw, Wolpaw, and Papp, \"SNAPPS: a learner-centered model for outpatient education\" (Academic Medicine 2003)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/14507619/"
+        }
+      ]
     },
     {
       date: "2027-05-20",
-      title: "TBD",
-      speaker: ""
+      title: "Critical Thinking in Teaching",
+      speaker: "Dr. Richard Schwartzstein",
+      overview: "Dr. Schwartzstein will join us virtually for this session, so we will meet over Zoom.",
+      optional: [
+        {
+          title: "Schwartzstein, \"Enhancing analytical reasoning\" (Generative AI @ Harvard, 2024)",
+          url: "https://www.harvard.edu/ai/2024/01/22/enhancing-analytical-reasoning/",
+          note: "A short video Dr. Schwartzstein did on AI and learning."
+        }
+      ]
     }
   ]
 };
