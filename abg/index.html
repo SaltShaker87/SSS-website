@@ -19,7 +19,7 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Play ABG from Salt Shaker Studio. Interpret blood gases through interactive cases, stepwise tutoring, and a no-hints Expert Mode.">
+  <meta name="description" content="Play the free ABG game in your browser. Arterial blood gas cases with a step-by-step tutor, then a no-hints Expert Mode.">
   <link rel="canonical" href="https://www.saltshakerstudio.net/abg/">
   <link rel="describedby" href="/llms.txt" type="text/plain">
 
@@ -32,14 +32,16 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>ABG: The Acid-Base Learning App — Salt Shaker Studio</title>
-  <meta property="og:title" content="ABG: The Acid-Base Learning App — Salt Shaker Studio">
-  <meta property="og:description" content="Play ABG from Salt Shaker Studio. Interpret blood gases through interactive cases, stepwise tutoring, and a no-hints Expert Mode.">
+  <title>Play the ABG Game: Arterial Blood Gas Cases</title>
+  <meta property="og:title" content="Play the ABG Game: Arterial Blood Gas Cases">
+  <meta property="og:description" content="Play the free ABG game in your browser. Arterial blood gas cases with a step-by-step tutor, then a no-hints Expert Mode.">
   <meta property="og:url" content="https://www.saltshakerstudio.net/abg/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Salt Shaker Studio">
   <meta property="og:image" content="https://www.saltshakerstudio.net/images/web/abg-logo.jpg">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Play the ABG Game: Arterial Blood Gas Cases">
+  <meta name="twitter:description" content="Play the free ABG game in your browser. Arterial blood gas cases with a step-by-step tutor, then a no-hints Expert Mode.">
   <link rel="manifest" href="manifest.json">
   <style>
     html,body{height:100%;margin:0}
@@ -53,6 +55,7 @@
       flex:none;position:static;
     }
     .sss-more a{color:#000080}
+    .sss-more h1{display:inline;margin:0 8px 0 0;font:700 12px Tahoma,"MS Sans Serif",Geneva,sans-serif}
     /* Off the game canvas. Rebuilding the Flutter app overwrites this file. */
     .agent-summary{
       position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
@@ -68,10 +71,11 @@
     Rebuilding the Flutter app overwrites index.html and drops this block.
   -->
   <div class="agent-summary">
-    <p>ABG is an acid-base learning game from Salt Shaker Studio for medical students and residents. You practice blood gases in the browser: a tutor walks you through each case one step at a time, then Expert Mode gives you the numbers with no hints. There is no account. The browser version is free. The Google Play app is free and requires an Android phone or tablet. On iPhone and iPad, ABG Trainer is on the App Store for $2.99, paid upfront, with no in-app purchases.</p>
+    <p>This page is the ABG game you play in the browser: arterial blood gas cases from Salt Shaker Studio for medical students and residents. A tutor walks you through each case one step at a time, then Expert Mode gives you the numbers with no hints. There is no account. The browser version is free. The Google Play app is free and requires an Android phone or tablet. On iPhone and iPad, ABG Trainer is on the App Store for $2.99, paid upfront, with no in-app purchases.</p>
     <p>Free on Android (Google Play) and in the browser. On iPhone and iPad, $2.99, paid upfront, no in-app purchases. <a tabindex="-1" href="/abg-detail.html">ABG game details and downloads</a> · <a tabindex="-1" href="/abg-support.html">ABG support and troubleshooting</a> · <a tabindex="-1" href="https://apps.apple.com/us/app/abg-trainer/id6835484922">Download ABG Trainer on the App Store</a> · <a tabindex="-1" href="https://play.google.com/store/apps/details?id=com.saltshakerstudio.abgtrainer&amp;hl=en_US">Get ABG on Google Play for Android</a> · <a tabindex="-1" href="/">Salt Shaker Studio</a></p>
   </div>
   <nav class="sss-more" aria-label="More from Salt Shaker Studio">
+    <h1>Play the ABG game</h1>
     More from Salt Shaker Studio:
     <a href="/">studio home</a> ·
     <a href="/abg-detail.html">ABG game details and downloads</a> ·
@@ -89,7 +93,7 @@
        This repo cannot rebuild main.dart.js; keep the public title in place. -->
   <script>
     (function () {
-      var TITLE = "ABG: The Acid-Base Learning App — Salt Shaker Studio";
+      var TITLE = "Play the ABG Game: Arterial Blood Gas Cases";
       function keepTitle() {
         if (document.title !== TITLE) document.title = TITLE;
       }
