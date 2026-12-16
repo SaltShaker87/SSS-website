@@ -212,12 +212,46 @@ var HPEF_COURSE = {
     {
       date: "2027-01-14",
       title: "Procedural Education",
-      speaker: "Megan Koster"
+      speaker: "Megan Koster",
+      overview: "This session is with Megan Koster on teaching procedural skills, beyond \"see one, do one, teach one.\" By the end, you should be able to apply educational theory when teaching a procedural skill, use the key elements of Peyton's 4-step model, and describe the Pendleton model for giving feedback.\n\nWe'll cover how to prepare before teaching a procedure, the pre-procedure huddle, Peyton's 4-step approach, and the Pendleton model for structured feedback.",
+      readings: [
+        {
+          title: "Walker M, et al. The Peyton's four-step approach: a clinical teaching model in procedural skills training. BMC Med Educ. 2015;15:68.",
+          url: "https://pubmed.ncbi.nlm.nih.gov/?term=Peyton%27s+four-step+approach+clinical+teaching+model+procedural+skills+training"
+        },
+        {
+          title: "Ericsson KA. Deliberate practice and acquisition of expert performance: a general overview. Acad Emerg Med. 2008;15(11):988–994.",
+          url: "https://pubmed.ncbi.nlm.nih.gov/18778378/"
+        }
+      ],
+      optional: [
+        {
+          title: "Miller GE. The assessment of clinical skills/competence/performance. Acad Med. 1990;65(9):S63–S67.",
+          url: "https://pubmed.ncbi.nlm.nih.gov/2400509/"
+        },
+        "Dreyfus HL, Dreyfus SE. A Five-Stage Model of the Mental Activities Involved in Directed Skill Acquisition. University of California, Berkeley; 1980.",
+        "ten Cate O, et al. Medical Teacher. 2009;31(12):1018–1024.",
+        {
+          title: "Taylor and Hamdy, \"Adult learning theories: Implications for learning and teaching in medical education: AMEE Guide No. 83\" (Medical Teacher 2013).",
+          url: "https://pubmed.ncbi.nlm.nih.gov/24004029/"
+        }
+      ]
     },
     {
       date: "2027-01-28",
       title: "Conveying & Receiving Feedback",
-      speaker: "Dr. Arman Yalcin"
+      speaker: "Dr. Arman Yalcin",
+      overview: "This session is on conveying and receiving feedback. We'll talk about what makes feedback useful, both when you give it and when you receive it, and we'll practice with situations from teaching.\n\nPlease bring one example of a difficult feedback situation you have encountered.",
+      readings: [
+        {
+          title: "Vickery AW, Lake FR. Teaching on the run tips 10: giving feedback. Med J Aust. 2005;183:267–268.",
+          url: "https://pubmed.ncbi.nlm.nih.gov/16138804/"
+        },
+        {
+          title: "Heen S, Stone D. Finding the Coaching in Criticism. Harvard Business Review. Jan/Feb 2014.",
+          url: "https://hbr.org/2014/01/find-the-coaching-in-criticism"
+        }
+      ]
     },
     {
       date: "2027-02-11",
