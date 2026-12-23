@@ -13,7 +13,7 @@ description: Turn ONE landmark infectious-diseases paper into a Salt Shaker Stud
 5. **Medical accuracy:** keep the authors' framing (noninferior ≠ superior; HR/CI exactly as reported; primary vs secondary endpoint labeled). Add "Educational summary, not medical advice."
 6. **One paper per run.** Do not touch other paper pages except the index entry.
 7. **Never recreate shared files.** `papers/index.html`, `papers/paper-charts.js` and `sitemap.xml` already exist. Edit them in place (append a card, add a sitemap URL). Do not regenerate them from the templates.
-8. **Keep the site wrapper.** Every page keeps the template's `<head>` (canonical, OpenGraph, favicon), skip link, `wrap narrow` container, footer, Start menu, taskbar and `/js/site.js` unchanged. Only the `{{…}}` placeholders and the content windows change.
+8. **Keep the site wrapper.** Every page keeps the template's `<head>` (canonical, OpenGraph, favicon), skip link, `wrap narrow` container, footer, Start menu, taskbar, `/js/site.js`, `/css/motion.css` and `/js/motion.js` unchanged. Only the `{{…}}` placeholders and the content windows change.
 
 ## Files in this skill
 - `templates/input-template.md`: what Arman pastes
@@ -114,7 +114,7 @@ npx remotion render PaperVideo out/<slug>.mp4 --props=../papers/<slug>/paper.jso
 - [ ] Page uses `/css/site.css` tokens; fonts load; mobile width 360px looks fine
 - [ ] Site wrapper intact. This prints nothing when it is:
 ```
-for s in 'rel="canonical"' 'property="og:image"' 'class="skip-link"' 'class="wrap narrow"' 'class="site-footer"' 'id="startMenu"' 'class="taskbar"' '/js/site.js' 'class="t-btns"'; do grep -q "$s" papers/<slug>/index.html || echo "MISSING $s"; done; grep -n '{{\|googletagmanager\|gtag(' papers/<slug>/index.html
+for s in 'rel="canonical"' 'property="og:image"' 'class="skip-link"' 'class="wrap narrow"' 'class="site-footer"' 'id="startMenu"' 'class="taskbar"' '/js/site.js' '/css/motion.css' '/js/motion.js' 'class="t-btns"'; do grep -q "$s" papers/<slug>/index.html || echo "MISSING $s"; done; grep -n '{{\|googletagmanager\|gtag(' papers/<slug>/index.html
 ```
 - [ ] Every other paper page under `papers/` still renders its charts
 - [ ] Sitemap entry added
