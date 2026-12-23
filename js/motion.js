@@ -78,6 +78,10 @@
   });
   enter('ol.steps li, ol.numbered li', 'fx-pop');
 
+  /* ID papers. Charts are left alone: paper-charts.js already draws them on arrival. */
+  enter('.paper-grid .card', 'fx-card');
+  enter('.pp .window.reveal', 'fx-shade');
+
   var io = new IntersectionObserver(function (entries) {
     var n = 0;
     entries.forEach(function (entry) {

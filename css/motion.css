@@ -22,6 +22,16 @@
   @keyframes fx-drop{from{translate:0 -36px;rotate:-9deg}}
   @keyframes fx-open{from{opacity:0;scale:.86;translate:0 28px}}
 
+  /* Seasoning Lab: the flask gets a shake, the shelves open side by side,
+     and the latest papers pop in when their list arrives */
+  .sl-flask{animation:fx-shake .7s .35s steps(8)}
+  .sl-shelf{animation:fx-open .45s .1s cubic-bezier(.2,.8,.2,1) backwards}
+  .sl-shelf + .sl-shelf{animation-delay:.22s}
+  .sl-latest li{animation:fx-pop .3s .3s steps(4) backwards}
+  .sl-latest li:nth-child(2){animation-delay:.4s}
+  .sl-latest li:nth-child(3){animation-delay:.5s}
+  @keyframes fx-shake{20%{rotate:-14deg}40%{rotate:12deg}60%{rotate:-9deg}80%{rotate:6deg}}
+
   .start-menu:not([hidden]){animation:fx-menu .18s cubic-bezier(.2,.8,.2,1)}
   @keyframes fx-menu{from{opacity:0;translate:0 18px}}
   .dialog-backdrop .window,dialog.ai-dialog[open] .window{animation:fx-open .2s cubic-bezier(.2,.8,.2,1)}
@@ -54,6 +64,8 @@
 
   /* large windows unroll from their title bar */
   .fx-shade{clip-path:inset(-10px -10px calc(100% - 36px) -10px round 10px)}
+  /* paper pages had their own fade; the unroll replaces it (charts still wait for .in) */
+  .fx.js-reveal .reveal{opacity:1;transform:none;transition:none}
   .fx-shade.fx-go{clip-path:none;animation:fx-shade .7s cubic-bezier(.3,.8,.2,1) backwards}
   .fx-shade.fx-go > .titlebar{animation:fx-focus .4s .1s backwards}
   @keyframes fx-shade{
