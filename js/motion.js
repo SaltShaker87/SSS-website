@@ -45,7 +45,7 @@
 
   function onceEnds(el, classes) {
     el.addEventListener('animationend', function done(e) {
-      if (e.target !== el) return;
+      if (e.target !== el || e.pseudoElement) return;
       el.removeEventListener('animationend', done);
       el.classList.remove.apply(el.classList, classes);
     });
@@ -65,6 +65,18 @@
   });
   if (!scrollLinked || window.innerWidth < 961) enter('.quotes .entry', 'fx-card');
   enter('.connect .btn, .b88', 'fx-pop');
+
+  /* Detail pages. Downloads, install commands and warning notices are left out
+     on purpose: nobody should wait for those. */
+  enter('.detail-body h2', 'fx-head');
+  enter('.feature, .stat, .step3, .rk, .col, .shot-slider, .ba-before', 'fx-card');
+  enter('.ba-after', 'fx-card', function (el) {
+    var marks = el.querySelectorAll('mark');
+    for (var i = 0; i < marks.length; i++) marks[i].style.setProperty('--fx-i', i);
+    el.classList.add('fx-redact');
+    setTimeout(function () { el.classList.remove('fx-redact'); }, 1200 + marks.length * 180);
+  });
+  enter('ol.steps li, ol.numbered li', 'fx-pop');
 
   var io = new IntersectionObserver(function (entries) {
     var n = 0;
