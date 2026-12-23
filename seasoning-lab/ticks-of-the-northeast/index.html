@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticks of the Northeast</title>
+<meta name="description" content="An interactive field guide to Lyme disease, babesiosis, anaplasmosis and other tickborne infections of the Northeastern US, for medical students and internal medicine residents.">
+<link rel="canonical" href="https://www.saltshakerstudio.net/seasoning-lab/ticks-of-the-northeast/">
+<meta property="og:title" content="Ticks of the Northeast: Interactive Field Guide">
+<meta property="og:description" content="An interactive field guide to Lyme disease, babesiosis, anaplasmosis and other tickborne infections of the Northeastern US, for medical students and internal medicine residents.">
+<meta property="og:url" content="https://www.saltshakerstudio.net/seasoning-lab/ticks-of-the-northeast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salt Shaker Studio">
+<meta property="og:image" content="https://www.saltshakerstudio.net/images/web/sss-logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ticks of the Northeast: Interactive Field Guide">
+<meta name="twitter:description" content="An interactive field guide to Lyme disease, babesiosis, anaplasmosis and other tickborne infections of the Northeastern US, for medical students and internal medicine residents.">
+<link rel="icon" href="/images/web/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/web/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/images/web/apple-touch-icon.png">
+<meta name="theme-color" content="#2c5a46">
+<style>
+:root{
+  --paper:#f4efe3; --paper-2:#ebe3d1; --card:#fffdf7; --ink:#1d2520; --ink-2:#47524b; --muted:#78817a;
+  --line:#d9cfba; --line-2:#c7bb9f;
+  --forest:#2c5a46; --forest-2:#e1ebe3; --rust:#a23b27; --rust-2:#f5e0d8;
+  --ochre:#a8741a; --ochre-2:#f5e8cc; --slate:#30597a; --slate-2:#dce7f0; --plum:#674a8a; --plum-2:#ebe2f4;
+  --good:#2f7a4f; --good-2:#dff0e5; --bad:#b03a2e; --bad-2:#f8dfdb;
+  --shadow:0 1px 0 rgba(60,40,10,.05), 0 10px 30px -18px rgba(60,40,10,.35);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141815; --paper-2:#1a1f1b; --card:#1e2420; --ink:#ebe7dc; --ink-2:#bcc2b9; --muted:#8c958d;
+    --line:#333b35; --line-2:#46504a;
+    --forest:#86c4a2; --forest-2:#1f3229; --rust:#e98a72; --rust-2:#3a241e;
+    --ochre:#e4b65e; --ochre-2:#352c19; --slate:#8fbbdc; --slate-2:#1c2a35; --plum:#bba0e2; --plum-2:#2a2336;
+    --good:#7fd0a0; --good-2:#1b3326; --bad:#f08f84; --bad-2:#3a201d;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141815; --paper-2:#1a1f1b; --card:#1e2420; --ink:#ebe7dc; --ink-2:#bcc2b9; --muted:#8c958d;
+  --line:#333b35; --line-2:#46504a;
+  --forest:#86c4a2; --forest-2:#1f3229; --rust:#e98a72; --rust-2:#3a241e;
+  --ochre:#e4b65e; --ochre-2:#352c19; --slate:#8fbbdc; --slate-2:#1c2a35; --plum:#bba0e2; --plum-2:#2a2336;
+  --good:#7fd0a0; --good-2:#1b3326; --bad:#f08f84; --bad-2:#3a201d;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 30px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+html.big{font-size:19px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(120,100,60,.07) 1px,transparent 1px);background-size:22px 22px}
+a{color:var(--slate)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+p{margin:.5em 0}
+small,.small{font-size:.86rem;color:var(--ink-2)}
+em.sci{font-style:italic}
+kbd{font-family:var(--mono);font-size:.8em;border:1px solid var(--line-2);border-radius:4px;padding:0 4px;background:var(--card)}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;height:54px}
+.brand{font-family:var(--serif);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:1.02rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:22px;height:22px}
+.navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{font-size:.82rem;text-decoration:none;color:var(--ink-2);padding:6px 9px;border-radius:999px;white-space:nowrap}
+.navlinks a:hover{background:var(--paper-2);color:var(--ink)}
+.navlinks a.on{background:var(--forest);color:var(--paper)}
+.tools{display:flex;gap:6px}
+.iconbtn{border:1px solid var(--line-2);background:var(--card);border-radius:999px;height:32px;min-width:32px;padding:0 10px;cursor:pointer;font-size:.8rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--forest)}
+.iconbtn[aria-pressed="true"]{background:var(--ochre-2);border-color:var(--ochre);color:var(--ink)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--rust);width:0;transition:width .15s}
+@media (max-width:760px){.navlinks{display:none}.iconbtn .lbl{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 28px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);font-weight:700}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.1rem);letter-spacing:-.01em;margin:.25em 0 .2em}
+.hero h1 i{color:var(--forest)}
+.hero .lede{font-size:1.15rem;color:var(--ink-2);max-width:36em}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:.8rem;border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;color:var(--ink-2);background:var(--card)}
+.ring-wrap{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto}
+.ring-wrap svg{width:100%;height:100%;overflow:visible}
+.pbubble{cursor:pointer}
+.pbubble circle{transition:transform .2s, stroke-width .2s;transform-box:fill-box;transform-origin:center}
+.pbubble:hover circle,.pbubble.on circle{transform:scale(1.08);stroke-width:3}
+.pbubble text{font-family:var(--sans);font-size:11px;font-weight:600;pointer-events:none}
+.ring-caption{min-height:5.2em;text-align:center;font-size:.92rem;color:var(--ink-2);max-width:380px;margin:6px auto 0}
+.ring-caption b{color:var(--ink)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:32px}}
+
+/* ---------- plates (sections) ---------- */
+.plate{padding:42px 0 18px;scroll-margin-top:60px}
+.plate-head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
+.plate-no{font-family:var(--serif);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);grid-row:span 2;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);border-left:1px solid var(--line-2);padding-left:6px}
+.plate-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.plate-head .sub{color:var(--ink-2);font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h3{font-size:1.3rem;margin-bottom:6px}
+.card h4{font-size:1.05rem;margin:12px 0 4px}
+.card .kicker{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+ul.tight{margin:.3em 0;padding-left:1.2em}
+ul.tight li{margin:.2em 0}
+
+/* ---------- controls ---------- */
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:.92rem}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:5px 10px;font-size:.82rem;border-radius:8px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--paper-2)}
+.seg button{border:0;background:transparent;padding:7px 12px;cursor:pointer;font-size:.86rem;color:var(--ink-2);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--forest)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.86rem}
+.chip:hover{border-color:var(--forest)}
+.chip.on{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+input[type=range]{width:100%;accent-color:var(--rust)}
+label.row{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer;margin:4px 0}
+input[type=checkbox]{accent-color:var(--forest);width:16px;height:16px}
+.readout{font-family:var(--mono);font-size:.95rem;background:var(--paper-2);border-radius:6px;padding:1px 7px}
+
+/* callouts */
+.callout{border-left:4px solid var(--forest);background:var(--forest-2);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.callout.warn{border-color:var(--rust);background:var(--rust-2)}
+.callout.gold{border-color:var(--ochre);background:var(--ochre-2)}
+.callout.blue{border-color:var(--slate);background:var(--slate-2)}
+.callout b:first-child{font-family:var(--serif)}
+.teach{display:none;border:1.5px dashed var(--ochre);background:var(--ochre-2);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.93rem}
+.teach::before{content:"Teaching notes · ";font-weight:800;color:var(--ochre);letter-spacing:.02em}
+body.teaching .teach{display:block}
+
+/* result box */
+.result{border-radius:12px;padding:14px 16px;border:1px solid var(--line-2);background:var(--paper-2);margin-top:14px;transition:background .25s,border-color .25s}
+.result.good{background:var(--good-2);border-color:var(--good)}
+.result.bad{background:var(--bad-2);border-color:var(--bad)}
+.result.mid{background:var(--ochre-2);border-color:var(--ochre)}
+.result h4{margin:0 0 4px;font-size:1.15rem}
+
+/* MCQ */
+.mcq .stem{font-weight:600;margin-bottom:8px}
+.mcq .opts{display:flex;flex-direction:column;gap:7px}
+.mcq .opt{text-align:left;border:1px solid var(--line-2);background:var(--card);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:.95rem;display:flex;gap:10px;align-items:flex-start}
+.mcq .opt .lt{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line-2);border-radius:5px;padding:0 5px;margin-top:2px;color:var(--muted)}
+.mcq .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(2px)}
+.mcq .opt[disabled]{cursor:default}
+.mcq .opt.right{border-color:var(--good);background:var(--good-2)}
+.mcq .opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.mcq .opt.dim{opacity:.6}
+.mcq .fb{margin-top:10px;font-size:.93rem;border-left:3px solid var(--slate);padding:4px 0 4px 12px;display:none}
+.mcq .fb.show{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* life cycle */
+.months{display:grid;grid-template-columns:repeat(12,1fr);font-size:.7rem;color:var(--muted);text-align:center;margin-top:2px}
+.stage-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:10px}
+.stage{flex:1 1 90px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 8px;background:var(--paper-2);cursor:pointer}
+.stage.on{border-color:var(--rust);background:var(--rust-2)}
+.stage .sz{height:70px;display:flex;align-items:center;justify-content:center}
+.stage .nm{font-weight:700;font-size:.9rem}
+.stage .mm{font-size:.78rem;color:var(--muted)}
+.dot-real{border-radius:50%;background:#3b2318;display:inline-block}
+
+/* attachment */
+.pathlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pathrow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:.88rem}
+.pathrow .bar{height:12px;border-radius:6px;background:var(--paper-2);position:relative;overflow:hidden;border:1px solid var(--line)}
+.pathrow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--rust);border-radius:6px;transition:width .25s}
+.pathrow .st{font-family:var(--mono);font-size:.75rem;text-align:right}
+@media (max-width:560px){.pathrow{grid-template-columns:110px 1fr 54px}}
+
+/* tile map */
+.tilemap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:380px}
+.tile{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;border:1px solid var(--line-2);transition:background .3s,color .3s;cursor:default}
+.tile span{font-size:.62rem;font-weight:600;opacity:.85}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;margin-top:10px;color:var(--ink-2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line-2)}
+
+/* decision tool */
+.qrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.qrow:last-child{border-bottom:0}
+.qrow .q{font-size:.95rem}
+.qrow .q small{display:block}
+.yn{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.yn button{border:0;background:var(--card);padding:5px 12px;cursor:pointer;font-size:.85rem;border-right:1px solid var(--line)}
+.yn button:last-child{border-right:0}
+.yn button.on.y{background:var(--good);color:var(--paper)}
+.yn button.on.n{background:var(--bad);color:var(--paper)}
+.yn button.on.u{background:var(--ochre);color:var(--paper)}
+
+/* timeline */
+.timeline{position:relative;margin:18px 0 8px;padding-top:6px}
+.tl-zones{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:4px}
+.tl-zone{border-radius:10px;padding:8px 10px 60px;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;position:relative;min-height:170px}
+.tl-zone .t{font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-2);display:block;font-size:.78rem}
+.z1{background:var(--rust-2);color:var(--rust)}
+.z2{background:var(--ochre-2);color:var(--ochre)}
+.z3{background:var(--slate-2);color:var(--slate)}
+.tl-chips{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px}
+.tl-chip{border:1px solid currentColor;background:var(--card);color:var(--ink);border-radius:999px;padding:3px 9px;font-size:.78rem;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600}
+.tl-chip.on{background:var(--ink);color:var(--paper)}
+@media (max-width:700px){.tl-zones{grid-template-columns:1fr}.tl-zone{min-height:0;padding-bottom:10px}.tl-chips{position:static;margin-top:8px}}
+
+/* rash cards */
+.rash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rash{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.rash svg{display:block;width:100%;height:auto}
+.rash .body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rash .vig{font-size:.9rem;color:var(--ink-2);flex:1}
+.rash .acts{display:flex;gap:6px;flex-wrap:wrap}
+.rash .fb{font-size:.88rem;border-radius:8px;padding:8px 10px;display:none}
+.rash .fb.show{display:block}
+.rash .fb.ok{background:var(--good-2)}
+.rash .fb.no{background:var(--bad-2)}
+
+/* blot */
+.blot-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.strip{position:relative;background:linear-gradient(90deg,#efe7d6,#f8f3e8,#efe7d6);border:1px solid var(--line-2);border-radius:6px;height:340px;width:84px;margin:0 auto}
+:root[data-theme="dark"] .strip{background:linear-gradient(90deg,#d9d0bd,#eee7d8,#d9d0bd)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .strip{background:linear-gradient(90deg,#d9d0bd,#eee7d8,#d9d0bd)}}
+.band{position:absolute;left:6px;right:6px;height:9px;border-radius:2px;cursor:pointer;border:1px dashed rgba(60,40,20,.25);background:transparent;padding:0}
+.band.on{background:linear-gradient(90deg,rgba(40,25,60,.55),rgba(40,25,60,.95),rgba(40,25,60,.55));border-color:transparent}
+.band .lab{position:absolute;left:100%;margin-left:12px;top:-4px;font-size:.72rem;color:var(--ink-2);white-space:nowrap;font-family:var(--mono)}
+.band.on .lab{color:var(--ink);font-weight:700}
+.strip-title{text-align:center;font-weight:700;margin-bottom:6px}
+.strip-count{text-align:center;font-family:var(--mono);font-size:.85rem;margin-top:8px}
+
+/* ecg */
+.ecg-box{background:#fff6f4;border:1px solid #e7c3bb;border-radius:10px;overflow:hidden}
+:root[data-theme="dark"] .ecg-box{background:#211715;border-color:#4a2d27}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ecg-box{background:#211715;border-color:#4a2d27}}
+.ecg-box svg{display:block;width:100%;height:auto}
+
+/* smear */
+.smear-box{border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#f3ece6}
+.smear-box svg{display:block;width:100%;height:auto;cursor:crosshair}
+.rbc{cursor:pointer}
+.rbc .mk{display:none}
+.rbc.marked .mk{display:inline}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--paper-2);border-radius:10px;padding:8px 12px;min-width:110px}
+.stat b{display:block;font-family:var(--serif);font-size:1.5rem;line-height:1.1}
+.stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{border:1px solid transparent;border-bottom:0;background:transparent;padding:8px 14px;cursor:pointer;border-radius:10px 10px 0 0;font-weight:600;color:var(--ink-2);font-size:.92rem;margin-bottom:-1px}
+.tab.on{background:var(--card);border-color:var(--line);color:var(--ink)}
+.facts{display:grid;grid-template-columns:165px 1fr;gap:6px 14px;font-size:.93rem}
+.facts dt{font-weight:700;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;padding-top:3px}
+.facts dd{margin:0}
+@media (max-width:560px){.facts{grid-template-columns:1fr}.facts dt{padding-top:8px}}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:760px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--serif);font-size:.92rem;background:var(--paper-2);position:sticky;top:0}
+tr:hover td{background:var(--paper-2)}
+td:first-child{font-weight:700}
+
+/* detective */
+.bars{display:flex;flex-direction:column;gap:8px}
+.dbar{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;font-size:.9rem}
+.dbar .track{height:16px;background:var(--paper-2);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.dbar .fill{height:100%;border-radius:8px;transition:width .35s ease}
+.dbar .n{font-family:var(--mono);font-size:.8rem;text-align:right;color:var(--muted)}
+@media (max-width:560px){.dbar{grid-template-columns:110px 1fr 34px}}
+.feat-group{margin-bottom:10px}
+.feat-group .gl{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:5px}
+
+/* cases */
+.case-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:16px}
+.case-btn{text-align:left;border:1px solid var(--line-2);background:var(--card);border-radius:12px;padding:12px;cursor:pointer}
+.case-btn:hover{border-color:var(--ink)}
+.case-btn.on{border-color:var(--rust);box-shadow:inset 0 0 0 1px var(--rust)}
+.case-btn b{display:block;font-family:var(--serif);font-size:1.05rem}
+.case-btn span{font-size:.8rem;color:var(--muted)}
+.case-btn .done{color:var(--good);font-weight:700}
+.case-step{border-left:3px solid var(--line-2);padding:4px 0 4px 16px;margin:14px 0;animation:rise .35s ease}
+.case-step.cur{border-color:var(--rust)}
+.vitals{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vital{font-family:var(--mono);font-size:.78rem;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.vital.ab{border-color:var(--rust);color:var(--rust)}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.flip{perspective:900px;height:210px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.flip .f{background:var(--card)}
+.flip .f .tag{color:var(--bad);font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.flip .f p{font-family:var(--serif);font-size:1.12rem;flex:1;display:flex;align-items:center}
+.flip .f small{color:var(--muted)}
+.flip .b{background:var(--forest);color:var(--paper);transform:rotateY(180deg);font-size:.88rem;overflow:auto}
+.flip .b .tag{font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+
+/* quiz */
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qdots{display:flex;gap:5px;flex-wrap:wrap}
+.qdot{width:12px;height:12px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line-2)}
+.qdot.cur{outline:2px solid var(--ink);outline-offset:1px}
+.qdot.r{background:var(--good);border-color:var(--good)}
+.qdot.w{background:var(--bad);border-color:var(--bad)}
+.score-big{font-family:var(--serif);font-size:3rem;line-height:1}
+
+.pearls{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.pearls li{counter-increment:p;position:relative;padding-left:40px;font-size:.98rem}
+.pearls li::before{content:counter(p);position:absolute;left:0;top:-2px;font-family:var(--serif);font-size:1.5rem;color:var(--rust);font-weight:700;width:30px;text-align:right}
+@media (max-width:700px){.pearls{grid-template-columns:1fr}}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);margin-top:30px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.topbar,.tools{display:none}.plate{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tick" viewBox="-60 -70 120 140">
+      <g stroke="#2a1a12" stroke-width="3.2" fill="none" stroke-linecap="round">
+        <path d="M-13 -20 C-26 -32 -36 -40 -46 -56"/><path d="M-16 -11 C-32 -16 -44 -20 -56 -30"/>
+        <path d="M-16 -1 C-34 2 -46 8 -56 18"/><path d="M-14 9 C-28 20 -36 34 -44 52"/>
+        <path d="M13 -20 C26 -32 36 -40 46 -56"/><path d="M16 -11 C32 -16 44 -20 56 -30"/>
+        <path d="M16 -1 C34 2 46 8 56 18"/><path d="M14 9 C28 20 36 34 44 52"/>
+      </g>
+      <path d="M-6 -30 L6 -30 L4 -48 L0 -53 L-4 -48 Z" fill="#2a1a12"/>
+      <ellipse cx="0" cy="4" rx="21" ry="29" fill="#9b3a20"/>
+      <ellipse cx="0" cy="-14" rx="15" ry="15" fill="#21140d"/>
+      <ellipse cx="-7" cy="8" rx="5" ry="9" fill="#ffffff" opacity=".12"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Salt Shaker Studio: way back to the shelf. Sits above the sticky header and scrolls away. -->
+<div style="max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1"><a href="/seasoning-lab/" style="display:inline-block;padding:10px 0;color:var(--ink-2);font-size:.86rem;text-decoration:none">‹ Seasoning Lab</a></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#tick"/></svg>Ticks of the Northeast</a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#vector">Vector</a><a href="#bite">The bite</a><a href="#lyme">Lyme</a><a href="#testing">Testing</a>
+      <a href="#treatment">Treatment</a><a href="#babesia">Babesia</a><a href="#others">Others</a>
+      <a href="#detective">Detective</a><a href="#cases">Cases</a><a href="#myths">Myths</a><a href="#quiz">Quiz</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="tTeach" aria-pressed="false" title="Show facilitator prompts"><span>✎</span><span class="lbl">Teaching notes</span></button>
+      <button class="iconbtn" id="tBig" aria-pressed="false" title="Larger text for projecting"><span>A⁺</span><span class="lbl">Projector</span></button>
+      <button class="iconbtn" id="tTheme" title="Toggle light / dark"><span id="themeIco">◐</span></button>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main class="wrap" id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">Interactive field guide · Med students &amp; IM residents</div>
+    <h1>Ticks of the <i>Northeast</i></h1>
+    <p class="lede">One small arachnid, a surprising number of diseases. Work through Lyme disease from bite to late arthritis, then meet the co-travelers — <em class="sci">Babesia</em>, <em class="sci">Anaplasma</em>, <em class="sci">Borrelia miyamotoi</em>, Powassan virus and the lone star tick's contributions.</p>
+    <div class="meta">
+      <span class="pill">⏱ 45–60 min as a chalk talk</span>
+      <span class="pill">11 interactive plates</span>
+      <span class="pill">Built on IDSA/AAN/ACR 2020 Lyme &amp; IDSA 2020 babesiosis guidelines</span>
+    </div>
+    <div class="callout gold" style="margin-top:18px"><b>Opening question.</b> It's mid-July. A 61-year-old from Cape Cod comes in with 5 days of fever to 39.4 °C, drenching sweats, and fatigue. No rash. Platelets 74K. <em>Before you scroll:</em> what's on your differential, and which single blood test would you send first?</div>
+    <div class="teach">Use this as a cold open. Have the room call out a differential; write it in two columns — "<i>Ixodes</i> can transmit" vs. "not tick-related". Come back to it at the Detective plate. Answer key: anaplasmosis and babesiosis lead (Lyme alone does <i>not</i> cause thrombocytopenia); first test = peripheral smear + PCR for <i>Anaplasma</i>/<i>Babesia</i>.</div>
+  </div>
+  <div>
+    <div class="ring-wrap">
+      <svg viewBox="-210 -210 420 420" id="ring" role="img" aria-label="Pathogens transmitted by Ixodes scapularis"></svg>
+    </div>
+    <div class="ring-caption" id="ringCap"><b>One tick, many passengers.</b><br>Tap a bubble to see what <em class="sci">Ixodes scapularis</em> (the blacklegged or "deer" tick) can carry in the Northeast.</div>
+  </div>
+</section>
+
+<!-- ================= I. VECTOR ================= -->
+<section class="plate" id="vector">
+  <div class="plate-head"><div class="plate-no">Plate I</div><h2>Meet the vector</h2><div class="sub">Life cycle, season, and why the nymph is the culprit</div></div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="kicker">Interactive · seasonality</div>
+      <h3>When is each stage looking for a host?</h3>
+      <p class="small">Drag the month slider. Curves are schematic (relative questing activity in the Northeast), not case counts.</p>
+      <svg id="seasonChart" viewBox="0 0 480 190" style="width:100%;height:auto;display:block"></svg>
+      <input type="range" id="month" min="0" max="11" value="5" aria-label="Month">
+      <div id="monthOut" class="result" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="kicker">Interactive · scale</div>
+      <h3>How big is it, really?</h3>
+      <div class="seg" id="sizeMode"><button class="on" data-m="mag">Magnified</button><button data-m="real">≈ Actual size</button></div>
+      <div class="stage-row" id="stages"></div>
+      <div id="stageInfo" class="result"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Interactive · regional risk</div>
+    <h3>Where in the Northeast?</h3>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <div class="seg" id="mapLayer" style="margin-bottom:12px">
+          <button class="on" data-l="lyme">Lyme</button><button data-l="babesia">Babesiosis</button><button data-l="anaplasma">Anaplasmosis</button><button data-l="powassan">Powassan</button><button data-l="lonestar">Lone star tick</button>
+        </div>
+        <div class="tilemap" id="tilemap"></div>
+        <div class="legend"><span><i style="background:var(--rust)"></i>High / established</span><span><i style="background:color-mix(in srgb,var(--rust) 45%,var(--card))"></i>Moderate / rising</span><span><i style="background:color-mix(in srgb,var(--rust) 15%,var(--card))"></i>Emerging / sporadic</span></div>
+      </div>
+      <div id="mapNote"></div>
+    </div>
+    <p class="small" style="margin-top:10px">Qualitative tiers synthesized from CDC surveillance trends; county-level risk varies a lot (e.g. coastal &amp; island counties). Check your state health department for current data.</p>
+  </div>
+
+  <div class="teach">Key concept: <b>nymphs</b> (~1.5 mm, late spring–summer) cause most human infections because they're tiny, bite when people are outdoors, and are already infected from their larval blood meal on a white-footed mouse. Adults are larger and more often found and removed before transmission. Ask: "Why is a fall/winter adult-tick bite still possible?" (adults quest any day above ~4 °C.)</div>
+</section>
+
+<!-- ================= II. THE BITE ================= -->
+<section class="plate" id="bite">
+  <div class="plate-head"><div class="plate-no">Plate II</div><h2>The bite: attachment time &amp; prophylaxis</h2><div class="sub">The single most common tickborne question in clinic</div></div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="kicker">Interactive · attachment clock</div>
+      <h3>How long was it attached?</h3>
+      <div style="display:flex;gap:14px;align-items:center">
+        <svg viewBox="-70 -80 140 160" style="width:110px;flex:none" aria-hidden="true">
+          <g id="engTick">
+            <g stroke="#2a1a12" stroke-width="3.2" fill="none" stroke-linecap="round" id="engLegs">
+              <path d="M-13 -20 C-26 -32 -36 -40 -46 -56"/><path d="M-16 -11 C-32 -16 -44 -20 -56 -30"/>
+              <path d="M-16 -1 C-34 2 -46 8 -56 18"/><path d="M-14 9 C-28 20 -36 34 -44 52"/>
+              <path d="M13 -20 C26 -32 36 -40 46 -56"/><path d="M16 -11 C32 -16 44 -20 56 -30"/>
+              <path d="M16 -1 C34 2 46 8 56 18"/><path d="M14 9 C28 20 36 34 44 52"/>
+            </g>
+            <path d="M-6 -30 L6 -30 L4 -48 L0 -53 L-4 -48 Z" fill="#2a1a12"/>
+            <ellipse id="engBody" cx="0" cy="4" rx="21" ry="29" fill="#9b3a20"/>
+            <ellipse cx="0" cy="-14" rx="15" ry="15" fill="#21140d"/>
+          </g>
+        </svg>
+        <div style="flex:1">
+          <div>Attached for <span class="readout" id="hrsOut">12 h</span></div>
+          <input type="range" id="hrs" min="0" max="96" value="12" aria-label="Hours attached">
+          <div class="small" id="engNote"></div>
+        </div>
+      </div>
+      <div class="pathlist" id="pathlist"></div>
+      <p class="small" style="margin-top:10px">Transmission windows are approximate (mostly animal models). The point: <b>Lyme needs time</b> (spirochetes migrate from the tick midgut to salivary glands after feeding begins), whereas Powassan virus is already in the salivary glands.</p>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Interactive · decision tool</div>
+      <h3>Should this patient get doxycycline prophylaxis?</h3>
+      <div id="pepQs"></div>
+      <div id="pepOut" class="result"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Mini-quiz · tick removal</div>
+    <h3>Your patient calls: "There's a tick on my leg right now." What do you tell them?</h3>
+    <div class="chips" id="removal"></div>
+    <div id="removalOut" class="result" style="display:none"></div>
+  </div>
+
+  <div class="teach">Things NOT to do after a bite: don't send Lyme serology (antibodies take weeks — a positive test now reflects a prior exposure), and don't send the tick for pathogen testing to guide treatment. Ask the room: "What should the patient watch for over the next 30 days?" (expanding rash, fever, flu-like illness).</div>
+</section>
+
+<!-- ================= III. LYME ================= -->
+<section class="plate" id="lyme">
+  <div class="plate-head"><div class="plate-no">Plate III</div><h2>Lyme disease: the natural history</h2><div class="sub"><em class="sci">Borrelia burgdorferi</em> — tap any manifestation on the timeline</div></div>
+  <div class="card">
+    <div class="timeline">
+      <div class="tl-zones">
+        <div class="tl-zone z1">Early localized<span class="t">3–30 days after bite</span><div class="tl-chips" data-z="1"></div></div>
+        <div class="tl-zone z2">Early disseminated<span class="t">weeks to a few months</span><div class="tl-chips" data-z="2"></div></div>
+        <div class="tl-zone z3">Late<span class="t">months (to years) if untreated</span><div class="tl-chips" data-z="3"></div></div>
+      </div>
+    </div>
+    <div id="tlOut" class="result"></div>
+  </div>
+  <div class="callout warn"><b>What Lyme does NOT do:</b> cause leukopenia, thrombocytopenia, hemolysis, or high-grade fever persisting on doxycycline. Those should make you look for a co-infection (Plate VI–VII).</div>
+
+  <div class="card">
+    <div class="kicker">Interactive · spot the rash</div>
+    <h3>Erythema migrans — or not?</h3>
+    <p class="small">EM is a clinical diagnosis. Read each vignette, look at the lesion (ruler in cm), and call it. Toggle skin tone — EM can look dusky, violaceous or bruise-like on darker skin and is diagnosed later in Black patients.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px">
+      <div class="seg" id="skinTone"><button class="on" data-t="0">Lighter skin</button><button data-t="1">Medium</button><button data-t="2">Darker skin</button></div>
+      <span class="small" id="rashScore"></span>
+    </div>
+    <div class="rash-grid" id="rashes"></div>
+  </div>
+  <div class="teach">EM teaching points: ≥5 cm; appears 3–30 days (median ~7–14) after the bite; expands over days; usually warm but only mildly itchy or painful. In US series, the majority are <b>uniformly red</b> — the classic bull's-eye is the minority. Up to ~20–30% of patients with Lyme never notice an EM. Ask: "What distinguishes a hypersensitivity reaction to the bite?" (&lt;5 cm, appears within 24–48 h, fades rather than expands).</div>
+</section>
+
+<!-- ================= IV. TESTING ================= -->
+<section class="plate" id="testing">
+  <div class="plate-head"><div class="plate-no">Plate IV</div><h2>Serologic testing, without tears</h2><div class="sub">Build a result and see how it should be interpreted</div></div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px">
+      <b>Load a scenario:</b>
+      <div class="chips" id="seroPresets"></div>
+    </div>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <h4>1 · Duration of symptoms</h4>
+        <div><span class="readout" id="daysOut">14 days</span></div>
+        <input type="range" id="days" min="1" max="365" value="14" aria-label="Days of symptoms">
+        <h4>2 · Testing algorithm</h4>
+        <div class="seg" id="algo"><button class="on" data-a="sttt">Standard (EIA → blot)</button><button data-a="mttt">Modified (EIA → EIA)</button></div>
+        <h4>3 · First-tier EIA</h4>
+        <div class="seg" id="tier1"><button data-v="neg">Negative</button><button data-v="eq">Equivocal</button><button class="on" data-v="pos">Positive</button></div>
+        <div id="tier2eia" style="display:none">
+          <h4>4 · Second (different) EIA</h4>
+          <div class="seg" id="tier2"><button class="on" data-v="neg">Negative</button><button data-v="pos">Positive</button></div>
+        </div>
+        <div id="seroOut" class="result"></div>
+      </div>
+      <div id="blotArea">
+        <h4>4 · Western blot <span class="small">(tap bands to toggle)</span></h4>
+        <div class="blot-wrap">
+          <div><div class="strip-title">IgM</div><div class="strip" id="stripM"></div><div class="strip-count" id="cntM"></div></div>
+          <div><div class="strip-title">IgG</div><div class="strip" id="stripG"></div><div class="strip-count" id="cntG"></div></div>
+        </div>
+        <p class="small" style="margin-top:10px">CDC criteria: IgM positive = ≥2 of 3 bands (23, 39, 41 kDa). IgG positive = ≥5 of 10 bands. The 41 kDa (flagellin) band is non-specific — many healthy people have it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Don't test</h3><ul class="tight"><li>Classic EM in an endemic area — treat.</li><li>Asymptomatic tick bite.</li><li>Nonspecific fatigue/myalgia alone (low pretest probability → false positives dominate).</li><li>"Test of cure" after treatment — antibodies persist for years.</li></ul></div>
+    <div class="card"><h3>Do test</h3><ul class="tight"><li>Suspected early disseminated disease (palsy, meningitis, carditis, radiculopathy).</li><li>Large-joint mono/oligoarthritis — serology is ~100% sensitive by then.</li><li>Atypical rash with exposure (acute + convalescent sera if negative).</li></ul></div>
+    <div class="card"><h3>Avoid entirely</h3><ul class="tight"><li>Urine antigen tests, CD57 counts, lymphocyte transformation tests.</li><li>"Lyme-literate" labs using non-CDC blot criteria.</li><li>Blood PCR for Lyme (poor sensitivity). Synovial-fluid PCR is useful; CSF antibody index for neuroborreliosis.</li></ul></div>
+  </div>
+  <div class="teach">Bayes is the lesson here. Ask: "If a test is 95% specific and you order it on 1,000 people with chronic fatigue and a 1% chance of Lyme, how many positives are false?" (~50 false positives vs ~8 true). The IgM-only-after-30-days trap is the single most common misinterpretation residents will see.</div>
+</section>
+
+<!-- ================= V. TREATMENT ================= -->
+<section class="plate" id="treatment">
+  <div class="plate-head"><div class="plate-no">Plate V</div><h2>Treatment builder</h2><div class="sub">Pick the manifestation, then adjust for the patient in front of you</div></div>
+  <div class="card">
+    <div class="feat-group"><div class="gl">Manifestation</div><div class="chips" id="txMan"></div></div>
+    <div class="feat-group"><div class="gl">Patient modifiers</div>
+      <div class="chips" id="txMod">
+        <button class="chip" data-m="peds">Child</button>
+        <button class="chip" data-m="preg">Pregnant / lactating</button>
+        <button class="chip" data-m="bla">β-lactam allergy</button>
+        <button class="chip" data-m="doxy">Can't take doxycycline</button>
+      </div>
+    </div>
+    <div id="txOut" class="result"></div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Interactive · Lyme carditis</div>
+    <h3>Adjust the ECG — admit or treat as an outpatient?</h3>
+    <div class="ecg-box"><svg id="ecg" viewBox="0 0 900 170" aria-label="Simulated rhythm strip"></svg></div>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <div class="seg" id="rhythm" style="margin-bottom:10px"><button class="on" data-r="1">Normal / 1° AV block</button><button data-r="w">2° Mobitz I</button><button data-r="m2">2° Mobitz II</button><button data-r="3">3° (complete)</button></div>
+        <div id="prWrap">PR interval <span class="readout" id="prOut">180 ms</span><input type="range" id="pr" min="120" max="450" step="10" value="180" aria-label="PR interval"></div>
+        <label class="row"><input type="checkbox" class="sx" value="syncope"> Syncope or presyncope</label>
+        <label class="row"><input type="checkbox" class="sx" value="cp"> Chest pain</label>
+        <label class="row"><input type="checkbox" class="sx" value="dysp"> Dyspnea / heart failure signs</label>
+      </div>
+      <div id="ecgOut" class="result" style="margin-top:0"></div>
+    </div>
+  </div>
+  <div class="teach">Carditis pearls: occurs in ~1% of reported cases, typically young men, 1–2 months after infection; conduction block can fluctuate within hours and can involve multiple levels of the conduction system. It nearly always resolves with antibiotics — avoid permanent pacemakers when a temporary wire will do. Get an ECG in Lyme patients with cardiac symptoms (palpitations, syncope, dyspnea, chest pain); routine ECGs for all EM patients are not recommended.</div>
+</section>
+
+<!-- ================= VI. BABESIA ================= -->
+<section class="plate" id="babesia">
+  <div class="plate-head"><div class="plate-no">Plate VI</div><h2>Babesiosis: malaria's northern cousin</h2><div class="sub"><em class="sci">Babesia microti</em> — an intraerythrocytic protozoan with the same tick, the same season</div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Who gets sick?</h3>
+      <p>Many infections are mild or asymptomatic. Severe disease clusters in patients who can't clear red-cell parasites:</p>
+      <ul class="tight"><li><b>Asplenia</b> (anatomic or functional)</li><li><b>Age &gt; 50</b></li><li><b>Immunosuppression</b>: rituximab and other B-cell depletion, malignancy, HIV, transplant</li><li>Transfusion recipients — <em>B. microti</em> is a classic transfusion-transmitted infection (blood is now screened in endemic states)</li></ul>
+      <h4>Clinical picture</h4>
+      <p>Gradual onset (1–4 weeks after bite) of fever, chills, sweats, fatigue, myalgias, dark urine. Labs: <b>hemolytic anemia</b> (↑LDH, ↑indirect bilirubin, ↓haptoglobin, ↑retic), <b>thrombocytopenia</b>, transaminitis.</p>
+      <h4>Complications</h4>
+      <p>ARDS, DIC, CHF, AKI, warm autoimmune hemolytic anemia weeks later, and <b>splenic infarct or rupture</b> (paradoxically, often in younger immunocompetent patients).</p>
+    </div>
+    <div class="card">
+      <h3>Diagnosis &amp; treatment</h3>
+      <dl class="facts">
+        <dt>Smear</dt><dd>Giemsa/Wright thin smear: ring forms, often several per cell, <b>tetrads ("Maltese cross")</b> are pathognomonic; <b>no hemozoin pigment</b>, no schizonts/gametocytes; extracellular merozoites.</dd>
+        <dt>PCR</dt><dd>More sensitive than smear; also useful to follow persistent/relapsing infection in the immunocompromised.</dd>
+        <dt>Mild–moderate</dt><dd><b>Atovaquone</b> 750 mg PO q12h + <b>azithromycin</b> 500 mg day 1, then 250 mg daily × 7–10 days.</dd>
+        <dt>Severe / hospitalized</dt><dd>Azithromycin 500 mg IV daily + atovaquone 750 mg PO q12h; step down when improving. Alternative: clindamycin + quinine (more toxicity).</dd>
+        <dt>Exchange transfusion</dt><dd>Consider for parasitemia <b>&gt;10%</b>, severe hemolysis, or severe pulmonary, renal or hepatic compromise.</dd>
+        <dt>Immunocompromised</dt><dd>Treat ≥6 weeks, including ≥2 weeks after the smear is negative; relapse and atovaquone/azithromycin resistance occur.</dd>
+        <dt>Asymptomatic +</dt><dd>Don't treat; recheck. Treat if parasitemia persists &gt;3 months.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Interactive · be the lab tech</div>
+    <h3>Count the parasitemia</h3>
+    <p class="small">Click every red cell you think is infected (rings or tetrads). Ignore platelets lying between cells. Then check your count. There's at least one Maltese cross hiding in the higher-parasitemia fields.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px">
+      <div class="seg" id="smearLvl"><button class="on" data-l="lo">Patient A</button><button data-l="mid">Patient B</button><button data-l="hi">Patient C</button></div>
+      <button class="btn sm" id="smearCheck">Check my count</button>
+      <button class="btn sm ghost" id="smearNew">New field</button>
+    </div>
+    <div class="smear-box"><svg id="smear" viewBox="0 0 640 400" aria-label="Simulated thin blood smear"></svg></div>
+    <div class="stats"><div class="stat"><span>Cells</span><b id="sTot">–</b></div><div class="stat"><span>You marked</span><b id="sMark">0</b></div><div class="stat"><span>Your parasitemia</span><b id="sPct">0%</b></div></div>
+    <div id="smearOut" class="result" style="display:none"></div>
+  </div>
+  <div class="teach">Contrast with <i>P. falciparum</i>: both have ring forms and can have multiply infected cells, but Babesia lacks hemozoin pigment and banana-shaped gametocytes — and a travel history should settle it. Ask: "Why might doxycycline 'not be working' in a patient being treated for Lyme or anaplasmosis?" → babesiosis is unaffected by doxycycline.</div>
+</section>
+
+<!-- ================= VII. OTHERS ================= -->
+<section class="plate" id="others">
+  <div class="plate-head"><div class="plate-no">Plate VII</div><h2>The rest of the bestiary</h2><div class="sub">Less common — but you'll miss them if they're not on your list</div></div>
+  <div class="card">
+    <div class="tabs" id="otherTabs"></div>
+    <div id="otherBody"></div>
+  </div>
+  <div class="card">
+    <h3>Side-by-side</h3>
+    <div class="tablewrap"><table id="cmpTable"></table></div>
+  </div>
+</section>
+
+<!-- ================= VIII. DETECTIVE ================= -->
+<section class="plate" id="detective">
+  <div class="plate-head"><div class="plate-no">Plate VIII</div><h2>Tickborne detective</h2><div class="sub">Select the features — watch the differential re-rank</div></div>
+  <div class="grid2" style="align-items:start">
+    <div class="card" id="featCard"></div>
+    <div class="card">
+      <h3>Leading considerations</h3>
+      <div class="bars" id="dBars"></div>
+      <div id="dNext" class="result"></div>
+      <p class="small" style="margin-top:10px">A teaching heuristic built from typical features — not a validated diagnostic score. Co-infection is common: features from two columns usually mean two organisms.</p>
+    </div>
+  </div>
+  <div class="teach">Run the opening case through this: summer, Cape Cod, high fever, thrombocytopenia → Anaplasma and Babesia rise. Then add "not improving after 48 h of doxycycline" and watch Babesia take over. Reinforce: test for both when one is found in a sick patient.</div>
+</section>
+
+<!-- ================= IX. CASES ================= -->
+<section class="plate" id="cases">
+  <div class="plate-head"><div class="plate-no">Plate IX</div><h2>Unfolding cases</h2><div class="sub">Information arrives one step at a time — commit before you see the next clue</div></div>
+  <div class="case-pick" id="casePick"></div>
+  <div class="card" id="caseCard"></div>
+</section>
+
+<!-- ================= X. MYTHS ================= -->
+<section class="plate" id="myths">
+  <div class="plate-head"><div class="plate-no">Plate X</div><h2>Myths, misconceptions &amp; "chronic Lyme"</h2><div class="sub">Tap a card to flip it</div></div>
+  <div class="flips" id="flips"></div>
+  <div class="card" style="margin-top:18px">
+    <h3>Post-treatment Lyme disease syndrome (PTLDS)</h3>
+    <div class="grid2">
+      <div>
+        <p>About 5–10% of appropriately treated patients report fatigue, musculoskeletal pain or cognitive complaints lasting &gt;6 months. These symptoms are real and can be disabling.</p>
+        <p>Four randomized placebo-controlled trials of prolonged IV and/or oral antibiotics (US and Europe) found <b>no durable benefit</b> — and real harm: line infections, <em class="sci">C. difficile</em>, ceftriaxone-associated biliary sludge, drug reactions.</p>
+      </div>
+      <div>
+        <h4>What helps</h4>
+        <ul class="tight"><li>Validate symptoms; avoid the "it's all in your head" vs. "it's chronic infection" binary.</li><li>Re-examine the diagnosis — was it Lyme in the first place? Look for thyroid disease, sleep disorders, depression, inflammatory arthritis, fibromyalgia, MS.</li><li>Graded activity, sleep, symptom-directed treatment; most improve over months.</li><li>Keep the relationship — patients who feel dismissed often end up with unproven, harmful therapies.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= XI. QUIZ ================= -->
+<section class="plate" id="quiz">
+  <div class="plate-head"><div class="plate-no">Plate XI</div><h2>Board-style check</h2><div class="sub">12 questions · instant feedback</div></div>
+  <div class="card" id="quizCard"></div>
+  <div class="card">
+    <h3>Pearls to take to the wards</h3>
+    <ol class="pearls">
+      <li><b>EM is a clinical diagnosis.</b> Don't test it — treat it. Most aren't bull's-eyes.</li>
+      <li><b>Prophylaxis is one dose</b> of doxycycline 200 mg within 72 h — only for an identified <i>Ixodes</i> tick attached ≥36 h in an endemic area.</li>
+      <li><b>IgM-only after 30 days</b> of symptoms is not Lyme. Untreated infection beyond a month produces IgG.</li>
+      <li><b>Lyme doesn't cause cytopenias.</b> Leukopenia/thrombocytopenia → Anaplasma; hemolysis → Babesia.</li>
+      <li><b>Not better 48 h into doxycycline?</b> Think babesiosis (or another diagnosis).</li>
+      <li><b>PR ≥300 ms = admit</b> for monitoring and IV ceftriaxone; block can worsen fast.</li>
+      <li><b>Bilateral facial palsy</b> in summer in the Northeast is Lyme until proven otherwise.</li>
+      <li><b>Lyme arthritis:</b> 28 days of oral therapy; persistent swelling isn't always ongoing infection.</li>
+      <li><b>Asplenic or on rituximab?</b> Babesiosis can be fulminant; exchange transfusion for parasitemia &gt;10% or organ failure.</li>
+      <li><b>No prolonged antibiotics for PTLDS</b> — four RCTs, no durable benefit, real harms.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Sources &amp; further reading:</b> Lantos PM et al. 2020 IDSA/AAN/ACR Clinical Practice Guidelines for the Prevention, Diagnosis and Treatment of Lyme Disease (<i>Clin Infect Dis</i> 2021;72:e1–e48) · Krause PJ et al. 2020 IDSA/SHEA Guideline on Babesiosis (<i>Clin Infect Dis</i> 2021;72:e49–e64) · CDC Tickborne Diseases of the United States: A Reference Manual for Healthcare Providers · Biggs HM et al. Diagnosis and management of tickborne rickettsial diseases (<i>MMWR Recomm Rep</i> 2016;65(2)).</p>
+    <p>For education only. Doses are typical adult doses for normal renal and hepatic function; verify against current guidelines and local resources before prescribing. Epidemiologic tiers are qualitative and change year to year.</p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const NS="http://www.w3.org/2000/svg";
+
+/* ================= global toggles ================= */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const root=document.documentElement;
+function applyTheme(t){ if(t){root.setAttribute("data-theme",t)} }
+applyTheme(store.get("tick-theme"));
+$("#tTheme").onclick=()=>{
+  const cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const nx=cur==="dark"?"light":"dark"; applyTheme(nx); store.set("tick-theme",nx);
+};
+$("#tTeach").onclick=e=>{const on=document.body.classList.toggle("teaching");e.currentTarget.setAttribute("aria-pressed",on)};
+$("#tBig").onclick=e=>{const on=root.classList.toggle("big");e.currentTarget.setAttribute("aria-pressed",on)};
+
+/* nav + progress */
+const links=$$("#navlinks a");
+window.addEventListener("scroll",()=>{
+  const h=document.documentElement; $("#progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  let cur=null; for(const a of links){const s=$(a.getAttribute("href")); if(s && s.getBoundingClientRect().top<120) cur=a;}
+  links.forEach(a=>a.classList.toggle("on",a===cur));
+},{passive:true});
+
+function seg(id,fn){const s=$(id); s.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return; $$("button",s).forEach(x=>x.classList.toggle("on",x===b)); fn(b.dataset);});}
+
+/* generic MCQ */
+function mcq(host,{stem,opts,fb},onDone){
+  const L="ABCDEFG";
+  host.innerHTML=`<div class="mcq"><div class="stem">${stem}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="lt">${L[i]}</span><span>${o[0]}</span></button>`).join("")}</div><div class="fb"></div></div>`;
+  const bs=$$(".opt",host);
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i, ok=opts[i][1];
+    bs.forEach((x,j)=>{x.disabled=true; if(opts[j][1])x.classList.add("right"); else if(j===i)x.classList.add("wrong"); else x.classList.add("dim");});
+    const f=$(".fb",host); f.innerHTML=(ok?"<b style='color:var(--good)'>Correct.</b> ":"<b style='color:var(--bad)'>Not quite.</b> ")+fb; f.classList.add("show");
+    onDone&&onDone(ok);
+  });
+}
+
+/* ================= HERO ring ================= */
+const PATH=[
+  {n:"Borrelia burgdorferi",s:"Lyme",c:"--rust",d:"<b><i>Borrelia burgdorferi</i> → Lyme disease.</b><br>~90,000 cases reported nationally in 2023 (CDC estimates ~476,000 diagnosed and treated each year). The Northeast carries most of it."},
+  {n:"Babesia microti",s:"Babesia",c:"--plum",d:"<b><i>Babesia microti</i> → babesiosis.</b><br>Intraerythrocytic parasite; hemolysis &amp; thrombocytopenia. Severe in asplenic, older &amp; immunosuppressed patients. Also transfusion-transmitted."},
+  {n:"Anaplasma phagocytophilum",s:"Anaplasma",c:"--slate",d:"<b><i>Anaplasma phagocytophilum</i> → anaplasmosis.</b><br>Infects neutrophils; fever, leukopenia, thrombocytopenia, transaminitis. Morulae on smear in a minority. Doxycycline."},
+  {n:"Borrelia miyamotoi",s:"B. miyamotoi",c:"--ochre",d:"<b><i>Borrelia miyamotoi</i> → hard-tick relapsing fever.</b><br>Fever without EM, cytopenias; Lyme serology often negative. Meningoencephalitis in immunosuppressed hosts."},
+  {n:"Powassan virus",s:"Powassan",c:"--forest",d:"<b>Powassan virus (deer tick virus lineage).</b><br>Flavivirus encephalitis; transmitted in as little as 15 minutes of attachment. ~10% of neuroinvasive cases fatal; sequelae common."},
+  {n:"Ehrlichia muris eauclairensis",s:"E. muris",c:"--muted",d:"<b><i>Ehrlichia muris eauclairensis</i>.</b><br>Upper Midwest (WI/MN) — not the Northeast. Included because the same tick species carries it; a reminder that geography matters."},
+  {n:"Other ticks",s:"Other ticks",c:"--ink-2",dash:1,d:"<b>Not from <i>Ixodes</i>:</b> the <b>lone star tick</b> (<i>Amblyomma americanum</i>) → <i>Ehrlichia chaffeensis</i>, alpha-gal syndrome, STARI; the <b>dog tick</b> (<i>Dermacentor</i>) → RMSF, tularemia. Both expanding in the Northeast."}
+];
+(function(){
+  const g=$("#ring"); let h=`<circle r="150" fill="none" style="stroke:var(--line-2)" stroke-dasharray="3 6"/><use href="#tick" x="-62" y="-72" width="124" height="144"/>`;
+  PATH.forEach((p,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/PATH.length, x=Math.cos(a)*150, y=Math.sin(a)*150;
+    h+=`<g class="pbubble" data-i="${i}" tabindex="0" role="button" aria-label="${p.n}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="40" style="fill:var(--card);stroke:var(${p.c})" stroke-width="2" ${p.dash?'stroke-dasharray="5 4"':''}/>`+
+       p.s.split(" ").map((w,k,arr)=>`<text x="${x.toFixed(1)}" y="${(y+4+(k-(arr.length-1)/2)*13).toFixed(1)}" text-anchor="middle" style="fill:var(${p.c})" ${p.dash?'':'font-style="italic"'}>${w}</text>`).join("")+`</g>`;
+  });
+  g.innerHTML=h;
+  const pick=el=>{ $$(".pbubble",g).forEach(b=>b.classList.toggle("on",b===el)); $("#ringCap").innerHTML=PATH[+el.dataset.i].d; };
+  $$(".pbubble",g).forEach(b=>{b.onclick=()=>pick(b); b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(b)}}});
+})();
+
+/* ================= I. season chart ================= */
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const SEAS={
+  nymph:[0,0,.05,.2,.65,1,.85,.4,.15,.05,0,0],
+  adult:[.15,.15,.45,.6,.35,.1,0,.05,.2,.85,1,.35],
+  larva:[0,0,0,0,.05,.15,.5,1,.7,.2,0,0],
+  lyme:[.05,.04,.06,.12,.35,.85,1,.6,.3,.2,.15,.07]
+};
+const MNOTE=[
+ "Winter: adults still quest on days above freezing. Lyme onset is uncommon but not zero — ask about winter hikes and warm spells.",
+ "Winter lull. A positive Lyme test in February with no rash usually reflects past exposure.",
+ "Early spring: overwintered adults resume questing. Snow-melt yard work exposures.",
+ "Adults active; nymphs just starting. Early EM cases trickle in.",
+ "Nymphs emerging — the dangerous season begins. Tiny, unnoticed, attached for days.",
+ "Peak nymph activity. Peak EM, anaplasmosis and babesiosis exposure. This is the month for the opening case.",
+ "Highest Lyme onset (exposures from June). Babesiosis and anaplasmosis peak too.",
+ "Larvae peak (they rarely carry <i>B. burgdorferi</i>, but can carry <i>B. miyamotoi</i>, which passes transovarially). Late summer EM and early disseminated cases.",
+ "Larvae fading; early disseminated (palsy, carditis) presentations from summer infections show up now.",
+ "Adults surge — second, smaller wave of exposure (hunters, leaf raking). Adult ticks are bigger and more often noticed.",
+ "Peak adult activity. Arthritis presentations from summer infections are common in autumn clinics.",
+ "Adults active on mild days. Late Lyme arthritis presentations continue through winter."
+];
+function drawSeason(m){
+  const W=480,x0=40,x1=468,y0=22,y1=160, X=i=>x0+i*(x1-x0)/11, Y=v=>y1-v*(y1-y0);
+  const line=arr=>arr.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(" ");
+  let s=`<path d="${line(SEAS.lyme)} L${X(11)} ${y1} L${X(0)} ${y1} Z" style="fill:var(--rust-2)"/>`;
+  s+=`<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" style="stroke:var(--line-2)"/>`;
+  s+=`<line x1="${X(m)}" x2="${X(m)}" y1="${y0-8}" y2="${y1}" style="stroke:var(--ink)" stroke-dasharray="3 3"/>`;
+  [["nymph","--rust",3],["adult","--slate",2],["larva","--ochre",2]].forEach(([k,c,w])=>{
+    s+=`<path d="${line(SEAS[k])}" fill="none" style="stroke:var(${c})" stroke-width="${w}" stroke-linejoin="round"/>`;
+    s+=`<circle cx="${X(m)}" cy="${Y(SEAS[k][m])}" r="4" style="fill:var(${c})"/>`;
+  });
+  MON.forEach((n,i)=>s+=`<text x="${X(i)}" y="178" text-anchor="middle" font-size="10" style="fill:var(${i===m?'--ink':'--muted'})" font-weight="${i===m?700:400}">${n}</text>`);
+  s+=`<g font-size="10.5" font-weight="600"><text x="${x0}" y="12" style="fill:var(--rust)">━ Nymphs</text><text x="${x0+80}" y="12" style="fill:var(--slate)">━ Adults</text><text x="${x0+150}" y="12" style="fill:var(--ochre)">━ Larvae</text><text x="${x0+222}" y="12" style="fill:var(--muted)">▇ Lyme onset (relative)</text></g>`;
+  $("#seasonChart").innerHTML=s;
+  const lvl=v=>v>.7?"high":v>.3?"moderate":v>.05?"low":"minimal";
+  $("#monthOut").innerHTML=`<h4>${["January","February","March","April","May","June","July","August","September","October","November","December"][m]}</h4>
+  <div class="small">Nymphs: <b>${lvl(SEAS.nymph[m])}</b> · Adults: <b>${lvl(SEAS.adult[m])}</b> · Larvae: <b>${lvl(SEAS.larva[m])}</b></div><p style="margin-bottom:0">${MNOTE[m]}</p>`;
+}
+$("#month").oninput=e=>drawSeason(+e.target.value); drawSeason(5);
+
+/* stages */
+const STAGES=[
+ {n:"Larva",mm:.8,sz:"~0.8 mm",px:16,t:"6 legs. Hatch uninfected with <i>B. burgdorferi</i> (no transovarial passage) and acquire it feeding on white-footed mice and other small mammals in late summer. Rarely transmit Lyme to people."},
+ {n:"Nymph",mm:1.5,sz:"~1.5 mm · poppy seed",px:28,t:"<b>Responsible for most human Lyme, babesiosis and anaplasmosis.</b> Quest May–July; small enough to go unnoticed for the 36–72 h needed to transmit. 8 legs, no dark scutum contrast."},
+ {n:"Adult ♀",mm:3,sz:"~3 mm · sesame seed",px:50,t:"Red-orange body with black scutum. Quest Oct–Nov and early spring; feed on deer (deer sustain tick populations but aren't infection reservoirs). Larger, so often found and removed sooner."},
+ {n:"Engorged ♀",mm:10,sz:"up to ~10 mm",px:72,eng:1,t:"Grey, raisin-like. A fully engorged tick has fed for days — the attachment history that matters for prophylaxis. Females then drop off and lay ~2,000 eggs."}
+];
+let sizeMode="mag", stageSel=1;
+function drawStages(){
+  $("#stages").innerHTML=STAGES.map((s,i)=>{
+    let vis;
+    if(sizeMode==="real") vis=`<span class="dot-real" style="width:${s.mm}mm;height:${s.mm*(s.eng?1.2:1.3)}mm;${s.eng?'background:#7d7873':''}"></span>`;
+    else if(s.eng) vis=`<svg viewBox="-60 -70 120 140" width="${s.px}" height="${s.px*1.17}"><g stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-12 -34 L-30 -46"/><path d="M-14 -28 L-34 -32"/><path d="M12 -34 L30 -46"/><path d="M14 -28 L34 -32"/></g><ellipse cx="0" cy="6" rx="40" ry="50" fill="#8a847e"/><ellipse cx="-12" cy="-6" rx="10" ry="18" fill="#fff" opacity=".18"/><ellipse cx="0" cy="-38" rx="9" ry="8" fill="#21140d"/><path d="M-4 -44 L4 -44 L0 -56Z" fill="#21140d"/></svg>`;
+    else vis=`<svg width="${s.px}" height="${s.px*1.17}"><use href="#tick"/></svg>`;
+    return `<button class="stage ${i===stageSel?'on':''}" data-i="${i}"><div class="sz">${vis}</div><div class="nm">${s.n}</div><div class="mm">${s.sz}</div></button>`;
+  }).join("");
+  $("#stageInfo").innerHTML=`<h4>${STAGES[stageSel].n}</h4>${STAGES[stageSel].t}${sizeMode==="real"?'<div class="small" style="margin-top:6px">"Actual size" uses CSS millimetres — close on most laptop screens, imperfect on phones and projectors.</div>':''}`;
+  $$("#stages .stage").forEach(b=>b.onclick=()=>{stageSel=+b.dataset.i;drawStages()});
+}
+seg("#sizeMode",d=>{sizeMode=d.m;drawStages()}); drawStages();
+
+/* tile map */
+const TILES=[["ME",0,4],["VT",1,2],["NH",1,3],["NY",2,1],["MA",2,2],["PA",3,0],["NJ",3,1],["CT",3,2],["RI",3,3],["MD",4,0],["DE",4,1]];
+const TIER={
+ lyme:{ME:3,NH:3,VT:3,MA:3,RI:3,CT:3,NY:3,NJ:3,PA:3,DE:2,MD:2},
+ babesia:{CT:3,RI:3,MA:3,NY:3,NJ:2,ME:2,NH:2,VT:1,PA:1,MD:1,DE:1},
+ anaplasma:{ME:3,VT:3,NH:3,RI:3,MA:3,NY:3,CT:2,NJ:1,PA:1,MD:1,DE:1},
+ powassan:{ME:2,MA:2,NY:2,NH:2,CT:2,PA:1,NJ:1,VT:1,RI:1,MD:0,DE:0},
+ lonestar:{NJ:3,DE:3,MD:3,NY:2,CT:2,RI:2,PA:2,MA:1,ME:0,NH:0,VT:0}
+};
+const MAPNOTE={
+ lyme:"<h4>Lyme disease</h4><p>Essentially the whole region is endemic; the highest per-capita incidence is typically in northern New England (ME, VT, NH) and southern New England/eastern NY. Endemic range has spread north and west over three decades as forests, deer and climate changed.</p>",
+ babesia:"<h4>Babesiosis</h4><p>Historic foci: Nantucket, Martha's Vineyard, Block Island, eastern Long Island, coastal CT. Now spreading inland and north — CDC added ME, NH and VT as endemic states in 2023 after case counts climbed sharply.</p>",
+ anaplasma:"<h4>Anaplasmosis</h4><p>Highest incidence in northern New England (ME, VT), RI and parts of NY/MA. Tracks the deer tick but its geography differs from Lyme — it's common where you might not expect it.</p>",
+ powassan:"<h4>Powassan virus</h4><p>Rare (dozens of cases/year nationally) but rising, mostly ME, MA, NY, NH, CT and the upper Midwest. Testing via state lab/CDC — send it for unexplained encephalitis after tick exposure.</p>",
+ lonestar:"<h4>Lone star tick (<i>Amblyomma americanum</i>)</h4><p>A southern tick that has established on Long Island, coastal NJ/CT/RI and parts of MA (Cape &amp; islands). Brings <i>Ehrlichia chaffeensis</i>, alpha-gal syndrome and STARI. Aggressive biter; adult female has a single white dot.</p>"
+};
+function drawMap(l){
+  const grid=Array.from({length:25},()=>"<div></div>");
+  TILES.forEach(([s,r,c])=>{
+    const t=TIER[l][s]||0, pct=[0,15,45,100][t];
+    const bg=t?`color-mix(in srgb,var(--rust) ${pct}%,var(--card))`:"var(--paper-2)";
+    const fg=t===3?"var(--paper)":"var(--ink)";
+    grid[r*5+c]=`<div class="tile" style="background:${bg};color:${fg}" title="${s}">${s}<span>${["—","emerging","moderate","high"][t]}</span></div>`;
+  });
+  $("#tilemap").innerHTML=grid.join(""); $("#mapNote").innerHTML=MAPNOTE[l];
+}
+seg("#mapLayer",d=>drawMap(d.l)); drawMap("lyme");
+
+/* ================= II. attachment ================= */
+const ATT=[
+ {n:"Powassan virus",a:0,b:1,lab:"minutes"},
+ {n:"<i>B. miyamotoi</i>",a:8,b:40,lab:"<24 h?"},
+ {n:"<i>Anaplasma</i>",a:12,b:48,lab:"~24 h"},
+ {n:"<i>B. burgdorferi</i> (Lyme)",a:24,b:72,lab:"≥36 h"},
+ {n:"<i>Babesia microti</i>",a:30,b:80,lab:"≥36–48 h"}
+];
+function drawAtt(h){
+  $("#hrsOut").textContent=h<1?"<1 h":h+" h";
+  const f=clamp(h/84,0,1);
+  const lerp=(a,b)=>Math.round(a+(b-a)*f);
+  const body=$("#engBody"); body.setAttribute("rx",21+f*19); body.setAttribute("ry",29+f*19); body.setAttribute("cy",4+f*12);
+  body.setAttribute("fill",`rgb(${lerp(155,138)},${lerp(58,132)},${lerp(32,126)})`);
+  $("#engNote").textContent=h<24?"Flat — easily missed, especially a nymph.":h<48?"Starting to swell; scutum still prominent.":h<72?"Visibly engorged — attached ≥36 h is likely.":"Fully engorged; would soon drop off.";
+  $("#pathlist").innerHTML=ATT.map(p=>{
+    const r=clamp((h-p.a)/(p.b-p.a),0,1);
+    const st=r===0?"unlikely":r<.5?"possible":r<1?"likely":"high";
+    return `<div class="pathrow"><span>${p.n}</span><div class="bar"><i style="width:${(r*100).toFixed(0)}%;opacity:${.35+r*.65}"></i></div><span class="st">${p.lab}</span></div>`;
+  }).join("")+`<div class="small" style="margin-top:4px">Bar = relative chance that transmission has occurred by this point. ${h>=36?"<b style='color:var(--rust)'>≥36 h: meets the attachment criterion for Lyme prophylaxis.</b>":"&lt;36 h: Lyme prophylaxis not indicated on attachment time alone."}</div>`;
+}
+$("#hrs").oninput=e=>drawAtt(+e.target.value); drawAtt(12);
+
+/* PEP tool */
+const PEPQ=[
+ ["ix","Tick identified as <i>Ixodes</i> (blacklegged/deer tick) nymph or adult?","Photo or the tick itself; patients often can't tell"],
+ ["end","Bite acquired in a highly endemic area?","Most of the Northeast, upper Midwest, mid-Atlantic"],
+ ["att","Attached ≥36 hours, or engorged?","Estimate from engorgement and time since outdoor exposure"],
+ ["win","Can prophylaxis start within 72 h of removal?",""],
+ ["ci","Contraindication to doxycycline?","e.g., pregnancy, true allergy"]
+];
+const pep={};
+$("#pepQs").innerHTML=PEPQ.map(([k,q,s])=>`<div class="qrow"><div class="q">${q}${s?`<small>${s}</small>`:""}</div><div class="yn" data-k="${k}"><button class="y" data-v="y">Yes</button><button class="n" data-v="n">No</button><button class="u" data-v="u">Unsure</button></div></div>`).join("");
+$$("#pepQs .yn").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("button",g).forEach(x=>x.classList.toggle("on",x===b));pep[g.dataset.k]=b.dataset.v;pepEval()});
+function pepEval(){
+  const o=$("#pepOut"); o.className="result";
+  const crit=["ix","end","att"];
+  if(crit.some(k=>pep[k]==="n")){o.classList.add("bad");o.innerHTML="<h4>No prophylaxis</h4>Not a high-risk bite. Reassure, and ask the patient to watch the site and their temperature for 30 days: an expanding rash or a flu-like illness should prompt a visit (and treatment, not PEP).";return}
+  if(pep.win==="n"){o.classList.add("bad");o.innerHTML="<h4>Too late for prophylaxis</h4>Single-dose doxycycline has only been studied within 72 h of removal. Observe for 30 days; treat EM or a febrile illness if it develops.";return}
+  if(crit.some(k=>pep[k]==="u")){o.classList.add("mid");o.innerHTML="<h4>Equivocal-risk bite → generally observe</h4>The 2020 guideline recommends prophylaxis only for <b>high-risk</b> bites (all three criteria met) and recommends against it for equivocal or low-risk bites. Shared decision-making is reasonable; if the tick is available, have it identified. Observe for 30 days.";return}
+  if(PEPQ.some(([k])=>!pep[k])){o.innerHTML="<span class='small'>Answer all five questions to see a recommendation.</span>";return}
+  if(pep.ci==="y"){o.classList.add("mid");o.innerHTML="<h4>High-risk bite, but doxycycline contraindicated</h4>Other agents (e.g., amoxicillin) have <b>no</b> evidence as single-dose prophylaxis and would require a full treatment course — not recommended. Observe for 30 days and treat promptly if EM or illness develops.";return}
+  o.classList.add("good");o.innerHTML="<h4>Single-dose doxycycline</h4><b>Adults: 200 mg PO once.</b> Children (any age): 4.4 mg/kg, max 200 mg — a single dose doesn't stain teeth. Reduces EM risk (~87% relative reduction in the original trial; NNT roughly 50 in a typical endemic area). Doesn't prevent babesiosis, and its effect on anaplasmosis is unproven — still counsel 30 days of watchful waiting.";
+}
+pepEval();
+
+/* removal */
+const REM=[
+ ["Grasp close to the skin with fine-tipped tweezers; steady upward pull",1,"Correct. Pull straight up with even pressure; don't twist or jerk. If mouthparts break off and can't be removed easily, leave them — they don't transmit infection."],
+ ["Smother it with petroleum jelly or nail polish first",0,"No — waiting for it to 'back out' prolongs attachment, and it can irritate the tick. Remove it now."],
+ ["Touch it with a hot match",0,"No — may cause regurgitation and burns. Remove mechanically."],
+ ["Twist counter-clockwise",0,"Ticks aren't threaded. Twisting tends to tear the mouthparts. Steady straight pull."],
+ ["Squeeze the body with fingers",0,"Avoid crushing the body — use tweezers at the mouthparts."],
+ ["Clean the site; snap a photo or save the tick in a sealed bag",1,"Good. A photo lets a clinician identify species, life stage and degree of engorgement — exactly what the prophylaxis decision needs. Don't send it for pathogen testing to guide treatment."],
+ ["Get Lyme serology today",0,"No — antibodies take 2–4+ weeks to appear; a test today only reflects past exposures."]
+];
+$("#removal").innerHTML=REM.map((r,i)=>`<button class="chip" data-i="${i}">${r[0]}</button>`).join("");
+$$("#removal .chip").forEach(b=>b.onclick=()=>{const r=REM[+b.dataset.i];b.style.background=r[1]?"var(--good-2)":"var(--bad-2)";b.style.borderColor=r[1]?"var(--good)":"var(--bad)";const o=$("#removalOut");o.style.display="block";o.className="result "+(r[1]?"good":"bad");o.innerHTML=r[2];});
+
+/* ================= III. Lyme timeline ================= */
+const MAN=[
+ {z:1,k:"em",n:"Erythema migrans",tx:"em",t:"<b>~70–80% of patients.</b> Expanding erythema ≥5 cm at the bite site, 3–30 days after the bite. Often accompanied by fatigue, myalgia, headache, low-grade fever. Clinical diagnosis — don't test."},
+ {z:1,k:"flu",n:"Flu-like illness without rash",tx:"em",t:"Fever, myalgia, headache, arthralgia in summer — 'summer flu'. Serology is often negative this early. If cytopenias or high fever, think Anaplasma/Babesia/<i>B. miyamotoi</i> instead of (or in addition to) Lyme."},
+ {z:2,k:"mem",n:"Multiple EM",tx:"em",t:"Secondary lesions from spirochetemia. Same oral treatment as single EM, but examine for neurologic and cardiac involvement."},
+ {z:2,k:"palsy",n:"Facial nerve palsy",tx:"palsy",t:"The most common neurologic manifestation; can be <b>bilateral</b> (rare in Bell's palsy). Serology usually positive. LP only if meningitis is suspected clinically."},
+ {z:2,k:"men",n:"Lymphocytic meningitis",tx:"neuro",t:"Headache, mild neck stiffness, CSF lymphocytic pleocytosis with modest protein elevation, normal glucose. Usually subacute, not as toxic-appearing as bacterial meningitis."},
+ {z:2,k:"rad",n:"Painful radiculoneuritis",tx:"neuro",t:"Severe dermatomal/radicular pain ± weakness, often worse at night; can mimic disc disease or zoster without rash. Bannwarth syndrome in Europe."},
+ {z:2,k:"card",n:"Carditis / AV block",tx:"carditis",t:"~1% of cases. Fluctuating AV block (1°→ complete within hours), occasionally myopericarditis. Symptoms: lightheadedness, syncope, palpitations, dyspnea. See the ECG tool in Plate V."},
+ {z:2,k:"lymph",n:"Borrelial lymphocytoma",tx:"em",t:"Bluish-red nodule on earlobe or nipple. Mostly European (<i>B. afzelii</i>/<i>garinii</i>); rare in the US."},
+ {z:3,k:"arth",n:"Lyme arthritis",tx:"arth",t:"Mono- or oligoarthritis of large joints, <b>knee</b> in &gt;90%. Big effusion, relatively little pain; intermittent attacks. Synovial WBC typically 10,000–25,000. IgG serology strongly positive (essentially always). Many have no recalled EM."},
+ {z:3,k:"lneuro",n:"Late neuroborreliosis",tx:"neuro",t:"Rare in the US: subtle encephalopathy, peripheral polyneuropathy; encephalomyelitis rarer still. Requires objective evidence (CSF antibody index, nerve conduction). Not the same as nonspecific fatigue."},
+ {z:3,k:"aca",n:"Acrodermatitis chronica atrophicans",tx:"aca",t:"Violaceous, later atrophic skin on extensor extremities. European (<i>B. afzelii</i>); essentially not seen in US-acquired infection."}
+];
+let manSel="em";
+function drawTL(){
+  $$(".tl-chips").forEach(c=>c.innerHTML=MAN.filter(m=>m.z==c.dataset.z).map(m=>`<button class="tl-chip ${m.k===manSel?'on':''}" data-k="${m.k}">${m.n}</button>`).join(""));
+  const m=MAN.find(x=>x.k===manSel);
+  $("#tlOut").innerHTML=`<h4>${m.n}</h4><p style="margin:0 0 8px">${m.t}</p><button class="btn sm ghost" data-goto="${m.tx}">How do I treat this? →</button>`;
+  $$(".tl-chip").forEach(b=>b.onclick=()=>{manSel=b.dataset.k;drawTL()});
+  $("#tlOut [data-goto]").onclick=e=>{txSel=e.currentTarget.dataset.goto;drawTx();$("#treatment").scrollIntoView()};
+}
+
+/* rash generator */
+const TONES=[{s:"#efc7a4",s2:"#e4b892",e:"200,58,48"},{s:"#c48e66",s2:"#b47f58",e:"150,40,36"},{s:"#6e442f",s2:"#5f3a28",e:"70,18,30"}];
+let tone=0;
+function rashSVG(r,i){
+  const T=TONES[tone], W=320,H=210, cm=14, id="r"+i+"t"+tone;
+  const E=a=>`rgba(${T.e},${a})`;
+  const grad={
+    homog:[[0,.72],[.7,.62],[.9,.45],[1,0]],
+    vesic:[[0,.8],[.7,.62],[.9,.45],[1,0]],
+    target:[[0,.85],[.1,.75],[.17,.08],[.5,.06],[.62,.7],[.86,.6],[1,0]],
+    small:[[0,.9],[.55,.6],[1,0]]
+  };
+  const gdef=(gid,stops)=>`<radialGradient id="${gid}">${stops.map(([o,a])=>`<stop offset="${o*100}%" stop-color="${E(a)}"/>`).join("")}</radialGradient>`;
+  let defs=`<filter id="${id}b"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="${id}c"><feGaussianBlur stdDeviation="9"/></filter>`;
+  let body="";
+  const pores=Array.from({length:40},(_,k)=>`<circle cx="${(k*73)%W}" cy="${(k*41)%H}" r="1" fill="${T.s2}"/>`).join("");
+  if(r.type==="multi"){
+    defs+=gdef(id+"g",grad.homog);
+    [[70,60,3.5],[190,50,5.5],[260,130,4],[120,145,6],[210,175,3]].forEach(([x,y,d],k)=>body+=`<ellipse cx="${x}" cy="${y}" rx="${d*cm/2}" ry="${d*cm/2*.78}" transform="rotate(${k*23} ${x} ${y})" fill="url(#${id}g)" filter="url(#${id}b)"/>`);
+  } else if(r.type==="cell"){
+    body=`<path d="M60 150 C40 100 90 60 150 70 C210 60 260 100 250 150 C240 190 140 200 100 185 Z" fill="${E(.6)}" filter="url(#${id}c)"/>
+      <path d="M215 95 C240 70 270 45 310 20" stroke="${E(.55)}" stroke-width="9" fill="none" filter="url(#${id}b)" stroke-linecap="round"/>
+      <path d="M118 150 l26 -6" stroke="#7a2b1f" stroke-width="2.2" opacity=".8"/>`;
+  } else {
+    const g=grad[r.type]; defs+=gdef(id+"g",g);
+    const d=r.size*cm;
+    body=`<ellipse cx="160" cy="100" rx="${d/2}" ry="${d/2*.8}" transform="rotate(-14 160 100)" fill="url(#${id}g)" filter="url(#${id}b)"/>`;
+    if(r.type==="vesic") body+=[[-6,-3],[4,-6],[2,5],[-3,6],[8,2],[-9,3]].map(([x,y])=>`<circle cx="${160+x}" cy="${100+y}" r="2.6" fill="#f3e6c7" opacity=".9" stroke="${E(.6)}" stroke-width=".6"/>`).join("")+`<ellipse cx="160" cy="100" rx="5" ry="4" fill="#6b4a2a" opacity=".55"/>`;
+    if(r.type==="small") body+=`<circle cx="160" cy="100" r="9" fill="${E(.3)}"/>`;
+    body+=`<circle cx="160" cy="100" r="1.8" fill="#2a1410"/>`;
+  }
+  const ruler=`<g transform="translate(12 ${H-22})"><rect width="${5*cm+8}" height="16" rx="2" fill="#fbf7ea" opacity=".92"/>${[0,1,2,3,4,5].map(k=>`<line x1="${4+k*cm}" x2="${4+k*cm}" y1="0" y2="${k%5?6:9}" stroke="#333"/>`).join("")}<text x="${4+5*cm/2}" y="14" font-size="8" text-anchor="middle" fill="#333" font-family="sans-serif">5 cm</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Simulated skin lesion"><defs>${defs}</defs><rect width="${W}" height="${H}" fill="${T.s}"/>${pores}${body}${ruler}</svg>`;
+}
+const RASH=[
+ {type:"homog",size:9,ans:1,v:"Day 9 after weeding a garden in Dutchess County, NY. Oval patch behind the knee, slowly enlarging over 3 days, warm, barely itchy. Mild fatigue.",f:"<b>EM</b> — and the most common US appearance: <b>homogeneous</b> erythema without central clearing. ≥5 cm, expanding, 1–2 weeks after exposure. Treat; no test needed."},
+ {type:"target",size:11,ans:1,v:"Two weeks after a hike in Connecticut. An 11-cm lesion on the flank with a red center, a pale zone, and a red outer ring.",f:"<b>EM</b> with central clearing — the classic bull's-eye. Recognizable, but only a minority of US EM look like this."},
+ {type:"small",size:2.2,ans:0,v:"Pulled an attached tick off the ankle yesterday. Today there is a 2-cm red, itchy papule centered on the bite.",f:"<b>Tick-bite hypersensitivity</b>: &lt;5 cm, appears within 24–48 h, itchy, fades over days rather than expanding. Not EM. (Whether to give prophylaxis is a separate question — Plate II.)"},
+ {type:"multi",ans:1,v:"Late July, Rhode Island. Fever, headache, mild neck stiffness, and five oval red patches (3–6 cm) on the trunk and thighs. No recalled bite.",f:"<b>Multiple EM</b> = early disseminated Lyme. Secondary lesions lack a central punctum. Look for cranial neuropathy, meningitis and AV block; serology is usually positive by now."},
+ {type:"cell",ans:0,v:"Scraped shin on a rock 2 days ago. Now T 38.9 °C, exquisitely tender, rapidly spreading, poorly demarcated erythema over 12 hours with a red streak tracking proximally.",f:"<b>Cellulitis with lymphangitis.</b> Clues: a portal of entry, spread over hours, marked tenderness, systemic toxicity, ill-defined border. EM expands over days and is rarely very tender."},
+ {type:"homog",size:8,ans:0,v:"Bitten in southern Maryland by a tick with a single white spot on its back (photo confirms). An 8-cm round red patch appears 6 days later.",f:"Most consistent with <b>STARI</b> (southern tick-associated rash illness) from the <b>lone star tick</b> — clinically indistinguishable from EM, but not caused by <i>B. burgdorferi</i> and without disseminated complications. Many clinicians still treat with doxycycline because tick ID is often uncertain and Lyme also occurs there."},
+ {type:"vesic",size:9,ans:1,v:"July, eastern Long Island. 9-cm red patch on the thigh with tiny vesicles and crust in the center. Patient is sure it's a spider bite.",f:"<b>EM, vesicular/necrotic variant</b> (~5–10%). Frequently misdiagnosed as a spider bite, zoster or cellulitis. (Brown recluse spiders aren't established in the Northeast.)"}
+];
+const rashAns={};
+function drawRashes(){
+  $("#rashes").innerHTML=RASH.map((r,i)=>`<div class="rash"><div>${rashSVG(r,i)}</div><div class="body"><div class="vig">${r.v}</div><div class="acts"><button class="btn sm ghost" data-i="${i}" data-a="1">Lyme EM</button><button class="btn sm ghost" data-i="${i}" data-a="0">Something else</button></div><div class="fb ${i in rashAns?('show '+(rashAns[i]?'ok':'no')):''}">${i in rashAns?(rashAns[i]?"✓ ":"✗ ")+r.f:""}</div></div></div>`).join("");
+  $$("#rashes [data-a]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i; if(i in rashAns)return; rashAns[i]=(+b.dataset.a===RASH[i].ans); drawRashes();});
+  const n=Object.keys(rashAns).length, c=Object.values(rashAns).filter(Boolean).length;
+  $("#rashScore").textContent=n?`${c} / ${n} correct`:"";
+}
+seg("#skinTone",d=>{tone=+d.t;drawRashes()});
+drawRashes();
+
+/* ================= IV. Serology ================= */
+const BM=[41,39,23], BG=[93,66,58,45,41,39,30,28,23,18];
+const sero={days:14,algo:"sttt",t1:"pos",t2:"neg",M:new Set(),G:new Set()};
+const yOf=k=>16+BG.indexOf(k)*31; // ordinal spacing (real blots are log-scaled; spaced out here for readability)
+function buildStrip(el,bands,set){
+  el.innerHTML=bands.map(k=>`<button class="band ${set.has(k)?'on':''}" data-k="${k}" style="top:${yOf(k).toFixed(0)}px" aria-label="${k} kDa band"><span class="lab">${k} kDa${k===41?' *':''}</span></button>`).join("");
+  $$(".band",el).forEach(b=>b.onclick=()=>{const k=+b.dataset.k; set.has(k)?set.delete(k):set.add(k); drawSero();});
+}
+function drawSero(){
+  $("#daysOut").textContent=sero.days<60?`${sero.days} days`:`${sero.days} days (~${Math.round(sero.days/30)} mo)`;
+  $("#days").value=sero.days;
+  $$("#algo button").forEach(b=>b.classList.toggle("on",b.dataset.a===sero.algo));
+  $$("#tier1 button").forEach(b=>b.classList.toggle("on",b.dataset.v===sero.t1));
+  $$("#tier2 button").forEach(b=>b.classList.toggle("on",b.dataset.v===sero.t2));
+  const mt=sero.algo==="mttt";
+  $("#tier2eia").style.display=mt&&sero.t1!=="neg"?"block":"none";
+  $("#blotArea").style.opacity=(!mt&&sero.t1!=="neg")?1:.35;
+  $("#blotArea").style.pointerEvents=(!mt&&sero.t1!=="neg")?"auto":"none";
+  buildStrip($("#stripM"),BM,sero.M); buildStrip($("#stripG"),BG,sero.G);
+  const m=sero.M.size,g=sero.G.size, mPos=m>=2,gPos=g>=5;
+  $("#cntM").innerHTML=`${m}/3 · <b style="color:var(${mPos?'--good':'--muted'})">${mPos?'meets':'below'} criteria</b>`;
+  $("#cntG").innerHTML=`${g}/10 · <b style="color:var(${gPos?'--good':'--muted'})">${gPos?'meets':'below'} criteria</b>`;
+  const o=$("#seroOut"); o.className="result"; const early=sero.days<=30; let h="";
+  if(sero.t1==="neg"){
+    o.classList.add(early?"mid":"bad");
+    h=early?`<h4>Negative — but it's early</h4>Stop here (no second tier). Sensitivity in the first weeks is low (~30–40% with EM). If there's an EM, treat clinically. If suspicion persists without EM, repeat serology in 2–4 weeks (convalescent).`
+           :`<h4>Negative</h4>After ~4–6 weeks of untreated infection nearly everyone has antibodies; by the arthritis stage sensitivity approaches 100%. A negative test at ${sero.days} days makes Lyme very unlikely as the cause of current symptoms.`;
+  } else if(mt){
+    if(sero.t2==="pos"){o.classList.add("good");h=`<h4>Positive (modified two-tier)</h4>Two different EIAs both reactive. MTTT is more sensitive than the blot-based algorithm in early disease with similar specificity, and avoids subjective band reading. It doesn't separate IgM from IgG — so the same caution applies: a positive in a patient with months of nonspecific symptoms and no objective findings is still more likely past exposure or a false positive.`}
+    else {o.classList.add("bad");h=`<h4>Negative (modified two-tier)</h4>First EIA reactive but confirmatory EIA negative → reported as negative. ${early?"Repeat in 2–4 weeks if early disease is suspected.":""}`}
+  } else {
+    if(gPos){o.classList.add("good");h=`<h4>Positive — IgG</h4>Consistent with infection that has been present for weeks or longer (or past infection). IgG — and sometimes IgM — can persist for <b>years</b> after successful treatment, so this does not prove active infection; interpret with the clinical picture.`}
+    else if(mPos&&early){o.classList.add("good");h=`<h4>Positive — IgM (valid: ≤30 days of illness)</h4>An IgM blot only counts in the first 30 days of symptoms. ${g?"The IgG response is still developing — expected this early.":""}`}
+    else if(mPos&&!early){o.classList.add("bad");h=`<h4>Do not call this positive</h4>IgM-only result after <b>${sero.days} days</b> of symptoms. Someone with untreated infection beyond ~30 days should have mounted an IgG response. Isolated IgM late is a classic false positive (EBV, CMV, parvovirus, autoimmune disease, other spirochetes). This is the single most common misread Lyme result.`}
+    else {o.classList.add("mid");h=`<h4>Negative overall</h4>First tier reactive but blot doesn't meet criteria → the screening EIA was a false positive${early?", or infection is too early (repeat in 2–4 weeks)":""}. ${sero.G.has(41)||sero.M.has(41)?"The 41 kDa flagellin band alone is common in uninfected people and means little.":""}`}
+  }
+  o.innerHTML=h;
+}
+$("#days").oninput=e=>{sero.days=+e.target.value;drawSero()};
+$("#algo").onclick=e=>{const b=e.target.closest("button");if(b){sero.algo=b.dataset.a;drawSero()}};
+$("#tier1").onclick=e=>{const b=e.target.closest("button");if(b){sero.t1=b.dataset.v;drawSero()}};
+$("#tier2").onclick=e=>{const b=e.target.closest("button");if(b){sero.t2=b.dataset.v;drawSero()}};
+const PRE=[
+ ["EM, day 5",{days:5,algo:"sttt",t1:"neg",M:[],G:[]}],
+ ["Facial palsy, week 3",{days:21,algo:"sttt",t1:"pos",M:[23,39,41],G:[41,23,39]}],
+ ["Knee effusion, month 5",{days:150,algo:"sttt",t1:"pos",M:[23],G:[93,66,58,45,41,39,30,23,18]}],
+ ["Fatigue 1 yr, IgM-only",{days:365,algo:"sttt",t1:"pos",M:[23,41],G:[41]}],
+ ["Arthralgia, 41 kDa only",{days:90,algo:"sttt",t1:"eq",M:[41],G:[41,66]}],
+ ["Early, modified 2-tier",{days:10,algo:"mttt",t1:"pos",t2:"pos",M:[],G:[]}]
+];
+$("#seroPresets").innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}">${p[0]}</button>`).join("");
+$$("#seroPresets .chip").forEach(b=>b.onclick=()=>{const p=PRE[+b.dataset.i][1];Object.assign(sero,{days:p.days,algo:p.algo,t1:p.t1,t2:p.t2||"neg",M:new Set(p.M),G:new Set(p.G)});$$("#seroPresets .chip").forEach(x=>x.classList.toggle("on",x===b));drawSero()});
+drawSero();
+
+/* ================= V. Treatment builder ================= */
+const TXM=[
+ ["em","EM (single or multiple)"],["palsy","Facial nerve palsy"],["neuro","Meningitis / radiculoneuritis"],["carditis","Carditis"],["arth","Arthritis"],["arth2","Arthritis — persistent after 1st course"],["postab","Post-antibiotic arthritis"],["ptlds","Persistent symptoms after treatment"],["aca","Acrodermatitis (ACA)"]
+];
+let txSel="em"; const txMod=new Set();
+const D={
+ doxy:a=>a.peds?"Doxycycline 4.4 mg/kg/day ÷ BID (max 100 mg/dose)":"Doxycycline 100 mg PO BID",
+ amox:a=>a.peds?"Amoxicillin 50 mg/kg/day ÷ TID (max 500 mg/dose)":"Amoxicillin 500 mg PO TID",
+ cefu:a=>a.peds?"Cefuroxime axetil 30 mg/kg/day ÷ BID (max 500 mg/dose)":"Cefuroxime axetil 500 mg PO BID",
+ azi:a=>a.peds?"Azithromycin 10 mg/kg/day (max 500 mg)":"Azithromycin 500 mg PO daily",
+ cro:a=>a.peds?"Ceftriaxone 50–75 mg/kg IV daily (max 2 g)":"Ceftriaxone 2 g IV daily"
+};
+function regimen(a){
+  const noD=a.preg||a.doxy, noB=a.bla;
+  const pick=(list)=>list.filter(([k])=>!(noD&&k==="doxy")&&!(noB&&(k==="amox"||k==="cefu"||k==="cro")));
+  const fmt=(list,dur)=>{const L=pick(list);return L.length?`<ul class="tight">${L.map(([k,d],i)=>`<li>${i===0?"<b>":""}${D[k](a)}${i===0?"</b>":""} × ${d||dur}</li>`).join("")}</ul>`:""};
+  let H="",N=[];
+  switch(txSel){
+   case "em":
+    H="<h4>Erythema migrans</h4>"+fmt([["doxy","10 days"],["amox","14 days"],["cefu","14 days"]]);
+    if(noB&&noD||pick([["doxy"],["amox"],["cefu"]]).length===0||a.bla&&a.doxy) H+=`<ul class="tight"><li><b>${D.azi(a)} × 7 days</b> (second-line: less effective, more relapse; follow closely)</li></ul>`;
+    else N.push("Azithromycin 500 mg daily × 7 days is second-line, reserved for when these can't be used.");
+    N.push("First-generation cephalosporins (cephalexin) do <b>not</b> work. Doxycycline also covers <i>Anaplasma</i> — a reason to prefer it when co-infection is possible.","Multiple EM without neurologic or cardiac involvement: same regimen.");
+    break;
+   case "palsy":
+    H="<h4>Facial nerve palsy (no meningitis)</h4>"+fmt([["doxy","14–21 days"]])+(noD?fmt([["amox","14–21 days"],["cefu","14–21 days"]]):"");
+    N.push("Oral therapy is sufficient. LP only if signs of meningitis would change management.","Ask about cardiac symptoms; ECG if present.");
+    if(noD&&noB) N.push("If neither doxycycline nor β-lactams can be used: discuss with ID (azithromycin has limited data for neurologic Lyme).");
+    break;
+   case "neuro":
+    H="<h4>Meningitis or radiculoneuritis</h4>"+fmt([["doxy","14–21 days"],["cro","14–21 days"]]);
+    N.push("Oral doxycycline is as effective as IV ceftriaxone for neuroborreliosis without parenchymal brain/spinal cord involvement (European RCTs) — and avoids a PICC.","Doxycycline 100–200 mg BID is used for neurologic disease.","Parenchymal encephalomyelitis: IV ceftriaxone, ID consultation.");
+    if(noD&&noB) N.push("Severe β-lactam allergy + no doxycycline: involve ID/allergy (desensitization may be the right answer).");
+    break;
+   case "carditis":
+    H="<h4>Lyme carditis</h4><p><b>Outpatient</b> (PR &lt;300 ms, asymptomatic):</p>"+fmt([["doxy","14–21 days"],["amox","14–21 days"],["cefu","14–21 days"]])+
+      "<p><b>Hospitalized</b> (PR ≥300 ms, 2°/3° block, syncope, dyspnea, chest pain):</p>"+fmt([["cro","initially, then oral once PR <300 ms and high-grade block resolved — 14–21 days total"]]);
+    N.push("Temporary pacing for symptomatic high-grade block; avoid permanent pacemakers — block almost always resolves (usually within a week).","Use the ECG simulator below.");
+    break;
+   case "arth":
+    H="<h4>Lyme arthritis</h4>"+fmt([["doxy","28 days"],["amox","28 days"],["cefu","28 days"]]);
+    N.push("Oral therapy first-line; IV is not needed initially.","Joint swelling resolves slowly — over weeks to months.","Synovial fluid PCR (if done) supports the diagnosis; serology (IgG) will be strongly positive.");
+    break;
+   case "arth2":
+    H="<h4>Arthritis persisting after the first course</h4><p>Mild residual swelling or partial response:</p>"+fmt([["doxy","28 days (second oral course)"],["amox","28 days"],["cefu","28 days"]])+"<p>Little or no response, or worsening:</p>"+fmt([["cro","2–4 weeks"]]);
+    N.push("Re-check the diagnosis. Synovial PCR negativity after treatment suggests infection is cleared.","If arthritis persists after a second course, it's post-antibiotic (infection-induced autoimmune) arthritis — see the next option.");
+    break;
+   case "postab":
+    H="<h4>Post-antibiotic (antibiotic-refractory) Lyme arthritis</h4><p><b>No further antibiotics.</b> Refer to rheumatology:</p><ul class='tight'><li>NSAIDs, intra-articular glucocorticoid</li><li>DMARDs — methotrexate, hydroxychloroquine, occasionally TNF inhibitors</li><li>Arthroscopic synovectomy for refractory cases</li></ul>";
+    N.push("Driven by persistent immune response (and possibly retained spirochetal antigens like peptidoglycan), not live organisms. Associated with certain HLA-DR alleles.");
+    break;
+   case "ptlds":
+    H="<h4>Persistent fatigue, pain or cognitive symptoms after appropriate treatment</h4><p><b>No additional or prolonged antibiotics.</b> Four RCTs showed no durable benefit and significant harm.</p><ul class='tight'><li>Look for alternative/coexisting diagnoses</li><li>Symptom-directed care, sleep, graded activity</li><li>Reassure that most improve over 6–12 months</li></ul>";
+    break;
+   case "aca":
+    H="<h4>Acrodermatitis chronica atrophicans</h4>"+fmt([["doxy","21–28 days"],["amox","21–28 days"],["cefu","21–28 days"]]);
+    N.push("Essentially a European disease (<i>B. afzelii</i>). Think about it in a traveler or immigrant from Europe.");
+    break;
+  }
+  if(a.preg&&txSel!=="postab"&&txSel!=="ptlds") N.unshift("<b>Pregnancy:</b> amoxicillin or cefuroxime preferred for Lyme; doxycycline generally avoided (although short courses are probably low-risk, and it remains the drug of choice for anaplasmosis or rickettsial infection in pregnancy). No adverse fetal outcomes when Lyme is treated appropriately.");
+  if(a.peds&&!a.preg) N.unshift("<b>Children:</b> doxycycline is acceptable at any age for courses ≤21 days — no dental staining at these durations (AAP, CDC).");
+  if(a.bla&&!(txSel==="postab"||txSel==="ptlds")) N.unshift("<b>β-lactam allergy:</b> doxycycline is the agent of choice; assess the allergy history — most reported penicillin allergies are not true allergy.");
+  return H+(N.length?`<div class="small" style="margin-top:8px"><ul class="tight">${N.map(n=>`<li>${n}</li>`).join("")}</ul></div>`:"");
+}
+function drawTx(){
+  $("#txMan").innerHTML=TXM.map(([k,n])=>`<button class="chip ${k===txSel?'on':''}" data-k="${k}">${n}</button>`).join("");
+  $$("#txMan .chip").forEach(b=>b.onclick=()=>{txSel=b.dataset.k;drawTx()});
+  const a={peds:txMod.has("peds"),preg:txMod.has("preg"),bla:txMod.has("bla"),doxy:txMod.has("doxy")};
+  $("#txOut").innerHTML=regimen(a);
+}
+$$("#txMod .chip").forEach(b=>b.onclick=()=>{const m=b.dataset.m;txMod.has(m)?txMod.delete(m):txMod.add(m);b.classList.toggle("on");drawTx()});
+drawTx(); drawTL();
+
+/* ECG */
+let rhythm="1";
+function drawECG(){
+  const pr=+$("#pr").value; $("#prOut").textContent=pr+" ms";
+  const W=900,B=100,px=ms=>ms/4; // 4 ms per px → 200 ms = 50 px (one big box)
+  let s="";
+  for(let x=0;x<=W;x+=10) s+=`<line x1="${x}" x2="${x}" y1="0" y2="170" stroke="#e8a99c" stroke-opacity="${x%50?0.25:0.6}" stroke-width="${x%50?0.5:1}"/>`;
+  for(let y=0;y<=170;y+=10) s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#e8a99c" stroke-opacity="${y%50?0.25:0.6}" stroke-width="${y%50?0.5:1}"/>`;
+  let d=`M0 ${B} L${W} ${B}`;
+  const P=x=>{d+=` M${x} ${B} Q${x+10} ${B-14} ${x+20} ${B}`};
+  const QRS=(x,wide)=>{const k=wide?1.6:1;d+=` M${x} ${B} L${x+4*k} ${B+6} L${x+10*k} ${B-62} L${x+16*k} ${B+16} L${x+22*k} ${B} M${x+58} ${B} Q${x+78} ${B-22} ${x+98} ${B}`};
+  const marks=[];
+  if(rhythm==="1"){ for(let x=20;x<W-80;x+=200){P(x);QRS(x+px(pr));} }
+  else if(rhythm==="w"){ const seq=[160,250,320,null]; let i=0; for(let x=20;x<W-60;x+=170,i++){P(x);const p=seq[i%4]; if(p)QRS(x+px(p)); else marks.push(x);} }
+  else if(rhythm==="m2"){ let i=0; for(let x=20;x<W-60;x+=170,i++){P(x); if(i%3!==2)QRS(x+px(180)); else marks.push(x);} }
+  else { for(let x=15;x<W-20;x+=150)P(x); for(let x=90;x<W-100;x+=360)QRS(x,true); }
+  s+=`<path d="${d}" fill="none" stroke="#1d2520" stroke-width="2" stroke-linejoin="round"/>`;
+  marks.forEach(x=>s+=`<text x="${x+2}" y="${B-22}" font-size="12" fill="#a23b27" font-family="sans-serif" font-weight="700">P ↓ dropped</text>`);
+  const lab={"1":pr>=200?`1° AV block · PR ${pr} ms`:`Sinus rhythm · PR ${pr} ms`,"w":"2° AV block, Mobitz I (Wenckebach): PR lengthens, then a dropped beat","m2":"2° AV block, Mobitz II: fixed PR, abrupt dropped beats","3":"3° (complete) AV block: P waves and escape QRS are dissociated"}[rhythm];
+  s+=`<rect x="8" y="8" width="${lab.length*6.6+16}" height="22" rx="4" fill="#fffdf7" opacity=".9"/><text x="16" y="23" font-size="12.5" font-family="sans-serif" fill="#1d2520" font-weight="600">${lab}</text>`;
+  $("#ecg").innerHTML=s;
+  $("#prWrap").style.opacity=rhythm==="1"?1:.35; $("#pr").disabled=rhythm!=="1";
+  const sx=$$(".sx").filter(c=>c.checked).map(c=>c.parentElement.textContent.trim());
+  const why=[]; if(rhythm==="1"&&pr>=300)why.push("PR ≥300 ms"); if(rhythm!=="1")why.push("second- or third-degree AV block"); sx.forEach(x=>why.push(x.toLowerCase()));
+  const o=$("#ecgOut");
+  if(why.length){o.className="result bad";o.innerHTML=`<h4>Admit with continuous telemetry</h4><b>Why:</b> ${why.join(", ")}.<ul class="tight"><li>Ceftriaxone 2 g IV daily</li><li>Temporary pacing if symptomatic bradycardia / high-grade block</li><li>Switch to oral (doxycycline, amoxicillin or cefuroxime) once PR &lt;300 ms and high-grade block resolved; 14–21 days total</li><li>Avoid a permanent pacemaker in the acute phase</li></ul>${rhythm==="1"&&pr>=300?"<div class='small'>PR ≥300 ms predicts progression to complete heart block — which can happen within hours.</div>":""}`;}
+  else if(pr>=200){o.className="result mid";o.innerHTML=`<h4>Outpatient oral therapy, close follow-up</h4>1° AV block with PR &lt;300 ms and no symptoms: oral doxycycline (or amoxicillin/cefuroxime) for 14–21 days. Repeat ECG; return precautions for lightheadedness or syncope.`;}
+  else {o.className="result good";o.innerHTML=`<h4>No conduction disease on this strip</h4>Treat the underlying manifestation. Routine ECG isn't needed for EM unless there are cardiac symptoms.`;}
+}
+$("#pr").oninput=drawECG; $$(".sx").forEach(c=>c.onchange=drawECG);
+seg("#rhythm",d=>{rhythm=d.r;drawECG()}); drawECG();
+
+/* ================= VI. Smear ================= */
+const LVL={lo:{n:2,tet:0,multi:0,v:"Patient A — 38-year-old, healthy, spleen intact. 5 days of fever and fatigue after a Block Island vacation. Hb 12.1, plt 120K."},
+           mid:{n:6,tet:1,multi:1,v:"Patient B — 68-year-old on no immunosuppressants. Fever, dark urine. Hb 9.4, LDH 520."},
+           hi:{n:14,tet:2,multi:3,v:"Patient C — 71-year-old, rituximab for lymphoma. Hypoxic, Cr 2.1, Hb 6.8."}};
+let lvl="lo", cells=[], checked=false;
+function rnd(seed){let x=seed;return()=>((x=Math.imul(x^x>>>15,2246822507)^Math.imul(x^x>>>13,3266489909))>>>0)/4294967296}
+let seedBase=7;
+function buildSmear(){
+  checked=false; $("#smearOut").style.display="none";
+  const R=rnd(seedBase*977+lvl.length*13+(lvl==="hi"?5:0)); cells=[];
+  const C=13,RW=8, dx=640/C, dy=400/RW;
+  for(let r=0;r<RW;r++)for(let c=0;c<C;c++){
+    if(R()<.08)continue;
+    cells.push({x:24+c*((640-48-dx*.35)/(C-1))+(r%2?dx*.35:0)+(R()-.5)*8,y:(r+.5)*dy+(R()-.5)*8,r:19+R()*3,inf:0,mk:false,kind:null});
+  }
+  const L=LVL[lvl]; const idx=cells.map((_,i)=>i).sort(()=>R()-.5);
+  idx.slice(0,L.n).forEach((i,j)=>{const c=cells[i];c.inf=1;c.kind=j<L.tet?"tet":j<L.tet+L.multi?"multi":"ring"});
+  const P="#5a3591";
+  const ring=(x,y)=>`<circle cx="${x}" cy="${y}" r="5.2" fill="none" stroke="${P}" stroke-width="1.7"/><circle cx="${(x+4.2).toFixed(1)}" cy="${(y-3).toFixed(1)}" r="2.2" fill="${P}"/>`;
+  let s=`<defs><radialGradient id="rbcG"><stop offset="0%" stop-color="#f6e2df"/><stop offset="55%" stop-color="#efc6c3"/><stop offset="100%" stop-color="#e2a3a1"/></radialGradient></defs><rect width="640" height="400" fill="#f4ede8"/>`;
+  cells.forEach((c,i)=>{
+    let p="";
+    if(c.kind==="ring"){const a=R()*6.28,d=R()*8;p=ring(c.x+Math.cos(a)*d,c.y+Math.sin(a)*d)}
+    else if(c.kind==="multi"){p=ring(c.x-7,c.y-5)+ring(c.x+6,c.y+4)+(R()<.5?ring(c.x+5,c.y-9):"")}
+    else if(c.kind==="tet"){p=[0,90,180,270].map(a=>`<ellipse cx="${c.x}" cy="${c.y-5}" rx="1.9" ry="4" fill="${P}" transform="rotate(${a+20} ${c.x} ${c.y})"/>`).join("")}
+    s+=`<g class="rbc" data-i="${i}"><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${c.r.toFixed(1)}" fill="url(#rbcG)" stroke="#d99b98" stroke-width=".8"/>${p}<circle class="mk" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${(c.r+3).toFixed(1)}" fill="none" stroke="#1d7a4a" stroke-width="2.5" stroke-dasharray="5 3"/><circle class="rv" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${(c.r+5).toFixed(1)}" fill="none" stroke-width="3" style="display:none"/></g>`;
+  });
+  for(let k=0;k<7;k++){const x=30+R()*580,y=20+R()*360;s+=`<g fill="#6b4a9e" opacity=".85"><circle cx="${x}" cy="${y}" r="2.6"/><circle cx="${x+2.5}" cy="${y+1.5}" r="2"/></g>`;}
+  if(lvl==="hi")for(let k=0;k<5;k++){const x=30+R()*580,y=20+R()*360;s+=`<circle cx="${x}" cy="${y}" r="1.6" fill="${P}"/>`;}
+  $("#smear").innerHTML=s;
+  $$("#smear .rbc").forEach(g=>g.onclick=()=>{if(checked)return;const c=cells[+g.dataset.i];c.mk=!c.mk;g.classList.toggle("marked",c.mk);smearStats()});
+  $("#sTot").textContent=cells.length; smearStats();
+}
+function smearStats(){const m=cells.filter(c=>c.mk).length;$("#sMark").textContent=m;$("#sPct").textContent=(m/cells.length*100).toFixed(1)+"%";}
+$("#smearCheck").onclick=()=>{
+  checked=true; let tp=0,fp=0,fn=0;
+  $$("#smear .rbc").forEach(g=>{const c=cells[+g.dataset.i], rv=$(".rv",g);
+    if(c.inf&&c.mk){tp++;rv.style.display="";rv.setAttribute("stroke","#1d7a4a")}
+    else if(c.inf&&!c.mk){fn++;rv.style.display="";rv.setAttribute("stroke","#d18a00")}
+    else if(!c.inf&&c.mk){fp++;rv.style.display="";rv.setAttribute("stroke","#b03a2e")}});
+  const tot=cells.filter(c=>c.inf).length, pct=tot/cells.length*100;
+  const interp=pct>10?`<b>&gt;10% parasitemia.</b> Admit (ICU-level monitoring). IV azithromycin + atovaquone, and discuss <b>RBC exchange transfusion</b> with transfusion medicine. Follow parasitemia daily. Immunocompromised → ≥6 weeks of therapy incl. 2 weeks after a negative smear.`
+    :pct>=4?`<b>Moderate parasitemia (≥4%)</b> — associated with severe disease and complications. Admit if any end-organ involvement or risk factors; atovaquone + azithromycin; trend parasitemia and hemoglobin.`
+    :`<b>Low-level parasitemia.</b> If clinically well and immunocompetent: oral atovaquone + azithromycin × 7–10 days as an outpatient. Low parasitemia does not exclude severe disease in asplenic/immunosuppressed hosts.`;
+  const o=$("#smearOut"); o.style.display="block"; o.className="result "+(fp+fn===0?"good":"mid");
+  o.innerHTML=`<h4>True parasitemia: ${pct.toFixed(1)}% (${tot}/${cells.length})</h4><div class="small" style="margin-bottom:6px"><span style="color:#1d7a4a">● ${tp} correct</span> · <span style="color:#d18a00">● ${fn} missed</span> · <span style="color:#b03a2e">● ${fp} false marks</span>${LVL[lvl].tet?" · look for the four-part tetrad (Maltese cross)":""}</div>${LVL[lvl].v}<p style="margin-bottom:0">${interp}</p>`;
+};
+$("#smearNew").onclick=()=>{seedBase++;buildSmear()};
+seg("#smearLvl",d=>{lvl=d.l;buildSmear()}); buildSmear();
+
+/* ================= VII. Others ================= */
+const OTH=[
+ {k:"ana",t:"Anaplasmosis",h:`<dl class="facts">
+  <dt>Organism / vector</dt><dd><i>Anaplasma phagocytophilum</i> (infects granulocytes) · <i>Ixodes scapularis</i></dd>
+  <dt>Incubation</dt><dd>5–14 days</dd>
+  <dt>Clinical</dt><dd>Abrupt fever, headache, myalgias, malaise. Rash <b>uncommon</b> (&lt;10%) — if present, think Lyme co-infection. Severe in older/immunocompromised: ARDS, shock, rhabdo, opportunistic infections, rarely HLH.</dd>
+  <dt>Labs</dt><dd><b>Leukopenia, thrombocytopenia, ↑AST/ALT</b>, ↑CRP.</dd>
+  <dt>Diagnosis</dt><dd><b>Whole-blood PCR</b> (best in week 1). Buffy-coat smear: morulae in neutrophils (insensitive). Serology: paired IFA, 4-fold rise — acute titers are often negative; retrospective.</dd>
+  <dt>Treatment</dt><dd><b>Doxycycline 100 mg BID × 10–14 days</b> (14 if Lyme co-infection is possible); <b>start empirically</b> — don't wait for results. Rifampin is an alternative in mild disease if doxycycline truly can't be used.</dd></dl>
+  <div class="callout">Expect defervescence within 24–48 h of doxycycline. If not → reconsider: babesiosis co-infection or another diagnosis.</div>`},
+ {k:"bmi",t:"B. miyamotoi",h:`<dl class="facts">
+  <dt>Organism / vector</dt><dd><i>Borrelia miyamotoi</i>, a relapsing-fever spirochete · <i>Ixodes</i> (also passes transovarially, so larvae can transmit)</dd>
+  <dt>Clinical</dt><dd>Fever, chills, headache, myalgia, arthralgia; <b>EM is rare</b>; relapsing fevers in a minority. Meningoencephalitis in immunocompromised hosts (e.g., rituximab).</dd>
+  <dt>Labs</dt><dd>Leukopenia, thrombocytopenia, transaminitis — looks like anaplasmosis.</dd>
+  <dt>Diagnosis</dt><dd>Blood (or CSF) PCR; antibodies to GlpQ. Lyme two-tier serology is usually negative (C6 EIA may cross-react).</dd>
+  <dt>Treatment</dt><dd>Doxycycline × 2 weeks (amoxicillin alternative); ceftriaxone for CNS disease. Watch for a Jarisch–Herxheimer reaction.</dd></dl>
+  <div class="callout gold">Clue: "anaplasmosis-like" illness with negative <i>Anaplasma</i> PCR. Ask your lab whether a tickborne PCR panel includes <i>B. miyamotoi</i>.</div>`},
+ {k:"pow",t:"Powassan",h:`<dl class="facts">
+  <dt>Organism / vector</dt><dd>Powassan virus, a flavivirus. Lineage I: <i>Ixodes cookei</i> (groundhog tick); lineage II "deer tick virus": <i>I. scapularis</i></dd>
+  <dt>Transmission</dt><dd>Within <b>15 minutes</b> of attachment — prophylaxis and quick removal don't protect reliably.</dd>
+  <dt>Incubation</dt><dd>1–4 weeks</dd>
+  <dt>Clinical</dt><dd>Fever, headache → encephalitis (confusion, seizures, focal deficits), meningitis, myelitis. ~10% of neuroinvasive cases fatal; ~50% with long-term sequelae. Many infections asymptomatic.</dd>
+  <dt>Diagnosis</dt><dd>CSF/serum Powassan IgM (state lab/CDC) with neutralization confirmation; CSF PCR occasionally. MRI may show deep gray matter/cerebellar lesions.</dd>
+  <dt>Treatment</dt><dd>Supportive. No antiviral. Report to public health.</dd></dl>
+  <div class="callout warn">Send Powassan testing for <b>any unexplained encephalitis after tick exposure</b> in spring–fall in the Northeast — especially if HSV PCR is negative.</div>`},
+ {k:"ehr",t:"Ehrlichiosis",h:`<dl class="facts">
+  <dt>Organism / vector</dt><dd><i>Ehrlichia chaffeensis</i> (infects monocytes) · <b>lone star tick</b> (<i>Amblyomma americanum</i>)</dd>
+  <dt>Geography</dt><dd>Classically south-central/southeastern US; now established on Long Island, coastal NJ, CT, RI, and southeastern MA.</dd>
+  <dt>Clinical</dt><dd>Like anaplasmosis but <b>more severe</b>: rash in ~1/3 of adults (more in children), CNS involvement, ARDS, shock; case fatality ~1–3%; worse in immunocompromised.</dd>
+  <dt>Labs</dt><dd>Leukopenia, thrombocytopenia, transaminitis, hyponatremia.</dd>
+  <dt>Diagnosis</dt><dd>Whole-blood PCR; paired serology. Morulae in monocytes rarely seen.</dd>
+  <dt>Treatment</dt><dd><b>Doxycycline 100 mg BID</b> until ≥3 days after defervescence (minimum 5–7 days); empirically, at any age, including pregnancy when severe.</dd></dl>`},
+ {k:"ag",t:"Alpha-gal",h:`<dl class="facts">
+  <dt>Mechanism</dt><dd>Lone star tick bite → IgE sensitization to <b>galactose-α-1,3-galactose</b>, a carbohydrate in non-primate mammalian tissue.</dd>
+  <dt>Clinical</dt><dd><b>Delayed</b> urticaria, GI symptoms (pain, diarrhea — can be the only symptom), or anaphylaxis <b>2–6 hours</b> after beef, pork, lamb, venison; sometimes dairy or gelatin. Immediate reactions to cetuximab. Some react to porcine/bovine-derived drugs and products.</dd>
+  <dt>Diagnosis</dt><dd>Serum alpha-gal specific IgE; history is key. Often missed for years — CDC estimates up to ~450,000 people may be affected nationally.</dd>
+  <dt>Management</dt><dd>Avoid mammalian meat (± dairy/gelatin depending on sensitivity), epinephrine auto-injector, allergy referral, avoid further tick bites (can boost IgE). May wane over years without new bites.</dd></dl>
+  <div class="callout blue">Consider it in "idiopathic" anaphylaxis or recurrent nocturnal hives — ask what they ate for dinner.</div>`},
+ {k:"oth",t:"Also consider",h:`<div class="grid3">
+  <div><h4>Rocky Mountain spotted fever</h4><p class="small"><i>Rickettsia rickettsii</i> · American dog tick (<i>Dermacentor</i>). Uncommon in the Northeast but fatal if missed. Fever, headache, then rash from wrists/ankles spreading centrally, incl. palms/soles; rash may be absent early. <b>Doxycycline empirically</b> — never wait for confirmation.</p></div>
+  <div><h4>Tularemia</h4><p class="small"><i>Francisella tularensis</i>. Martha's Vineyard has had pneumonic outbreaks among landscapers (mowing, brush cutting); ticks cause ulceroglandular disease. Gentamicin/streptomycin; cipro or doxy for mild disease. <b>Warn the lab</b> — biosafety hazard.</p></div>
+  <div><h4>STARI</h4><p class="small">Southern tick-associated rash illness after a lone star tick bite: EM-like rash, mild constitutional symptoms; cause unknown; no dissemination. Often treated like EM because it's hard to distinguish clinically.</p></div>
+ </div>`}
+];
+let othSel="ana";
+function drawOth(){
+  $("#otherTabs").innerHTML=OTH.map(o=>`<button class="tab ${o.k===othSel?'on':''}" data-k="${o.k}">${o.t}</button>`).join("");
+  $("#otherBody").innerHTML=OTH.find(o=>o.k===othSel).h;
+  $$("#otherTabs .tab").forEach(b=>b.onclick=()=>{othSel=b.dataset.k;drawOth()});
+}
+drawOth();
+const CMP=[["Disease","Vector","Hallmark clinical","Hallmark labs","Best acute test","Treatment"],
+ ["Lyme (early)","<i>Ixodes</i>","EM; palsy, AV block, meningitis; later knee arthritis","Usually normal","Clinical (EM); two-tier serology later","Doxy / amox / cefuroxime"],
+ ["Anaplasmosis","<i>Ixodes</i>","Abrupt fever, headache, myalgia; rash rare","↓WBC, ↓plt, ↑LFTs","Blood PCR","Doxy 10–14 d"],
+ ["Babesiosis","<i>Ixodes</i>; transfusion","Fever, sweats, dark urine; severe if asplenic/immunosuppressed","Hemolysis, ↓plt, ↑LFTs","Thin smear + PCR","Atovaquone + azithro; exchange if severe"],
+ ["<i>B. miyamotoi</i>","<i>Ixodes</i>","Fever ± relapses, rare EM; meningoencephalitis if immunosuppressed","↓WBC, ↓plt, ↑LFTs","Blood PCR, GlpQ Ab","Doxy 2 wk"],
+ ["Powassan","<i>Ixodes</i> (minutes)","Encephalitis / meningitis","CSF lymphocytic pleocytosis","CSF/serum IgM","Supportive"],
+ ["Ehrlichiosis","Lone star","Fever, rash (~30%), CNS, more severe","↓WBC, ↓plt, ↑LFTs, ↓Na","Blood PCR","Doxy"],
+ ["Alpha-gal","Lone star","Delayed hives/GI/anaphylaxis 2–6 h after mammalian meat","—","Alpha-gal sIgE","Avoidance, epinephrine"]];
+$("#cmpTable").innerHTML=`<thead><tr>${CMP[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${CMP.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* ================= VIII. Detective ================= */
+const DX=[
+ {k:"lyme",n:"Lyme disease",c:"--rust",next:"EM → treat clinically. Otherwise two-tier serology; ECG if cardiac symptoms; synovial PCR for arthritis."},
+ {k:"ana",n:"Anaplasmosis",c:"--slate",next:"Whole-blood PCR for <i>Anaplasma</i>; start doxycycline now."},
+ {k:"bab",n:"Babesiosis",c:"--plum",next:"Thin blood smear with % parasitemia + <i>Babesia</i> PCR; hemolysis labs."},
+ {k:"bmi",n:"B. miyamotoi",c:"--ochre",next:"<i>B. miyamotoi</i> PCR (blood/CSF); doxycycline."},
+ {k:"pow",n:"Powassan virus",c:"--forest",next:"LP; CSF/serum Powassan IgM via state lab; MRI brain."},
+ {k:"ehr",n:"Ehrlichiosis",c:"--bad",next:"<i>Ehrlichia</i> PCR; start doxycycline."},
+ {k:"ag",n:"Alpha-gal syndrome",c:"--muted",next:"Alpha-gal specific IgE; epinephrine auto-injector, dietary counseling."}
+];
+const FEAT=[
+ ["Exposure & host",[["lonestar","Lone star tick / LI, NJ, coastal CT–MA",{ehr:3,ag:3,lyme:-1}],["transf","Recent blood transfusion",{bab:4,ana:1}],["immuno","Asplenia, rituximab, immunosuppressed",{bab:3,bmi:2,ana:1,ehr:1}]]],
+ ["Clinical",[["rash","Expanding rash ≥5 cm",{lyme:5}],["fever","High fever ≥39 °C",{ana:2,bab:2,bmi:2,ehr:2,pow:1}],["relapse","Relapsing fevers",{bmi:3,bab:1}],["palsy","Facial palsy",{lyme:4}],["avb","AV block / syncope",{lyme:4}],["knee","Swollen knee",{lyme:4}],["enceph","Encephalitis / altered mental status",{pow:4,ehr:2,bmi:1}],["urine","Dark urine",{bab:3}],["meat","Delayed hives/GI after red meat",{ag:6}]]],
+ ["Labs",[["leuk","Leukopenia",{ana:3,ehr:3,bmi:2,bab:1}],["plt","Thrombocytopenia",{ana:2,bab:2,ehr:2,bmi:2}],["hemo","Hemolysis (↑LDH, ↓haptoglobin)",{bab:5}],["lft","Transaminitis",{ana:2,ehr:2,bab:1,bmi:1}],["csf","CSF lymphocytic pleocytosis",{pow:3,lyme:2,ehr:1,bmi:1}]]],
+ ["Course",[["nodoxy","Still febrile after 48 h of doxycycline",{bab:4,pow:2,ana:-3,ehr:-3,bmi:-2,lyme:-1}]]]
+];
+const fsel=new Set();
+$("#featCard").innerHTML="<h3>Clinical features</h3>"+FEAT.map(([g,fs])=>`<div class="feat-group"><div class="gl">${g}</div><div class="chips">${fs.map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join("")}</div></div>`).join("")+`<button class="btn sm ghost" id="dReset">Clear</button> <button class="btn sm ghost" id="dOpen">Load the opening case</button>`;
+const FW={}; FEAT.forEach(([,fs])=>fs.forEach(([k,,w])=>FW[k]=w));
+function drawDx(){
+  $$("#featCard .chip").forEach(b=>b.classList.toggle("on",fsel.has(b.dataset.k)));
+  const sc=DX.map(d=>({...d,s:Math.max(0,[...fsel].reduce((a,k)=>a+(FW[k][d.k]||0),0))})).sort((a,b)=>b.s-a.s);
+  const mx=Math.max(8,...sc.map(x=>x.s));
+  $("#dBars").innerHTML=sc.map(d=>`<div class="dbar"><span>${d.n}</span><div class="track"><div class="fill" style="width:${d.s/mx*100}%;background:var(${d.c})"></div></div><span class="n">${d.s}</span></div>`).join("");
+  const top=sc.filter(x=>x.s>0).slice(0,3);
+  $("#dNext").innerHTML=fsel.size?(top.length?"<h4>Next steps</h4><ul class='tight'>"+top.map(d=>`<li><b>${d.n}:</b> ${d.next}</li>`).join("")+"</ul>"+(top.length>1&&top[1].s>=top[0].s*.6?"<div class='small'>Two strong candidates → test for both; co-infection occurs in a meaningful minority of patients.</div>":""):"Nothing points to a tickborne cause yet."):"<span class='small'>Select features on the left.</span>";
+}
+$("#featCard").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;fsel.has(k)?fsel.delete(k):fsel.add(k);drawDx()});
+$("#dReset").onclick=()=>{fsel.clear();drawDx()};
+$("#dOpen").onclick=()=>{fsel.clear();["fever","plt"].forEach(k=>fsel.add(k));drawDx()};
+drawDx();
+
+/* ================= IX. Cases ================= */
+const CASES=[
+ {t:"The gardener",s:"EM → a turn on day 4",
+  intro:"A 46-year-old woman from Litchfield County, CT, an avid gardener, has 4 days of an enlarging, mildly itchy red patch on her right thigh, fatigue and headache. No recalled tick bite.",
+  vit:[["T 37.8 °C"],["HR 88"],["BP 122/76"],["8 × 11 cm homogeneous warm erythema",1]],
+  steps:[
+   {q:"What's the best next step?",o:[["Send Lyme EIA with reflex Western blot; treat if positive",0],["Doxycycline 100 mg BID × 10 days, no testing",1],["Cephalexin for presumed cellulitis",0],["Doxycycline 200 mg once",0]],
+    f:"Classic EM in an endemic area is a clinical diagnosis; serology is positive in only ~30–40% at this stage. Cephalexin doesn't cover <i>Borrelia</i>. A single 200-mg dose is prophylaxis, not treatment."},
+   {info:"Day 4 of doxycycline she returns with fevers to 39.6 °C, rigors and dark urine. Hb 9.8 (baseline 13.0), plt 88K, WBC 3.9, LDH 640, haptoglobin &lt;10, ALT 110.",
+    q:"Most likely explanation?",o:[["Jarisch–Herxheimer reaction",0],["Doxycycline-induced hemolysis",0],["Babesiosis co-infection",1],["Progression to disseminated Lyme",0]],
+    f:"Hemolysis plus persistent fever on doxycycline = <b>babesiosis</b> until proven otherwise. A Jarisch–Herxheimer reaction occurs within ~24 h of the first dose and is brief. Lyme doesn't cause hemolysis."},
+   {info:"Thin smear: ring forms in 1.5% of RBCs, no pigment. She is well-appearing, eating, spleen intact.",
+    q:"Management?",o:[["Add atovaquone + azithromycin × 7–10 days; continue doxycycline",1],["Stop doxycycline; azithromycin will cover Lyme",0],["RBC exchange transfusion",0],["IV clindamycin + quinine in the ICU",0]],
+    f:"Treat both infections. Keep doxycycline to complete EM therapy (it also covers possible <i>Anaplasma</i>); add atovaquone + azithromycin for babesiosis. Exchange is for &gt;10% parasitemia or severe organ dysfunction."}]},
+ {t:"The asplenic islander",s:"Fever, hypoxia, hemolysis",
+  intro:"A 77-year-old man from Nantucket (splenectomy after trauma in 1994) has 6 days of fever, confusion and dyspnea in August.",
+  vit:[["T 39.8 °C",1],["HR 118",1],["BP 92/54",1],["SpO₂ 89% RA",1],["Hb 7.1",1],["plt 31K",1],["Cr 2.4",1],["bili 4.8",1],["LDH 1,450",1]],
+  steps:[
+   {q:"Which test most quickly makes the diagnosis?",o:[["Lyme two-tier serology",0],["Peripheral thin blood smear",1],["Blood cultures",0],["<i>Babesia</i> IFA serology",0]],
+    f:"A smear gives a diagnosis and a parasitemia within an hour. Confirm with PCR. Serology can't distinguish current from past infection and is slow. (Blood cultures are reasonable too — asplenic sepsis — but won't explain the hemolysis.)"},
+   {info:"Smear: 14% parasitemia, multiple ring forms per cell, occasional tetrads.",
+    q:"Best management?",o:[["Oral atovaquone + azithromycin as an outpatient",0],["IV azithromycin + atovaquone and RBC exchange transfusion",1],["Doxycycline",0],["Primaquine",0]],
+    f:"High-grade parasitemia (&gt;10%) with hemolysis, hypoxia and renal failure → ICU, IV azithromycin + atovaquone, and RBC exchange. Track parasitemia daily."},
+   {info:"After exchange, parasitemia is 2% and falling. Day 5 he spikes again to 39 °C; WBC 2.1, ALT 180.",
+    q:"What should you consider next?",o:[["<i>Anaplasma</i> co-infection — send PCR, add doxycycline",1],["Atovaquone resistance",0],["Drug fever from azithromycin",0],["Delayed hemolytic transfusion reaction",0]],
+    f:"New leukopenia and transaminitis with a falling parasitemia: think of the tick's other passenger. Same tick, same season — test and add doxycycline. Also check Lyme serology."}]},
+ {t:"Both sides of the face",s:"Neuro Lyme",
+  intro:"A 29-year-old man who hiked in Vermont in July has 2 weeks of headache. Over 4 days, first the left and then the right side of his face drooped. He recalls a faded red patch on his back about 3 weeks ago.",
+  vit:[["T 37.4 °C"],["Bilateral LMN facial weakness",1],["No meningismus"],["HR 72"]],
+  steps:[
+   {q:"Most likely diagnosis?",o:[["Bell's palsy",0],["Lyme neuroborreliosis",1],["Guillain–Barré syndrome",0],["Neurosarcoidosis",0]],
+    f:"Bilateral facial palsy is rare with Bell's palsy; in an endemic area in summer, Lyme leads. (The differential also includes GBS, sarcoid, HIV and leukemic infiltration.)"},
+   {info:"EIA positive; IgM blot 3/3 bands, IgG blot 4/10 bands. Symptom onset (rash) ~3 weeks ago.",
+    q:"How do you interpret this?",o:[["Negative — IgG has fewer than 5 bands",0],["Positive — IgM criteria met within 30 days of illness",1],["Indeterminate — repeat in 6 months",0],["False positive because the 41 kDa band is present",0]],
+    f:"IgM blot is valid within the first 30 days of illness; ≥2/3 bands = positive. IgG is still evolving."},
+   {q:"Best treatment?",o:[["Oral doxycycline 100 mg BID × 14–21 days",1],["Prednisone alone",0],["IV ceftriaxone × 28 days via PICC",0],["Valacyclovir + prednisone",0]],
+    f:"Oral doxycycline is effective for facial palsy and even for meningitis/radiculitis. LP only if meningitis is suspected clinically. Ask about cardiac symptoms."}]},
+ {t:"The lightheaded runner",s:"Lyme carditis",
+  intro:"A 24-year-old man from northern NJ has 3 days of exertional lightheadedness and one near-syncope while running in August. He had an untreated 'ringworm' 3 weeks ago.",
+  vit:[["HR 48",1],["BP 118/70"],["PR 360 ms",1],["Intermittent Wenckebach",1]],
+  steps:[
+   {q:"Disposition?",o:[["Outpatient doxycycline; repeat ECG in 1 week",0],["Admit to telemetry; IV ceftriaxone",1],["Urgent permanent pacemaker",0],["Discharge with cardiology referral",0]],
+    f:"PR ≥300 ms, 2° block and presyncope each independently mandate admission. Block can progress to complete heart block within hours."},
+   {info:"Overnight: transient complete heart block with junctional escape at 38 bpm and hypotension.",
+    q:"Next step?",o:[["Temporary transvenous pacing; continue ceftriaxone",1],["Permanent dual-chamber pacemaker now",0],["Switch to oral doxycycline",0],["High-dose glucocorticoids",0]],
+    f:"Temporary pacing bridges the patient; Lyme AV block almost always resolves with antibiotics, so permanent devices should be avoided acutely."},
+   {info:"By day 4: PR 240 ms, 1:1 conduction, asymptomatic.",
+    q:"Now what?",o:[["Remove temporary wire; switch to oral doxycycline to complete 14–21 days total",1],["Continue IV ceftriaxone for 28 days",0],["Stop antibiotics — block has resolved",0],["Implant a permanent pacemaker before discharge",0]],
+    f:"Once PR &lt;300 ms and high-grade block resolved, step down to oral therapy to complete 14–21 days."}]},
+ {t:"The swollen knee",s:"Lyme arthritis",
+  intro:"A 19-year-old college soccer player from Massachusetts has 2 weeks of a swollen right knee. Mild pain; still playing. Had a 'summer flu' 4 months ago; no rash recalled.",
+  vit:[["Afebrile"],["Large effusion, minimal warmth",1],["Synovial WBC 24,000 (75% PMN)",1],["Crystals neg, Gram stain neg"]],
+  steps:[
+   {q:"Best next test?",o:[["Lyme two-tier serology",1],["MRI knee",0],["ANA and RF",0],["Blood PCR for <i>B. burgdorferi</i>",0]],
+    f:"Serology is essentially always strongly positive (IgG) by the arthritis stage. Blood PCR is insensitive; synovial fluid PCR is useful."},
+   {info:"EIA positive; IgG blot 8/10 bands. Synovial fluid PCR positive for <i>B. burgdorferi</i>.",
+    q:"Treatment?",o:[["Oral doxycycline × 28 days",1],["Oral doxycycline × 10 days",0],["IV ceftriaxone × 4 weeks first-line",0],["Intra-articular steroid now",0]],
+    f:"Oral therapy for 28 days is first-line. Avoid intra-articular steroids before antibiotics."},
+   {info:"Three months later the knee is much improved but still mildly swollen. Synovial PCR now negative.",
+    q:"Next step?",o:[["Second 28-day oral course (IV ceftriaxone 2–4 wk if little response); rheumatology if it persists",1],["Indefinite doxycycline",0],["Repeat serology to confirm titers have fallen",0],["Arthroscopic synovectomy now",0]],
+    f:"A second course is reasonable for persistent arthritis. If swelling continues after that, it's post-antibiotic arthritis → DMARDs/synovectomy via rheumatology. Serology does not fall reliably and is not a test of cure."}]}
+];
+let caseSel=0; const caseState=CASES.map(()=>({step:0,ans:[],done:false}));
+function drawCasePick(){
+  $("#casePick").innerHTML=CASES.map((c,i)=>`<button class="case-btn ${i===caseSel?'on':''}" data-i="${i}"><span>Case ${i+1}${caseState[i].done?' · <span class="done">✓ done</span>':''}</span><b>${c.t}</b><span>${c.s}</span></button>`).join("");
+  $$("#casePick .case-btn").forEach(b=>b.onclick=()=>{caseSel=+b.dataset.i;drawCasePick();drawCase()});
+}
+function drawCase(){
+  const c=CASES[caseSel], st=caseState[caseSel], card=$("#caseCard");
+  card.innerHTML=`<div class="kicker">Case ${caseSel+1}</div><h3>${c.t}</h3><p>${c.intro}</p><div class="vitals">${c.vit.map(v=>`<span class="vital ${v[1]?'ab':''}">${v[0]}</span>`).join("")}</div><div id="csteps"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" id="cReset">Restart case</button></div>`;
+  const host=$("#csteps");
+  for(let i=0;i<=st.step&&i<c.steps.length;i++){
+    const s=c.steps[i], d=document.createElement("div"); d.className="case-step"+(i===st.step?" cur":"");
+    d.innerHTML=(s.info?`<p><b>New information:</b> ${s.info}</p>`:"")+`<div class="q"></div>`;
+    host.appendChild(d);
+    const q=$(".q",d);
+    mcq(q,{stem:`Step ${i+1}. ${s.q}`,opts:s.o,fb:s.f},()=>{
+      st.ans[i]=true;
+      if(i===c.steps.length-1){st.done=true;drawCasePick();const e=document.createElement("div");e.className="callout";e.innerHTML="<b>Case complete.</b> Pick another case above.";d.appendChild(e)}
+      else{const nb=document.createElement("button");nb.className="btn sm";nb.style.marginTop="10px";nb.textContent="Next clue →";nb.onclick=()=>{st.step=i+1;drawCase();};d.appendChild(nb)}
+    });
+    if(st.ans[i]){ // replay answered state: auto-reveal correct
+      const k=s.o.findIndex(o=>o[1]); $$(".opt",q)[k].click();
+      if(i<st.step){const nb=$(".btn",d); nb&&nb.remove();}
+    }
+  }
+  $("#cReset").onclick=()=>{caseState[caseSel]={step:0,ans:[],done:false};drawCasePick();drawCase()};
+}
+drawCasePick(); drawCase();
+
+/* ================= X. Myths ================= */
+const MYTH=[
+ ["Lyme always causes a bull's-eye rash.","Most US EM lesions are uniformly red without central clearing, and ~20–30% of patients never have (or notice) an EM."],
+ ["A positive Lyme test means active infection.","Antibodies (IgG and sometimes IgM) persist for years after cure. Serology is not a test of cure — don't repeat it after treatment."],
+ ["You should test the tick.","Tick testing isn't recommended for clinical decisions: a positive tick doesn't mean transmission occurred, and a negative one doesn't rule out a bite from another tick."],
+ ["Doxycycline can't be used in children under 8.","Courses ≤21 days don't cause tooth staining. AAP and CDC endorse doxycycline at any age for tickborne disease."],
+ ["Ticks jump or drop from trees.","Ticks 'quest' on low vegetation and climb upward — which is why bites cluster at the legs, waistband, groin and axillae."],
+ ["Lyme disease explains the low platelets.","Lyme doesn't cause cytopenias. Thrombocytopenia/leukopenia → anaplasmosis, babesiosis, <i>B. miyamotoi</i>, ehrlichiosis."],
+ ["A negative test on day 3 of EM rules out Lyme.","Serology is usually negative in the first weeks. EM is diagnosed clinically."],
+ ["Long-term antibiotics cure 'chronic Lyme'.","Four RCTs: no durable benefit, real harms (line sepsis, C. diff, biliary complications)."],
+ ["Burning or smothering the tick makes it let go.","Remove promptly with fine-tipped tweezers and a steady upward pull. Every hour attached matters for Lyme."]
+];
+$("#flips").innerHTML=MYTH.map(m=>`<button class="flip"><div class="in"><div class="f"><span class="tag">Myth</span><p>"${m[0]}"</p><small>Tap to flip ↻</small></div><div class="b"><span class="tag">Reality</span>${m[1]}</div></div></button>`).join("");
+$$("#flips .flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+
+/* ================= XI. Quiz ================= */
+const QZ=[
+ ["A 35-year-old from Westchester has a 7-cm expanding oval erythema on her calf 8 days after a hike. Next step?",[["Two-tier Lyme serology",0],["Doxycycline 100 mg BID × 10 days",1],["Single-dose doxycycline 200 mg",0],["Observe for 2 weeks",0]],"EM is a clinical diagnosis — treat without testing."],
+ ["An engorged deer tick nymph is removed from a man in New Hampshire, who thinks it had been attached since a camping trip 2 days ago. Removed 20 h ago. Best management?",[["Doxycycline 100 mg BID × 10 days",0],["Doxycycline 200 mg PO once",1],["Lyme serology now and in 4 weeks",0],["Send the tick for PCR",0]],"High-risk bite (Ixodes, endemic, ≥36 h, within 72 h) → single-dose doxycycline."],
+ ["A woman with 8 months of fatigue and arthralgia has a positive EIA, IgM blot 2/3 bands, IgG blot 1/10. Interpretation?",[["Early Lyme — treat 14 days",0],["Late Lyme — treat 28 days",0],["Likely false positive; IgM-only is not valid after 30 days",1],["Chronic Lyme — prolonged antibiotics",0]],"After 30 days of symptoms only IgG criteria count."],
+ ["Which smear finding is pathognomonic for babesiosis?",[["Banana-shaped gametocytes",0],["Hemozoin pigment",0],["Tetrad ('Maltese cross') forms",1],["Morulae in neutrophils",0]],"Tetrads are pathognomonic; Babesia lacks pigment and gametocytes. Morulae = Anaplasma/Ehrlichia."],
+ ["A man treated with doxycycline for EM has fever to 39.5 °C on day 3, Hb 9.2, LDH 700. Most important next test?",[["Repeat Lyme serology",0],["Thin blood smear ± Babesia PCR",1],["CT abdomen",0],["Blood cultures only",0]],"Persistent fever + hemolysis on doxycycline → babesiosis."],
+ ["A 30-year-old with Lyme carditis has PR 320 ms and is asymptomatic. Management?",[["Oral doxycycline, outpatient",0],["Admit to telemetry, IV ceftriaxone",1],["Permanent pacemaker",0],["Beta-blocker and outpatient Holter",0]],"PR ≥300 ms → admit; risk of progression to complete block."],
+ ["Untreated Lyme arthritis of the knee is best treated initially with:",[["Doxycycline × 10 days",0],["Oral doxycycline × 28 days",1],["IV ceftriaxone × 6 weeks",0],["Intra-articular glucocorticoid",0]],"28 days of oral therapy first; IV only for nonresponse."],
+ ["June, Maine. Fever 39.4 °C, myalgias, WBC 2.6, plt 92K, ALT 140, no rash. Best approach?",[["Wait for serology",0],["Start doxycycline now and send Anaplasma PCR",1],["Start atovaquone + azithromycin",0],["Ceftriaxone",0]],"Likely anaplasmosis — treat empirically; PCR is the best acute test."],
+ ["Which tickborne pathogen can be transmitted after only ~15 minutes of attachment?",[["B. burgdorferi",0],["Babesia microti",0],["Powassan virus",1],["Anaplasma phagocytophilum",0]],"Powassan virus is already in the salivary glands."],
+ ["A Long Island landscaper has recurrent nighttime hives and one episode of anaphylaxis ~4 h after dinner. Best test?",[["Tryptase at baseline",0],["Alpha-gal specific IgE",1],["Lyme serology",0],["Skin-prick testing to shellfish",0]],"Delayed reactions to mammalian meat after lone star tick bites → alpha-gal syndrome."],
+ ["Indication for RBC exchange transfusion in babesiosis:",[["Any parasitemia in an asplenic patient",0],["Parasitemia >10%, severe hemolysis, or severe organ dysfunction",1],["Parasitemia >1%",0],["Persistent positive PCR at 3 months",0]],"Per IDSA 2020: high-grade parasitemia (>10%) or severe hemolysis/organ compromise."],
+ ["A patient completed appropriate treatment for EM 8 months ago and still has fatigue and diffuse arthralgia. Best management?",[["IV ceftriaxone × 4 weeks",0],["Repeat Lyme serology",0],["No additional antibiotics; evaluate for other causes and give supportive care",1],["Doxycycline × 3 months",0]],"PTLDS: prolonged antibiotics don't help and cause harm."]
+];
+let qi=0; const qres=Array(QZ.length).fill(null);
+function drawQuiz(){
+  const card=$("#quizCard");
+  if(qi>=QZ.length){
+    const sc=qres.filter(x=>x).length;
+    card.innerHTML=`<div style="text-align:center;padding:10px 0"><div class="kicker">Final score</div><div class="score-big">${sc} / ${QZ.length}</div><p>${sc>=11?"Excellent — ready to teach this to the next class.":sc>=8?"Solid. Revisit the plates for the ones you missed.":"Worth another pass through Plates II–VI."}</p><div class="qdots" style="justify-content:center">${qres.map(r=>`<span class="qdot ${r?'r':'w'}"></span>`).join("")}</div><button class="btn" style="margin-top:14px" id="qRestart">Retake</button></div>`;
+    $("#qRestart").onclick=()=>{qi=0;qres.fill(null);drawQuiz()};return;
+  }
+  const q=QZ[qi];
+  card.innerHTML=`<div class="kicker">Question ${qi+1} of ${QZ.length}</div><div id="qBody"></div><div class="qnav"><div class="qdots">${qres.map((r,i)=>`<span class="qdot ${r===true?'r':r===false?'w':''} ${i===qi?'cur':''}"></span>`).join("")}</div><button class="btn sm" id="qNext" style="visibility:hidden">${qi===QZ.length-1?"See score":"Next →"}</button></div>`;
+  mcq($("#qBody"),{stem:q[0],opts:q[1],fb:q[2]},ok=>{qres[qi]=ok;$("#qNext").style.visibility="visible";$$(".qdot")[qi].classList.add(ok?"r":"w")});
+  $("#qNext").onclick=()=>{qi++;drawQuiz()};
+}
+drawQuiz();
+})();
+</script>
+</body>
+</html>

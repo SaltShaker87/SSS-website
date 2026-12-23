@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Do Antibiotics Fail? — An Interactive Chalk Talk</title>
+<meta name="description" content="An interactive chalk talk for residents: a post-op patient still febrile on antibiotics, a clickable map of why antibiotics fail, and a quick quiz.">
+<link rel="canonical" href="https://www.saltshakerstudio.net/seasoning-lab/antibiotic-failure/">
+<meta property="og:title" content="Why Do Antibiotics Fail? An Interactive Chalk Talk">
+<meta property="og:description" content="An interactive chalk talk for residents: a post-op patient still febrile on antibiotics, a clickable map of why antibiotics fail, and a quick quiz.">
+<meta property="og:url" content="https://www.saltshakerstudio.net/seasoning-lab/antibiotic-failure/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salt Shaker Studio">
+<meta property="og:image" content="https://www.saltshakerstudio.net/images/web/sss-logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why Do Antibiotics Fail? An Interactive Chalk Talk">
+<meta name="twitter:description" content="An interactive chalk talk for residents: a post-op patient still febrile on antibiotics, a clickable map of why antibiotics fail, and a quick quiz.">
+<link rel="icon" href="/images/web/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/web/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/images/web/apple-touch-icon.png">
+<meta name="theme-color" content="#1a2a30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#22343a;
+  --board-dark:#1a2a30;
+  --chalk:#f2efe4;
+  --chalk-dim:#cfd8d3;
+  --yellow:#ffe066;
+  --pink:#ff9aa2;
+  --blue:#9ad1e8;
+  --green:#a8e6a1;
+  --purple:#d6b3ff;
+  --line:rgba(242,239,228,.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Patrick Hand',cursive;
+  background:radial-gradient(ellipse at top, var(--board) 0%, var(--board-dark) 100%);
+  color:var(--chalk);
+  min-height:100vh;
+  padding:24px 16px 80px;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.035) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.03) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,.025) 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 15%, rgba(255,255,255,.03) 0 1px, transparent 2px);
+  background-size:340px 340px,420px 420px,280px 280px,500px 500px;
+}
+.wrap{max-width:1050px;margin:0 auto;position:relative;z-index:1}
+
+.progress-rail{
+  position:fixed;top:0;left:0;right:0;height:8px;background:rgba(255,255,255,.08);z-index:50;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:repeating-linear-gradient(45deg,var(--yellow) 0 10px,var(--pink) 10px 20px);
+  transition:width .5s ease;
+  box-shadow:0 0 8px rgba(255,224,102,.5);
+}
+
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.badge{
+  font-size:1rem;color:var(--chalk-dim);letter-spacing:.5px;
+}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  font-family:'Patrick Hand',cursive;font-size:1.05rem;
+  background:transparent;color:var(--chalk);
+  border:2px solid var(--line);
+  border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding:7px 16px;cursor:pointer;transition:all .2s ease;
+}
+.btn:hover{background:rgba(255,255,255,.12);transform:rotate(-1deg) scale(1.03)}
+.btn:active{transform:scale(.97)}
+.btn.primary{border-color:var(--yellow);color:var(--yellow);font-size:1.15rem}
+.btn.primary:hover{background:rgba(255,224,102,.12)}
+.btn.notes-on{background:rgba(255,224,102,.15);border-color:var(--yellow);color:var(--yellow)}
+
+h1{
+  font-family:'Caveat',cursive;
+  font-size:clamp(2.4rem,6vw,4rem);
+  text-align:center;color:var(--chalk);
+  text-shadow:0 0 12px rgba(242,239,228,.25);
+  transform:rotate(-1deg);
+  margin:8px 0 4px;
+}
+h1 .accent{color:var(--yellow)}
+.subtitle{
+  text-align:center;font-family:'Shadows Into Light',cursive;
+  font-size:clamp(1.2rem,3vw,1.6rem);color:var(--chalk-dim);margin-bottom:26px;
+}
+
+.sketch{
+  border:2.5px solid var(--line);
+  border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding:22px 26px;
+  background:rgba(255,255,255,.03);
+  margin-bottom:26px;
+  position:relative;
+}
+.sketch.alt{
+  border-radius:15px 255px 15px 225px / 225px 15px 255px 15px;
+}
+h2{
+  font-family:'Caveat',cursive;font-size:2rem;color:var(--yellow);
+  margin-bottom:10px;transform:rotate(-.5deg);
+}
+h2 .num{
+  display:inline-block;border:2px solid var(--yellow);color:var(--yellow);
+  border-radius:50% 45% 55% 48%;width:1.7em;height:1.7em;line-height:1.6em;
+  text-align:center;margin-right:10px;font-size:1.5rem;
+}
+
+.case-card{border-color:var(--blue)}
+.case-card h2{color:var(--blue)}
+.case-text{font-size:1.35rem;line-height:1.55}
+.case-text .hl{color:var(--blue)}
+.case-text .hot{color:var(--pink)}
+.big-q{
+  font-family:'Caveat',cursive;font-size:2.2rem;color:var(--pink);
+  text-align:center;margin:18px 0 6px;transform:rotate(1deg);
+  text-shadow:0 0 10px rgba(255,154,162,.3);
+}
+
+.facilitator{
+  display:none;
+  border:2px dashed var(--yellow);
+  border-radius:15px 225px 15px 255px / 255px 15px 225px 15px;
+  background:rgba(255,224,102,.06);
+  padding:14px 18px;margin-top:14px;font-size:1.1rem;color:var(--yellow);
+  line-height:1.5;
+}
+.facilitator::before{content:"🎤 Facilitator notes — ";font-weight:bold}
+body.notes .facilitator{display:block}
+
+.brainstorm-zone{text-align:center}
+.reveal-area{margin-top:20px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.bucket{
+  flex:1 1 260px;max-width:330px;min-width:250px;
+  border:2.5px solid var(--line);border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding:18px;cursor:pointer;transition:all .25s ease;position:relative;
+  background:rgba(255,255,255,.03);text-align:center;
+  opacity:0;transform:translateY(24px) rotate(-2deg) scale(.9);
+}
+.bucket.shown{animation:popIn .5s cubic-bezier(.2,1.4,.4,1) forwards}
+.bucket:nth-child(2){animation-delay:.15s}
+.bucket:nth-child(3){animation-delay:.3s}
+@keyframes popIn{to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.bucket:hover{background:rgba(255,255,255,.08);transform:rotate(-1deg) scale(1.03)}
+.bucket h3{font-family:'Caveat',cursive;font-size:1.8rem;margin-bottom:6px}
+.bucket p{font-size:1.05rem;color:var(--chalk-dim)}
+.bucket .icon{font-size:2.2rem;display:block;margin-bottom:6px}
+.b1{border-color:var(--pink)} .b1 h3{color:var(--pink)}
+.b2{border-color:var(--yellow)} .b2 h3{color:var(--yellow)}
+.b3{border-color:var(--green)} .b3 h3{color:var(--green)}
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:0}
+.tab{
+  font-family:'Caveat',cursive;font-size:1.5rem;
+  background:transparent;color:var(--chalk-dim);
+  border:2px solid var(--chalk-dim);
+  border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding:8px 22px;cursor:pointer;transition:all .2s;
+}
+.tab:hover{color:var(--chalk);transform:rotate(-1deg)}
+.tab.active.t1{color:var(--pink);border-color:var(--pink);background:rgba(255,154,162,.1)}
+.tab.active.t2{color:var(--yellow);border-color:var(--yellow);background:rgba(255,224,102,.1)}
+.tab.active.t3{color:var(--green);border-color:var(--green);background:rgba(168,230,161,.1)}
+
+.panel{display:none;padding-top:18px}
+.panel.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.branch-intro{font-size:1.2rem;color:var(--chalk-dim);margin-bottom:14px;font-style:italic}
+
+.tree{display:flex;flex-direction:column;gap:14px;margin-left:8px}
+.node{border-left:3px solid transparent}
+.node-head{
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  border:2px solid var(--line);
+  border-radius:225px 15px 255px 15px / 15px 255px 15px 225px;
+  padding:10px 18px;background:rgba(255,255,255,.04);transition:all .2s;
+  user-select:none;
+}
+.node-head:hover{background:rgba(255,255,255,.09)}
+.node-head .marker{
+  font-size:1.4rem;width:1.5em;text-align:center;flex-shrink:0;
+}
+.node-head .label{font-size:1.35rem;flex:1}
+.node-head .chev{font-size:1.2rem;transition:transform .3s;color:var(--chalk-dim)}
+.node.open .node-head .chev{transform:rotate(90deg)}
+.node-body{
+  max-height:0;overflow:hidden;transition:max-height .45s ease;
+  margin-left:26px;
+}
+.node.open .node-body{max-height:600px}
+.node-inner{
+  padding:14px 16px;font-size:1.15rem;line-height:1.55;color:var(--chalk);
+}
+.node-inner ul{margin:6px 0 6px 26px}
+.node-inner li{margin:4px 0}
+.node-inner .ex{color:var(--blue)}
+.node-inner .key{color:var(--pink)}
+.n1 .node-head{border-color:var(--pink)} .n1 .marker{color:var(--pink)}
+.n1.open{border-left-color:var(--pink)}
+.n2 .node-head{border-color:var(--yellow)} .n2 .marker{color:var(--yellow)}
+.n2.open{border-left-color:var(--yellow)}
+.n3 .node-head{border-color:var(--green)} .n3 .marker{color:var(--green)}
+.n3.open{border-left-color:var(--green)}
+.n4 .node-head{border-color:var(--purple)} .n4 .marker{color:var(--purple)}
+.n4.open{border-left-color:var(--purple)}
+.n5 .node-head{border-color:var(--blue)} .n5 .marker{color:var(--blue)}
+.n5.open{border-left-color:var(--blue)}
+.n6 .node-head{border-color:var(--chalk)} .n6 .marker{color:var(--chalk)}
+.n6.open{border-left-color:var(--chalk)}
+
+.poll-options{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.poll-opt{
+  text-align:left;font-size:1.2rem;
+  background:rgba(255,255,255,.04);color:var(--chalk);
+  border:2px solid var(--line);
+  border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding:12px 18px;cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.poll-opt:hover{background:rgba(255,255,255,.1);transform:translateX(6px)}
+.poll-opt.correct{border-color:var(--green);background:rgba(168,230,161,.15);color:var(--green)}
+.poll-opt.wrong{border-color:var(--pink);background:rgba(255,154,162,.12);color:var(--pink);animation:shake .4s}
+.poll-opt:disabled{cursor:default;opacity:.85}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.poll-feedback{
+  display:none;margin-top:12px;font-size:1.2rem;line-height:1.5;
+  border:2px dashed var(--green);border-radius:15px 225px 15px 255px / 255px 15px 225px 15px;
+  padding:14px 18px;background:rgba(168,230,161,.07);
+}
+.poll-feedback.show{display:block;animation:fadeIn .4s}
+.poll-feedback .verdict{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--green)}
+
+.reveal-box{
+  display:none;margin-top:16px;
+  border:2.5px solid var(--yellow);
+  border-radius:15px 255px 15px 225px / 225px 15px 255px 15px;
+  background:rgba(255,224,102,.07);
+  padding:18px 22px;font-size:1.25rem;line-height:1.6;
+}
+.reveal-box.show{display:block;animation:chalkWrite .8s ease}
+@keyframes chalkWrite{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.reveal-box .lead{font-family:'Caveat',cursive;font-size:1.8rem;color:var(--yellow)}
+
+.quiz-q{margin-bottom:22px}
+.quiz-q .stem{font-size:1.25rem;line-height:1.5;margin-bottom:10px}
+.quiz-q .stem .tag{
+  display:inline-block;font-size:.95rem;color:var(--board-dark);background:var(--blue);
+  border-radius:8px 3px 10px 3px;padding:1px 10px;margin-right:8px;transform:rotate(-1deg);
+}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{
+  text-align:left;font-size:1.15rem;font-family:inherit;
+  background:rgba(255,255,255,.04);color:var(--chalk);
+  border:2px solid var(--chalk-dim);
+  border-radius:225px 15px 255px 15px / 15px 255px 15px 225px;
+  padding:9px 16px;cursor:pointer;transition:all .2s;
+}
+.quiz-opt:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.quiz-opt.correct{border-color:var(--green);background:rgba(168,230,161,.15)}
+.quiz-opt.wrong{border-color:var(--pink);background:rgba(255,154,162,.12)}
+.quiz-opt:disabled{cursor:default}
+.quiz-expl{display:none;margin-top:8px;font-size:1.1rem;color:var(--chalk-dim);padding-left:10px;border-left:3px solid var(--blue)}
+.quiz-expl.show{display:block;animation:fadeIn .4s}
+.quiz-score{text-align:center;font-family:'Caveat',cursive;font-size:1.8rem;color:var(--blue);margin-top:10px;min-height:2.2rem}
+
+.pearls li{margin:10px 0;font-size:1.25rem;line-height:1.5;list-style:none;position:relative;padding-left:30px}
+.pearls li::before{content:"★";position:absolute;left:0;color:var(--yellow)}
+.pearls .em{color:var(--yellow)}
+
+footer{
+  text-align:center;margin-top:36px;color:var(--chalk-dim);
+  font-family:'Shadows Into Light',cursive;font-size:1.3rem;
+}
+.arrow-divider{
+  text-align:center;font-size:1.8rem;color:var(--chalk-dim);margin:6px 0 26px;
+  letter-spacing:14px;
+}
+@media(max-width:640px){
+  .sketch{padding:16px}
+  .case-text{font-size:1.15rem}
+  .tab{font-size:1.25rem;padding:6px 14px}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="badge">🧫 ID Chalk Talk · Antibiotic Failure</span>
+    <div class="controls">
+      <a class="btn" href="/seasoning-lab/" style="text-decoration:none">‹ Seasoning Lab</a>
+      <button class="btn" id="notesToggle" onclick="toggleNotes()">🎤 Facilitator mode: off</button>
+      <button class="btn" onclick="resetAll()">↺ Reset</button>
+    </div>
+  </div>
+
+  <h1>Why Do <span class="accent">Antibiotics Fail?</span></h1>
+  <div class="subtitle">a choose-your-own-adventure for the wards</div>
+
+  <section class="sketch case-card">
+    <h2>📋 The Case</h2>
+    <p class="case-text">
+      A <span class="hl">72-year-old man</span>, <span class="hl">one week out from gallbladder surgery</span>,
+      is being treated with antibiotics for a presumed <span class="hl">UTI</span>.
+      On hospital day 5 he is still spiking fevers.
+    </p>
+    <div class="big-q">“The antibiotics are failing. What do you do?”</div>
+    <div class="facilitator">
+      Resist the urge to give the framework away. Ask the room: “A patient isn't getting better on antibiotics — walk me through your thinking.”
+      Collect answers on a whiteboard and sort them into buckets as they come. The three big buckets below mirror whatever they say — map their words to the framework.
+    </div>
+  </section>
+
+  <section class="sketch alt brainstorm-zone">
+    <h2>🧠 Brainstorm</h2>
+    <p class="branch-intro">Ask the room first — then click to reveal the three big buckets:</p>
+    <button class="btn primary" id="revealBucketsBtn" onclick="revealBuckets()">✨ Reveal the 3 buckets</button>
+    <div class="reveal-area" id="bucketArea" style="display:none">
+      <div class="bucket b1" onclick="jumpToTab(0)">
+        <span class="icon">🔍</span>
+        <h3>Wrong Diagnosis</h3>
+        <p>It was never the infection you thought — or never an infection at all</p>
+      </div>
+      <div class="bucket b2" onclick="jumpToTab(1)">
+        <span class="icon">💊</span>
+        <h3>Wrong Antibiotic</h3>
+        <p>Right idea, wrong drug, dose, or delivery</p>
+      </div>
+      <div class="bucket b3" onclick="jumpToTab(2)">
+        <span class="icon">🚿</span>
+        <h3>Source Control</h3>
+        <p>No drug cures what a drain, a line pull, or a scalpel must</p>
+      </div>
+    </div>
+    <div class="facilitator">
+      These three buckets cover nearly every “antibiotic failure.” Have residents defend which bucket they think the case patient falls into — there is a defensible argument for more than one.
+    </div>
+  </section>
+
+  <div class="arrow-divider">⌄ ⌄ ⌄</div>
+
+  <section class="sketch">
+    <h2>🗺️ The Map — click each node to expand</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab t1 active" onclick="switchTab(0)">🔍 Wrong Diagnosis</button>
+      <button class="tab t2" onclick="switchTab(1)">💊 Wrong Abx</button>
+      <button class="tab t3" onclick="switchTab(2)">🚿 Source</button>
+    </div>
+
+    <div class="panel active" id="panel0">
+      <p class="branch-intro">Step back: is this even the infection you thought it was?</p>
+      <div class="tree">
+        <div class="node n1">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">✗</span><span class="label">Non-infectious — it was never an infection</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Fever ≠ infection. Consider:
+            <ul>
+              <li><span class="key">Cancer</span> — <span class="ex">lymphoma, RCC, hepatic mets</span></li>
+              <li><span class="key">Autoimmune</span> — <span class="ex">Still's disease, vasculitis, lupus</span></li>
+              <li><span class="key">Medications</span> — <span class="ex">drug fever (β-lactams, sulfa), DRESS</span></li>
+            </ul>
+            <div class="facilitator">Also worth naming aloud: PE, hematoma, alcohol/drug withdrawal, endocrine (thyroiditis, adrenal insufficiency). Ask: “What in this patient's med list could be causing the fever itself?”</div>
+          </div></div>
+        </div>
+        <div class="node n2">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🦠</span><span class="label">Wrong bug — right system, wrong organism</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Your empiric coverage missed the actual pathogen:
+            <ul>
+              <li><span class="key">Viral</span> — <span class="ex">CMV, influenza, SARS-CoV-2</span></li>
+              <li><span class="key">Fungal</span> — <span class="ex">Candida (esp. post-op, lines, TPN), Aspergillus</span></li>
+              <li><span class="key">Parasite</span> — <span class="ex">malaria, strongyloides, amebic abscess</span></li>
+              <li><span class="key">Atypical</span> — <span class="ex">Legionella, Mycoplasma, Nocardia</span></li>
+            </ul>
+            <div class="facilitator">Teaching hook: “What in the history should have made you worry about the bugs your empiric regimen doesn't cover?” Post-op + central line + broad-spectrum abx = Candida risk.</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel1">
+      <p class="branch-intro">The diagnosis is right — but the drug plan is not.</p>
+      <div class="tree">
+        <div class="node n1">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🛡️</span><span class="label">Drug resistance</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            The organism isn't susceptible to what you chose.
+            <ul>
+              <li><span class="ex">ESBL <em>E. coli</em> “treated” with ceftriaxone or cipro</span></li>
+              <li><span class="ex">MRSA in a patient only on cefepime</span></li>
+              <li><span class="ex">VRE in a patient on vanc (a higher dose or level won't fix it)</span></li>
+            </ul>
+            <div class="key">Ask: “Do we have culture and sensitivity data — and have we actually looked at it?”</div>
+            <div class="facilitator">Emphasize: resistance can be acquired during therapy (new organism, new culture) or present from day one. Repeat cultures when patients fail.</div>
+          </div></div>
+        </div>
+        <div class="node n2">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🎯</span><span class="label">Tissue penetration</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            The drug can't reach the site at adequate levels.
+            <ul>
+              <li><span class="ex">Abscess</span> — poor penetration + low pH; needs drainage</li>
+              <li><span class="ex">Bone (OM)</span> — needs bone-penetrant agents (vanc, ceftriaxone, daptomycin...)</li>
+              <li><span class="ex">CNS</span> — meningeal penetration required</li>
+              <li><span class="ex">Endocardial vegetations, prosthetic material, bile</span></li>
+            </ul>
+            <div class="facilitator">Good question for the room: “Why do we dose vanc as a trough/AUC-guided infusion instead of a simple once-daily order?”</div>
+          </div></div>
+        </div>
+        <div class="node n3">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">⚖️</span><span class="label">Dosing</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Right drug, wrong amount or schedule.
+            <ul>
+              <li><span class="ex">Underdosing in obesity or augmented renal clearance</span></li>
+              <li><span class="ex">Not renally dosing → toxicity; over-adjusting → underdosing</span></li>
+              <li><span class="ex">β-lactams need extended or continuous infusion to hit time-above-MIC</span></li>
+            </ul>
+            <div class="facilitator">Pearl: “Failing a drug you can measure? Measure it.” Vanc and aminoglycoside levels exist for a reason.</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel2">
+      <p class="branch-intro">The diagnosis and drug are right — but the source itself needs intervention. No antibiotic fixes a plumbed problem.</p>
+      <div class="tree">
+        <div class="node n1">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🧊</span><span class="label">Abscess → drain it</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Antibiotics crawl into abscesses but can't win: avascular core, low pH, high bacterial load.
+            <span class="key">“Pus must come out.”</span> <span class="ex">IR drain, surgical washout.</span>
+          </div></div>
+        </div>
+        <div class="node n2">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🩹</span><span class="label">Line infection → pull the line</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Biofilm shields organisms from drugs. <span class="ex">Persistent bacteremia despite appropriate abx = remove the catheter.</span>
+            <span class="key">Exceptions to salvage are narrow — default is pull.</span>
+          </div></div>
+        </div>
+        <div class="node n3">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🩸</span><span class="label">Clot → septic thrombophlebitis</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Infected thrombus seeds the bloodstream. <span class="ex">Pylephlebitis (portal vein, classically after abdominal infection), Lemierre's (jugular), DVT at line site.</span>
+          </div></div>
+        </div>
+        <div class="node n4">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🔩</span><span class="label">Hardware → often must come out</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            <span class="ex">Prosthetic joint, mesh, stents, pacemaker leads.</span> Biofilm again — many foreign-body infections fail medical therapy alone.
+          </div></div>
+        </div>
+        <div class="node n5">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">❤️</span><span class="label">Endocarditis → think TEE, sometimes surgery</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Persistent bacteremia on appropriate therapy = look for a vascular focus. <span class="key">Indications for surgery: heart failure, uncontrolled infection, embolism, prosthetic valves.</span>
+          </div></div>
+        </div>
+        <div class="node n6">
+          <div class="node-head" onclick="toggleNode(this)"><span class="marker">🦴</span><span class="label">OM → long course ± debridement</span><span class="chev">▸</span></div>
+          <div class="node-body"><div class="node-inner">
+            Bone is a sanctuary site. <span class="ex">6+ weeks of bone-penetrant therapy; chronic OM or hardware often needs surgical debridement.</span>
+          </div></div>
+        </div>
+        <div class="facilitator">
+          Memory hook for the room: “Drain it, pull it, cut it out.” Ask residents to name the last patient they saw whose infection only resolved after a procedure.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="arrow-divider">⌄ ⌄ ⌄</div>
+
+  <section class="sketch alt">
+    <h2>🩺 Back to the Case</h2>
+    <p class="branch-intro">72M, post-cholecystectomy, “UTI” antibiotics, day-5 fevers. Which bucket fits best?</p>
+    <div class="poll-options" id="casePoll">
+      <button class="poll-opt" data-v="wrong" onclick="answerCase(this)">🔍 Wrong diagnosis — the UTI was never real</button>
+      <button class="poll-opt" data-v="wrong" onclick="answerCase(this)">💊 Wrong antibiotic — dosing or resistance problem</button>
+      <button class="poll-opt" data-v="right" onclick="answerCase(this)">🚿 Source control — a surgical complication is smoldering</button>
+      <button class="poll-opt" data-v="partial" onclick="answerCase(this)">🤔 Honestly? More than one of the above</button>
+    </div>
+    <div class="poll-feedback" id="caseFeedback">
+      <div class="verdict" id="caseVerdict"></div>
+      <div id="caseExplain"></div>
+    </div>
+    <div style="text-align:center;margin-top:18px">
+      <button class="btn primary" id="revealCaseBtn" onclick="revealCase()">📝 Show the chalk-talk conclusion</button>
+    </div>
+    <div class="reveal-box" id="caseReveal">
+      <span class="lead">Back to the case:</span><br><br>
+      Probably the patient has a <b>surgical complication — biliary leak or abscess</b> — so this is a <b>source control</b> problem.
+      <br><br>
+      <span class="key">Next step: get an abdominal CT with contrast to rule out abscess.</span>
+      Re-culture, examine the line sites, and keep “wrong diagnosis” on the differential — the UTI itself may be an assumption worth re-checking.
+      <div class="facilitator">
+        Close the loop: the CT either finds an abscess (→ IR drain + culture it) or doesn't (→ widen the frame: repeat exam, blood cultures, TTE/TEE if bacteremic, drug fever?). Emphasize that “persistent fever” is an action trigger, not a reason to watch and wait.
+      </div>
+    </div>
+  </section>
+
+  <div class="arrow-divider">⌄ ⌄ ⌄</div>
+
+  <section class="sketch">
+    <h2>🎯 Quick Knowledge Check</h2>
+    <div class="quiz-q" data-answer="2">
+      <div class="stem"><span class="tag">Q1</span>Day 5 of appropriately dosed cefazolin for MSSA bacteremia from a PICC, which was removed on day 1. Blood cultures still growing MSSA. Which bucket?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="answerQuiz(this)">Wrong diagnosis — non-infectious fever</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Wrong antibiotic — dosing</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Source control — retained infected focus</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Wrong bug — atypical organism</button>
+      </div>
+      <div class="quiz-expl">Persistent bacteremia on appropriate therapy = hunt for a retained source: another line, endocarditis, septic thrombus, occult abscess.</div>
+    </div>
+    <div class="quiz-q" data-answer="1">
+      <div class="stem"><span class="tag">Q2</span>Pyelonephritis on ciprofloxacin. Culture grows ESBL <em>E. coli</em> resistant to cipro. Patient still febrile. Bucket?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="answerQuiz(this)">Source control</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Wrong antibiotic — resistance</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Non-infectious</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Dosing</button>
+      </div>
+      <div class="quiz-expl">The organism simply isn't susceptible — classic “wrong antibiotic: resistance.” Escalate per sensitivities (e.g., a carbapenem).</div>
+    </div>
+    <div class="quiz-q" data-answer="0">
+      <div class="stem"><span class="tag">Q3</span>Week 3 of treatment, afebrile but still tachycardic with new rash; cultures negative throughout; started on a new sulfa drug last week. Bucket?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="answerQuiz(this)">Wrong diagnosis — medication reaction / drug fever</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Source control</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Tissue penetration</button>
+        <button class="quiz-opt" onclick="answerQuiz(this)">Wrong bug — fungal</button>
+      </div>
+      <div class="quiz-expl">Negative cultures + new drug + rash = think drug fever or DRESS. Sometimes the antibiotic IS the problem — deprescribe and reassess.</div>
+    </div>
+    <div class="quiz-score" id="quizScore"></div>
+  </section>
+
+  <section class="sketch alt">
+    <h2>⭐ Pearls to Leave With</h2>
+    <ul class="pearls">
+      <li>When antibiotics “fail,” run the map: <span class="em">Wrong diagnosis? Wrong bug? Wrong drug? Wrong dose? Source needing control?</span></li>
+      <li><span class="em">Re-examine, re-culture, re-image.</span> Persistent fever is a prompt for action, not observation.</li>
+      <li><span class="em">Source control is definitive therapy</span> — pus, lines, clots, hardware, and infected valves don't cure with drugs alone.</li>
+      <li>Never forget: <span class="em">it might not be an infection</span> — and sometimes the antibiotic is the cause of the fever.</li>
+    </ul>
+    <div class="facilitator">
+      Suggested closer: ask every resident to commit to one thing they'll check differently the next time a patient fails antibiotics. Take one volunteer to summarize the three buckets from memory.
+    </div>
+  </section>
+
+  <footer>— draw the map, tell the story, drain the pus —</footer>
+  <p style="text-align:center;color:var(--chalk-dim);margin-top:14px">Educational content for medical professionals. Not medical advice.</p>
+</div>
+
+<script>
+(function(){
+  var total=0,done=0;
+  function bump(){
+    done++;
+    document.getElementById('progressFill').style.width=Math.min(100,done/total*100)+'%';
+  }
+  window.toggleNode=function(head){
+    var node=head.parentElement;
+    var was=node.classList.contains('open');
+    node.classList.toggle('open');
+    if(!was){ if(!node.dataset.counted){node.dataset.counted='1';bump();} }
+  };
+  window.switchTab=function(i){
+    var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+    tabs.forEach(function(t,j){t.classList.toggle('active',j===i);});
+    panels.forEach(function(p,j){p.classList.toggle('active',j===i);});
+  };
+  window.jumpToTab=function(i){
+    switchTab(i);
+    document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  window.revealBuckets=function(){
+    var area=document.getElementById('bucketArea');
+    if(area.style.display!=='none')return;
+    area.style.display='flex';
+    requestAnimationFrame(function(){
+      var bs=area.querySelectorAll('.bucket');
+      bs.forEach(function(b,i){setTimeout(function(){b.classList.add('shown');},i*160);});
+    });
+    document.getElementById('revealBucketsBtn').style.display='none';
+    bump();
+  };
+  window.toggleNotes=function(){
+    document.body.classList.toggle('notes');
+    var on=document.body.classList.contains('notes');
+    var btn=document.getElementById('notesToggle');
+    btn.textContent=on?'🎤 Facilitator mode: ON':'🎤 Facilitator mode: off';
+    btn.classList.toggle('notes-on',on);
+  };
+  window.answerCase=function(btn){
+    var v=btn.dataset.v;
+    var opts=document.querySelectorAll('#casePoll .poll-opt');
+    opts.forEach(function(o){o.disabled=true;});
+    var fb=document.getElementById('caseFeedback');
+    var verdict=document.getElementById('caseVerdict');
+    var explain=document.getElementById('caseExplain');
+    if(v==='right'){
+      btn.classList.add('correct');
+      verdict.textContent='✔ Exactly.';
+      explain.innerHTML='Post-op + persistent fevers on antibiotics = assume a surgical complication until proven otherwise. Biliary leak or abscess is the prime suspect — imaging beats guessing.';
+    }else if(v==='partial'){
+      btn.classList.add('correct');
+      verdict.textContent='✔ Defensible — and clinically wise.';
+      explain.innerHTML='Source control is the lead suspect (post-op abscess/bile leak), but “wrong diagnosis” stays live: was the UTI ever real? Good clinicians hold more than one bucket open while they image.';
+    }else{
+      btn.classList.add('wrong');
+      opts.forEach(function(o){if(o.dataset.v==='right'||o.dataset.v==='partial')o.classList.add('correct');});
+      verdict.textContent='✗ Keep pulling the thread…';
+      explain.innerHTML='A real dosing or resistance failure is possible, but the story screams <b>surgical complication</b>: recent gallbladder surgery + persistent fevers = abscess or biliary problem until imaging says otherwise.';
+    }
+    fb.classList.add('show');
+    if(!document.getElementById('casePoll').dataset.counted){
+      document.getElementById('casePoll').dataset.counted='1';bump();
+    }
+  };
+  window.revealCase=function(){
+    var box=document.getElementById('caseReveal');
+    box.classList.add('show');
+    document.getElementById('revealCaseBtn').style.display='none';
+    bump();
+  };
+  var quizRight=0,quizAnswered=0;
+  window.answerQuiz=function(btn){
+    var q=btn.closest('.quiz-q');
+    if(q.dataset.done)return;
+    q.dataset.done='1';
+    var opts=q.querySelectorAll('.quiz-opt');
+    var correct=parseInt(q.dataset.answer,10);
+    var chosen=Array.prototype.indexOf.call(opts,btn);
+    opts.forEach(function(o,i){
+      o.disabled=true;
+      if(i===correct)o.classList.add('correct');
+      else if(i===chosen)o.classList.add('wrong');
+    });
+    q.querySelector('.quiz-expl').classList.add('show');
+    quizAnswered++;
+    if(chosen===correct)quizRight++;
+    var scoreEl=document.getElementById('quizScore');
+    if(quizAnswered===3){
+      var msg=quizRight===3?'Perfect — 3/3! You are ready for the ID consult pager. 📟':
+              quizRight===2?'2/3 — solid. Re-run the map on the one you missed.':
+              'Keep the map handy — run it on your next failing patient.';
+      scoreEl.textContent='Score: '+quizRight+'/3 — '+msg;
+    }
+    bump();
+  };
+  total=document.querySelectorAll('.node').length+3+1+1+3;
+  window.resetAll=function(){
+    document.querySelectorAll('.node').forEach(function(n){n.classList.remove('open');delete n.dataset.counted;});
+    document.getElementById('bucketArea').style.display='none';
+    document.getElementById('bucketArea').querySelectorAll('.bucket').forEach(function(b){b.classList.remove('shown');});
+    document.getElementById('revealBucketsBtn').style.display='';
+    document.querySelectorAll('#casePoll .poll-opt').forEach(function(o){o.disabled=false;o.classList.remove('correct','wrong');});
+    document.getElementById('casePoll').dataset.counted='';
+    document.getElementById('caseFeedback').classList.remove('show');
+    document.getElementById('caseReveal').classList.remove('show');
+    document.getElementById('revealCaseBtn').style.display='';
+    document.querySelectorAll('.quiz-q').forEach(function(q){
+      q.dataset.done='';
+      q.querySelectorAll('.quiz-opt').forEach(function(o){o.disabled=false;o.classList.remove('correct','wrong');});
+      q.querySelector('.quiz-expl').classList.remove('show');
+    });
+    document.getElementById('quizScore').textContent='';
+    done=0;
+    document.getElementById('progressFill').style.width='0%';
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+})();
+</script>
+</body>
+</html>

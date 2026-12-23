@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Salt Shaker Studio's infectious diseases learning corner. Landmark trials with a short video and charts redrawn from the data. Chalk talks are on the way.">
+<meta name="description" content="Salt Shaker Studio's infectious diseases learning corner. Landmark trials with a short video and redrawn charts, plus interactive chalk talks.">
 <link rel="canonical" href="https://www.saltshakerstudio.net/seasoning-lab/">
-<title>Seasoning Lab: Landmark ID Trials | Salt Shaker Studio</title>
-<meta property="og:title" content="Seasoning Lab: Landmark ID Trials | Salt Shaker Studio">
-<meta property="og:description" content="Salt Shaker Studio's infectious diseases learning corner. Landmark trials with a short video and charts redrawn from the data. Chalk talks are on the way.">
+<title>Seasoning Lab: ID Trials and Chalk Talks | Salt Shaker Studio</title>
+<meta property="og:title" content="Seasoning Lab: ID Trials and Chalk Talks | Salt Shaker Studio">
+<meta property="og:description" content="Salt Shaker Studio's infectious diseases learning corner. Landmark trials with a short video and redrawn charts, plus interactive chalk talks.">
 <meta property="og:url" content="https://www.saltshakerstudio.net/seasoning-lab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Salt Shaker Studio">
 <meta property="og:image" content="https://www.saltshakerstudio.net/images/web/sss-logo.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Seasoning Lab: Landmark ID Trials | Salt Shaker Studio">
-<meta name="twitter:description" content="Salt Shaker Studio's infectious diseases learning corner. Landmark trials with a short video and charts redrawn from the data. Chalk talks are on the way.">
+<meta name="twitter:title" content="Seasoning Lab: ID Trials and Chalk Talks | Salt Shaker Studio">
+<meta name="twitter:description" content="Salt Shaker Studio's infectious diseases learning corner. Landmark trials with a short video and redrawn charts, plus interactive chalk talks.">
 <link rel="icon" href="/images/web/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/web/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/images/web/apple-touch-icon.png">
@@ -42,8 +42,6 @@
   .sl-latest img{width:64px;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--edge);border-radius:4px;flex:none}
   .sl-latest b{font-weight:600}
   .sl-latest small{display:block;color:var(--muted);font-size:12px}
-  .sl-soon{opacity:.92}
-  .sl-soon .titlebar{filter:grayscale(.6)}
 </style>
 </head>
 <body>
@@ -57,7 +55,7 @@
     <div class="win-body">
       <div class="sl-intro-text">
         <h1>Seasoning Lab</h1>
-        <p>Our infectious diseases learning corner. Pick a shelf: practice-changing trials boiled down to the numbers that matter, with more recipes on the stove. Educational content, not medical advice.</p>
+        <p>Our infectious diseases learning corner. Pick a shelf: practice-changing trials boiled down to the numbers that matter, or interactive chalk talks to click through or teach from. Educational content, not medical advice.</p>
       </div>
       <span class="pix sl-flask" data-pix="flask" aria-hidden="true"></span>
     </div>
@@ -76,12 +74,18 @@
       </div>
     </section>
 
-    <section class="window sl-shelf sl-soon" aria-labelledby="sl-chalk-h">
+    <section class="window sl-shelf" aria-labelledby="sl-chalk-h">
       <div class="titlebar"><span class="pix t-icon" data-pix="notepad"></span><span class="t-text">chalk-talks.dir</span></div>
       <div class="win-body">
-        <span class="badge dev">Simmering</span>
+        <span class="badge live">Open</span>
         <h2 id="sl-chalk-h">ID chalk talks</h2>
-        <p>Bite-size, phone-friendly teaching pages for residents: a case, the key pearls, and a few self-check questions. Coming soon.</p>
+        <p>Interactive teaching pages for students and residents. Click through one on your own, or put it on the big screen and teach from it.</p>
+        <!-- One <li> per talk. Each talk is a self-contained page with its own look, in /seasoning-lab/<slug>/. -->
+        <ul class="sl-latest" aria-label="Chalk talks">
+          <li><a href="/seasoning-lab/antibiotic-failure/"><span class="pix" data-pix="notepad" aria-hidden="true"></span><span><b>Why Do Antibiotics Fail?</b><small>A case, a clickable map, and facilitator notes</small></span></a></li>
+          <li><a href="/seasoning-lab/culture-negative-endocarditis/"><span class="pix" data-pix="notepad" aria-hidden="true"></span><span><b>Culture-Negative Endocarditis</b><small>Exposure matching, diagnostic toolkit, and a quiz</small></span></a></li>
+          <li><a href="/seasoning-lab/ticks-of-the-northeast/"><span class="pix" data-pix="notepad" aria-hidden="true"></span><span><b>Ticks of the Northeast</b><small>Lyme, Babesia, and their fellow travelers</small></span></a></li>
+        </ul>
       </div>
     </section>
   </div>
