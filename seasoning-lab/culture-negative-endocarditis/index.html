@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture-Negative Infective Endocarditis — Interactive Teaching Module</title>
+<meta name="description" content="An interactive teaching module on culture-negative endocarditis: why cultures stay negative, an exposure matching game, the diagnostic toolkit, and a quiz.">
+<link rel="canonical" href="https://www.saltshakerstudio.net/seasoning-lab/culture-negative-endocarditis/">
+<meta property="og:title" content="Culture-Negative Infective Endocarditis: Interactive Teaching Module">
+<meta property="og:description" content="An interactive teaching module on culture-negative endocarditis: why cultures stay negative, an exposure matching game, the diagnostic toolkit, and a quiz.">
+<meta property="og:url" content="https://www.saltshakerstudio.net/seasoning-lab/culture-negative-endocarditis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salt Shaker Studio">
+<meta property="og:image" content="https://www.saltshakerstudio.net/images/web/sss-logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Culture-Negative Infective Endocarditis: Interactive Teaching Module">
+<meta name="twitter:description" content="An interactive teaching module on culture-negative endocarditis: why cultures stay negative, an exposure matching game, the diagnostic toolkit, and a quiz.">
+<link rel="icon" href="/images/web/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/web/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/images/web/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2d">
+<style>
+  :root{
+    --bg:#0f1b2d;
+    --bg2:#13233b;
+    --card:#ffffff;
+    --card2:#f4f7fb;
+    --ink:#16233a;
+    --muted:#5a6b85;
+    --teal:#0e9f8f;
+    --teal-d:#0a7a6f;
+    --indigo:#3b5bdb;
+    --indigo-d:#2b46b0;
+    --amber:#f59e0b;
+    --rose:#e11d48;
+    --good:#16a34a;
+    --bad:#dc2626;
+    --line:#e2e8f2;
+    --shadow:0 8px 24px rgba(15,27,45,.12);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,#0f1b2d 0%,#16324f 60%,#0e9f8f22 100%);
+    background-attachment:fixed;
+    line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--indigo);}
+  h1,h2,h3{line-height:1.2;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px 80px;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,27,45,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .head-inner{max-width:920px;margin:0 auto;padding:10px 16px 12px;}
+  .title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .logo{font-size:1.5rem;line-height:1;}
+  .titles h1{color:#fff;font-size:1.05rem;margin:0;font-weight:700;letter-spacing:.2px;}
+  .titles .sub{color:#9fb2d1;font-size:.72rem;margin:0;}
+  .reset-btn{
+    margin-left:auto;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.08);color:#e6eefb;
+    padding:8px 12px;border-radius:10px;font-size:.78rem;min-height:44px;cursor:pointer;
+  }
+  .reset-btn:hover{background:rgba(255,255,255,.16);}
+  .progress-track{height:8px;background:rgba(255,255,255,.15);border-radius:99px;margin-top:10px;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--indigo));transition:width .5s ease;}
+  .progress-label{color:#c3d2ec;font-size:.72rem;margin-top:5px;display:flex;justify-content:space-between;}
+
+  /* Nav */
+  nav{
+    position:sticky;top:108px;z-index:40;
+    background:rgba(19,35,59,.9);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{max-width:920px;margin:0 auto;padding:8px 12px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;}
+  .nav-btn{
+    flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);
+    color:#d7e3f6;font-size:.78rem;cursor:pointer;white-space:nowrap;
+  }
+  .nav-btn:hover{background:rgba(255,255,255,.14);}
+  .nav-btn.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600;}
+  .nav-btn.done{border-color:var(--good);}
+  .nav-btn .num{display:inline-block;background:rgba(255,255,255,.18);border-radius:6px;padding:1px 6px;margin-right:6px;font-size:.72rem;}
+  .nav-btn.active .num{background:rgba(0,0,0,.18);}
+
+  /* Sections */
+  section{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:22px 20px;margin-top:22px;scroll-margin-top:170px;
+    animation:fade .5s ease;
+  }
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .sec-tag{display:inline-block;background:#eafaf7;color:var(--teal-d);font-weight:700;font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:8px;}
+  section h2{font-size:1.35rem;margin:0 0 6px;}
+  .lead{color:var(--muted);margin:0 0 14px;font-size:.95rem;}
+  .card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;}
+  ul.tight{margin:8px 0;padding-left:20px;}
+  ul.tight li{margin:6px 0;}
+  .pill{display:inline-block;background:#eef2ff;color:var(--indigo-d);padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:600;margin:2px 4px 2px 0;}
+  .time-chip{display:inline-block;background:#fff7e8;color:#92400e;padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:600;margin:2px 4px 2px 0;}
+  .callout{border-left:4px solid var(--teal);background:#eafaf7;padding:12px 14px;border-radius:8px;margin:12px 0;}
+  .callout.warn{border-color:var(--amber);background:#fff7e8;}
+  .callout.bad{border-color:var(--rose);background:#fdeef1;}
+  .callout strong{display:block;margin-bottom:4px;}
+  .kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:var(--teal-d);font-weight:700;margin:14px 0 6px;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;padding:10px 18px;border-radius:12px;border:none;cursor:pointer;
+    font-size:.92rem;font-weight:600;transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--teal);color:#fff;}
+  .btn-primary:hover{background:var(--teal-d);}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  .btn-ghost:hover{background:var(--card2);}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;}
+
+  /* Reveal cards */
+  .reveal{
+    position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:linear-gradient(135deg,#f7fbff,#eef4fb);
+  }
+  .reveal .q{
+    width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:14px 16px;background:transparent;border:none;cursor:pointer;font-size:.95rem;text-align:left;color:var(--ink);
+  }
+  .reveal .q .chev{font-size:1.1rem;transition:transform .3s;color:var(--teal);}
+  .reveal.open .q .chev{transform:rotate(180deg);}
+  .reveal .a{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 16px;color:#2b3a55;}
+  .reveal.open .a{max-height:600px;padding:0 16px 16px;}
+  .reveal .a ul{margin:6px 0;padding-left:20px;}
+
+  /* Flip tiles (groups) */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0;}
+  .tile{perspective:1000px;height:150px;}
+  .tile-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;}
+  .tile.flipped .tile-inner{transform:rotateY(180deg);}
+  .tile-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;}
+  .tile-front{background:linear-gradient(135deg,var(--indigo),var(--teal));color:#fff;font-weight:700;cursor:pointer;border:none;font-size:1rem;gap:6px;}
+  .tile-front .big{font-size:2rem;}
+  .tile-back{background:#fff;border:2px solid var(--teal);transform:rotateY(180deg);color:var(--ink);font-size:.82rem;}
+  .tile-back .em{font-size:1.6rem;margin-bottom:6px;}
+  .bonus-tile{background:linear-gradient(135deg,#8b5cf6,#6366f1);}
+
+  /* HACEK letters */
+  .hacek{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:10px;margin:12px 0;}
+  .hacek .hbtn{
+    min-height:80px;border:1px solid var(--line);border-radius:12px;background:#fff;
+    font-size:1.7rem;font-weight:800;color:var(--indigo);cursor:pointer;transition:transform .12s,background .2s;
+  }
+  .hacek .hbtn:hover{transform:translateY(-2px);}
+  .hacek .hbtn.on{background:var(--indigo);color:#fff;}
+  .hacek-detail{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:70px;}
+  .hacek-detail .org{font-weight:700;font-size:1.05rem;margin-bottom:4px;}
+  .hacek-detail .note{color:#33415c;font-size:.9rem;}
+
+  /* Satellite animation */
+  .sat-stage{position:relative;height:150px;background:radial-gradient(circle at 50% 50%,#fde9d8,#f6d3b6);border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .sat-stage .aureus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.2rem;}
+  .sat-stage .sat{position:absolute;left:50%;top:50%;font-size:1rem;opacity:0;}
+  .sat-stage.animate .sat{animation:sat 3s ease infinite;}
+  @keyframes sat{0%{transform:translate(-50%,-50%);opacity:0;}20%{opacity:1;}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:.9;}}
+
+  /* Matching game */
+  .match-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+  @media(max-width:520px){.match-cols{grid-template-columns:1fr;}}
+  .match-col h4{margin:0 0 8px;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .mcard{
+    display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;margin:8px 0;
+    border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:.9rem;
+    transition:border-color .2s,background .2s;width:100%;text-align:left;
+  }
+  .mcard .em{font-size:1.3rem;}
+  .mcard:hover{border-color:var(--teal);}
+  .mcard.sel{border-color:var(--indigo);background:#eef2ff;}
+  .mcard.matched{border-color:var(--good);background:#e7f7ee;cursor:default;opacity:.85;}
+  .match-msg{margin:10px 0;padding:10px 14px;border-radius:10px;font-size:.9rem;font-weight:600;}
+  .match-msg.ok{background:#e7f7ee;color:var(--good);}
+  .match-msg.no{background:#fdeef1;color:var(--bad);}
+  .skip-btn{margin:10px 0;font-size:.82rem;}
+
+  /* Quiz */
+  .q-block{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;}
+  .q-block .stem{font-weight:600;margin-bottom:10px;}
+  .opt{
+    display:block;width:100%;text-align:left;min-height:48px;padding:12px 14px;margin:8px 0;
+    border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:.92rem;
+  }
+  .opt:hover{border-color:var(--teal);}
+  .opt.correct{border-color:var(--good);background:#e7f7ee;color:var(--good);font-weight:700;}
+  .opt.wrong{border-color:var(--bad);background:#fdeef1;color:var(--bad);}
+  .opt[disabled]{cursor:default;}
+  .explain{margin-top:10px;padding:10px 14px;border-radius:10px;background:#eef2ff;color:#2b3a55;font-size:.9rem;display:none;}
+  .explain.show{display:block;animation:fade .3s ease;}
+  .score-line{font-weight:700;margin:6px 0;}
+
+  /* Summary table */
+  table{width:100%;border-collapse:collapse;font-size:.82rem;margin:12px 0;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+  th{background:#eef4fb;color:var(--ink);}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;}
+  .pearl{display:flex;gap:10px;align-items:flex-start;margin:10px 0;}
+  .pearl .dot{font-size:1.2rem;}
+
+  /* Confetti */
+  .confetti-piece{position:fixed;width:10px;height:14px;top:-20px;z-index:999;pointer-events:none;opacity:.95;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+  .final-screen{text-align:center;padding:20px 0;}
+  .final-screen .big-emoji{font-size:3rem;}
+
+  footer{color:#9fb2d1;font-size:.78rem;text-align:center;margin-top:30px;padding:0 16px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}
+
+  /* Mobile adjustments */
+  @media(max-width:600px){
+    .titles .sub{display:none;}
+    .titles h1{font-size:.88rem;}
+    .logo{font-size:1.2rem;}
+    .reset-btn{padding:6px 10px;font-size:1.1rem;min-height:44px;min-width:44px;}
+    .head-inner{padding:8px 12px 10px;}
+    .progress-track{margin-top:7px;}
+    .progress-label{margin-top:4px;}
+    nav{top:96px;}
+    section{scroll-margin-top:155px;padding:18px 14px;}
+    .tiles{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Salt Shaker Studio: way back to the shelf. Sits above the sticky header and scrolls away. -->
+<div style="max-width:920px;margin:0 auto;padding:0 16px"><a href="/seasoning-lab/" style="display:inline-block;padding:10px 0;color:#c3d2ec;font-size:.85rem;text-decoration:none">‹ Seasoning Lab</a></div>
+
+<header>
+  <div class="head-inner">
+    <div class="title-row">
+      <span class="logo" aria-hidden="true">🫀</span>
+      <div class="titles">
+        <h1>Culture-Negative Infective Endocarditis</h1>
+        <p class="sub">Interactive teaching module · ID / Internal Medicine</p>
+      </div>
+      <button class="reset-btn" id="resetBtn" type="button" aria-label="Reset progress">↺</button>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbarTrack">
+      <div class="progress-fill" id="pbarFill"></div>
+    </div>
+    <div class="progress-label">
+      <span id="pbarText">0 of 9 sections complete</span>
+      <span id="scoreText">Quiz: —</span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Section navigation">
+  <div class="nav-inner" id="navInner"></div>
+</nav>
+
+<div class="wrap">
+
+  <!-- SECTION 1: INTRO -->
+  <section id="s0" data-idx="0">
+    <span class="sec-tag">Section 1 · The Hook</span>
+    <h2>Cultures say "nothing" — but the valve says "something"</h2>
+    <p class="lead">A 58-year-old presents with 2 weeks of fever, a new regurgitant murmur, and a vegetation on echocardiogram. Three sets of blood cultures are drawn… and show <strong>no growth</strong>. What now?</p>
+    <div class="callout">
+      <strong>Definition</strong>
+      Culture-negative IE (CNIE) = endocarditis meeting Duke criteria where <em>standard blood cultures fail to grow an organism</em>.
+    </div>
+    <p><span class="pill">≈ 2–30% of IE</span> <span class="pill">commonly cited ~10–20%</span> <span class="time-chip">⏱ ~15–20 min</span></p>
+    <div class="kicker">Learning objectives</div>
+    <ul class="tight">
+      <li>Recall <strong>why</strong> blood cultures may be negative.</li>
+      <li>Know the <strong>3 major organism groups</strong> (plus fungi &amp; noninfective mimics).</li>
+      <li>Match <strong>exposures → organisms</strong> and their diagnosis/treatment.</li>
+      <li>Apply a stepwise <strong>diagnostic toolkit</strong> and empiric-therapy principles.</li>
+    </ul>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="0">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WHY NEGATIVE -->
+  <section id="s1" data-idx="1">
+    <span class="sec-tag">Section 2 · Root Causes</span>
+    <h2>Why are the cultures negative?</h2>
+    <p class="lead">Tap each card to reveal. <em>Guess first, then check.</em></p>
+
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>🥇 The #1 most common reason — what is it?</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p><strong>Antibiotics given BEFORE cultures were drawn</strong> — can suppress growth for days to weeks.</p>
+      <ul><li>Always draw <strong>≥3 sets from separate venipunctures</strong> before starting antibiotics in a stable patient.</li></ul></div>
+    </div>
+
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>🦠 Fastidious bacteria (historically)</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p>HACEK group and nutritionally variant streptococci were classic culprits. <strong>Modern automated systems now usually grow HACEK</strong>, so this is less common than textbooks suggest.</p></div>
+    </div>
+
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>🔬 Intracellular / non-culturable on routine media</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><ul>
+        <li><strong>Coxiella burnetii</strong> (Q fever)</li>
+        <li><strong>Bartonella</strong> spp.</li>
+        <li><strong>Tropheryma whipplei</strong></li>
+        <li>Rarely: Chlamydia, Legionella, Mycoplasma</li>
+      </ul></div>
+    </div>
+
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>🍄 Fungi</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p><strong>Aspergillus</strong> and others often do <em>not</em> grow in blood cultures. (Candida usually <em>does</em> grow.)</p></div>
+    </div>
+
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>🧪 Lab / technical issues</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p>Inadequate volume or too few sets. Always alert the lab when IE is suspected.</p></div>
+    </div>
+
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>🚫 Not infection at all — noninfective mimics</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><ul>
+        <li>Nonbacterial thrombotic (marantic) endocarditis — malignancy / hypercoagulable states</li>
+        <li>Libman-Sacks endocarditis — SLE</li>
+        <li>Antiphospholipid syndrome</li>
+      </ul></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="1">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: NAME 3 GROUPS -->
+  <section id="s2" data-idx="2">
+    <span class="sec-tag">Section 3 · Challenge</span>
+    <h2>Name the 3 major organism groups</h2>
+    <p class="lead">Think of the 3 big groups of organisms that cause CNIE… then tap each tile to flip and reveal.</p>
+    <div class="tiles" id="groupTiles">
+      <div class="tile" data-i="0">
+        <div class="tile-inner">
+          <button class="tile-face tile-front" type="button"><span class="big" aria-hidden="true">1</span>Tap to reveal</button>
+          <div class="tile-face tile-back"><span class="em" aria-hidden="true">🦠</span><strong>HACEK group</strong><span>Fastidious gram-negative bacilli</span></div>
+        </div>
+      </div>
+      <div class="tile" data-i="1">
+        <div class="tile-inner">
+          <button class="tile-face tile-front" type="button"><span class="big" aria-hidden="true">2</span>Tap to reveal</button>
+          <div class="tile-face tile-back"><span class="em" aria-hidden="true">🧫</span><strong>Nutritionally variant streptococci</strong><span>Abiotrophia / Granulicatella</span></div>
+        </div>
+      </div>
+      <div class="tile" data-i="2">
+        <div class="tile-inner">
+          <button class="tile-face tile-front" type="button"><span class="big" aria-hidden="true">3</span>Tap to reveal</button>
+          <div class="tile-face tile-back"><span class="em" aria-hidden="true">🐐</span><strong>Zoonotic / intracellular</strong><span>Coxiella, Bartonella, Brucella, Tropheryma</span></div>
+        </div>
+      </div>
+      <div class="tile bonus" data-i="3">
+        <div class="tile-inner">
+          <button class="tile-face tile-front bonus-tile" type="button"><span class="big" aria-hidden="true">✨</span>Bonus</button>
+          <div class="tile-face tile-back"><span class="em" aria-hidden="true">🍄</span><strong>Fungi &amp; noninfective mimics</strong><span>Aspergillus · marantic · Libman-Sacks</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="2">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 4: HACEK -->
+  <section id="s3" data-idx="3">
+    <span class="sec-tag">Section 4 · Deep Dive</span>
+    <h2>HACEK — tap each letter</h2>
+    <p class="lead">Fastidious gram-negative bacilli, normal oropharyngeal flora. ~1–3% of IE. Often large vegetations, embolic events, subacute course. Poor dentition / dental procedures are classic risk factors.</p>
+    <div class="hacek" id="hacek" role="group" aria-label="HACEK acronym"></div>
+    <div class="hacek-detail" id="hacekDetail" aria-live="polite">
+      <div class="org">Select a letter above</div>
+      <div class="note">Each letter = an organism genus.</div>
+    </div>
+
+    <div class="callout">
+      <strong>🔑 KEY UPDATE</strong>
+      With modern automated continuous-monitoring blood culture systems, HACEK organisms <strong>usually grow within the standard 5-day incubation</strong>. Prolonged incubation is generally <em>no longer necessary</em> — so HACEK is now an <strong>uncommon</strong> cause of true culture-negative IE.
+    </div>
+
+    <div class="card">
+      <div class="kicker" style="margin-top:0">Treatment</div>
+      <ul class="tight">
+        <li><strong>Ceftriaxone</strong> (3rd-gen cephalosporin) first-line — typically <strong>4 weeks native valve</strong>, <strong>6 weeks prosthetic</strong>.</li>
+        <li>Ampicillin only if confirmed <strong>non-beta-lactamase–producing</strong>.</li>
+        <li>Fluoroquinolone alternative if beta-lactam intolerant.</li>
+      </ul>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="3">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: NVS -->
+  <section id="s4" data-idx="4">
+    <span class="sec-tag">Section 5 · Deep Dive</span>
+    <h2>Nutritionally Variant Streptococci (NVS)</h2>
+    <p class="lead">Genera <strong>Abiotrophia</strong> (A. defectiva) and <strong>Granulicatella</strong> (e.g., G. adiacens). No longer in the genus <em>Streptococcus</em>. Oral flora; ≤~5% of streptococcal IE.</p>
+
+    <div class="card">
+      <div class="kicker" style="margin-top:0">Why the lab "missed" it</div>
+      <ul class="tight">
+        <li>Require <strong>pyridoxal (vitamin B6)</strong> or <strong>L-cysteine</strong> supplementation to grow on subculture.</li>
+        <li>May show <strong>"satelliting"</strong> growth around <em>Staphylococcus aureus</em> streaks.</li>
+        <li>Gram stain may show variable forms.</li>
+      </ul>
+    </div>
+
+    <div class="sat-stage" id="satStage" aria-hidden="true">
+      <span class="aureus">🟡</span>
+      <span class="sat" style="--dx:-46px;--dy:-30px;">🔵</span>
+      <span class="sat" style="--dx:44px;--dy:-22px;">🔵</span>
+      <span class="sat" style="--dx:-30px;--dy:40px;">🔵</span>
+      <span class="sat" style="--dx:34px;--dy:34px;">🔵</span>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:6px;">🟡 S. aureus streak · 🔵 NVS "satellite" colonies (tap to animate)</p>
+    <button class="btn btn-ghost" id="satBtn" type="button" style="margin-top:6px;">▶ Play satellite animation</button>
+
+    <div class="callout warn">
+      <strong>⚠️ Harder to treat</strong>
+      Higher rates of treatment failure, relapse, and embolization. Treat <strong>like enterococcal IE</strong> per AHA guidance: <strong>ampicillin or penicillin + gentamicin</strong> (vancomycin if beta-lactam allergic). <strong>Involve ID.</strong>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="4">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 6: ZOO NOTIC -->
+  <section id="s5" data-idx="5">
+    <span class="sec-tag">Section 6 · Detective Game</span>
+    <h2>Animal Exposure Detective 🕵️</h2>
+    <p class="lead">Match each <strong>exposure clue</strong> to the <strong>organism</strong>. Tap a clue, then tap the organism you think fits.</p>
+
+    <div class="match-cols">
+      <div class="match-col">
+        <h4>Exposure clues</h4>
+        <div id="matchLeft"></div>
+      </div>
+      <div class="match-col">
+        <h4>Organisms</h4>
+        <div id="matchRight"></div>
+      </div>
+    </div>
+    <div id="matchMsg" class="match-msg" role="status" aria-live="polite" style="display:none;"></div>
+    <button class="btn btn-ghost skip-btn" id="skipMatchBtn" type="button">⏭ Skip – show facts</button>
+
+    <div class="card" id="zooFacts" style="display:none;">
+      <div class="kicker" style="margin-top:0">High-yield facts</div>
+      <ul class="tight">
+        <li><strong>Coxiella burnetii (Q fever):</strong> livestock (cattle/sheep/goats), especially <strong>birth products</strong>; inhaled; unpasteurized dairy. Most common CNIE cause in many (esp. European) series. Risk: pre-existing/prosthetic valve, vascular grafts. Dx: <strong>phase I IgG ≥1:800</strong> = MAJOR Duke criterion; valve-tissue PCR. Tx: <strong>doxycycline + hydroxychloroquine ≥18 months</strong> (often 24 mo prosthetic). HCQ alkalinizes the phagolysosome to boost doxycycline.</li>
+        <li><strong>Bartonella:</strong> <em>B. quintana</em> — homelessness, alcohol use, body lice ("trench fever"); <em>B. henselae</em> — cats (scratches/fleas). One of the most common CNIE causes (most common in some US series). Dx: <strong>IgG ≥1:800 = MAJOR Duke-ISCVID criterion</strong> (cross-reacts with Chlamydia); valve PCR confirms. Often needs surgery. Tx: <strong>doxycycline + gentamicin</strong> (gentamicin ≥ first 2 weeks); rifampin alternative.</li>
+        <li><strong>Brucella</strong> (B. melitensis, B. abortus): unpasteurized dairy (goat cheese), livestock, travel to Mediterranean/Middle East/Latin America, lab workers. Can grow <em>slowly</em> in cultures — <strong>biosafety hazard</strong>; alert lab. Dx: serology. Tx: combo e.g. <strong>doxycycline + rifampin</strong> (± aminoglycoside or TMP-SMX) for months, often + valve surgery.</li>
+        <li><strong>Tropheryma whipplei (Whipple):</strong> often <strong>isolated endocarditis WITHOUT classic GI features</strong> (weight loss/diarrhea/arthralgias may be absent; arthralgias can precede). Dx usually <strong>after valve surgery</strong>: valve-tissue PCR + <strong>PAS-positive macrophages</strong>. Tx: doxycycline + hydroxychloroquine prolonged (or ceftriaxone induction → TMP-SMX); involve ID.</li>
+      </ul>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="5">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 7: DIAGNOSTIC TOOLKIT -->
+  <section id="s6" data-idx="6">
+    <span class="sec-tag">Section 7 · Algorithm</span>
+    <h2>The Diagnostic Toolkit</h2>
+    <p class="lead">Click each step to expand.</p>
+
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>1️⃣ Re-take the history</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p>Prior antibiotics · animal/dairy exposure · homelessness/lice · cats · travel · prosthetic material · dental issues.</p></div>
+    </div>
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>2️⃣ Cultures &amp; the lab</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p>Hold antibiotics if clinically stable and <strong>repeat cultures</strong>. <strong>Tell the lab IE is suspected</strong> (fastidious organisms).</p></div>
+    </div>
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>3️⃣ Serologies</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p><strong>Coxiella (phase I/II) and Bartonella first-line</strong>; then Brucella, Legionella, Mycoplasma, Chlamydia as indicated. Consider ANA / antiphospholipid antibodies for noninfective causes.</p></div>
+    </div>
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>4️⃣ If surgery — send valve tissue</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p>Culture, histopathology, <strong>broad-range 16S rRNA PCR/sequencing</strong>, plus specific PCRs (T. whipplei, Bartonella, fungi 18S/ITS). <strong>Molecular methods on valve tissue have the highest yield.</strong></p></div>
+    </div>
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>5️⃣ 2023 Duke-ISCVID criteria</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p>Added <strong>PCR/sequencing of valve or blood</strong> and <strong>specific serologies</strong> as major microbiologic criteria (e.g., Coxiella phase I IgG ≥1:800; <strong>Bartonella henselae/quintana IgG ≥1:800 — MAJOR criterion</strong>; T. whipplei PCR). Bartonella serology cross-reacts with Chlamydia; valve PCR confirms.</p></div>
+    </div>
+    <div class="reveal">
+      <button class="q" aria-expanded="false"><span>6️⃣ Empiric treatment while workup pending</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="a"><p><strong>Consult ID.</strong> Regimen depends on native vs prosthetic valve and acuity:</p>
+      <ul class="tight">
+        <li><strong>Native valve (subacute):</strong> vancomycin + ampicillin-sulbactam (or ceftriaxone); add doxycycline if Bartonella suspected.</li>
+        <li><strong>Prosthetic valve:</strong> vancomycin + gentamicin + rifampin, ± cefepime for gram-negative coverage (early PVE).</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted);"><em>Follow local guidance / ID consultation for final regimens.</em></p></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="6">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 8: QUIZ -->
+  <section id="s7" data-idx="7">
+    <span class="sec-tag">Section 8 · Case Vignettes</span>
+    <h2>Test yourself</h2>
+    <p class="lead">6 questions · immediate feedback · score tracked.</p>
+    <div id="quizRoot"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="7" id="quizDoneBtn">Mark complete → Next section</button>
+    </div>
+  </section>
+
+  <!-- SECTION 9: SUMMARY -->
+  <section id="s8" data-idx="8">
+    <span class="sec-tag">Section 9 · Take-Home Pearls</span>
+    <h2>Summary &amp; cheat-sheet</h2>
+
+    <div class="pearl"><span class="dot">🥇</span><p>#1 cause of negative cultures = <strong>antibiotics before cultures</strong>. Draw ≥3 sets first when stable.</p></div>
+    <div class="pearl"><span class="dot">🦠</span><p>3 groups: <strong>HACEK · NVS · zoonotic/intracellular</strong> (+ fungi &amp; noninfective mimics).</p></div>
+    <div class="pearl"><span class="dot">🔑</span><p>HACEK now usually grows in 5 days with modern systems → ceftriaxone is treatment.</p></div>
+    <div class="pearl"><span class="dot">🧫</span><p>NVS (Abiotrophia/Granulicatella) → treat like <strong>enterococcal IE</strong>; involve ID.</p></div>
+    <div class="pearl"><span class="dot">🐐</span><p>Coxiella = doxy + hydroxychloroquine ≥18 mo; Bartonella = doxy + gentamicin.</p></div>
+    <div class="pearl"><span class="dot">🔬</span><p>Valve-tissue <strong>PCR/16S sequencing</strong> has the highest yield; PAS+ macrophages = Whipple.</p></div>
+    <div class="pearl"><span class="dot">📋</span><p>2023 Duke-ISCVID added PCR &amp; specific serologies (Coxiella ≥1:800, Bartonella ≥1:800) as major criteria.</p></div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Organism</th><th>Classic exposure / clue</th><th>Diagnose</th><th>Treatment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HACEK</strong></td><td>Poor dentition, dental work</td><td>Blood culture (grows in 5 d)</td><td>Ceftriaxone 4–6 wk</td></tr>
+          <tr><td><strong>NVS</strong></td><td>Oral; satelliting near S. aureus</td><td>Pyridoxal-dependent growth</td><td>Like enterococcal IE</td></tr>
+          <tr><td><strong>Coxiella</strong></td><td>Livestock, birth products, dairy</td><td>Phase I IgG ≥1:800 (major); PCR</td><td>Doxy + HCQ ≥18 mo</td></tr>
+          <tr><td><strong>Bartonella</strong></td><td>Cats / lice / homelessness</td><td>IgG ≥1:800 (major Duke-ISCVID); valve PCR</td><td>Doxy + gentamicin (≥2 wk); rifampin alt</td></tr>
+          <tr><td><strong>Brucella</strong></td><td>Goat cheese, livestock, travel</td><td>Serology; slow culture</td><td>Doxy + rifampin ± others</td></tr>
+          <tr><td><strong>T. whipplei</strong></td><td>Isolated IE, no GI sx</td><td>Valve PCR; PAS+ macrophages</td><td>Doxy + HCQ / ceftriaxone→TMP-SMX</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" data-complete="8">🎉 Mark complete &amp; finish</button>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> Educational use only. Follow current AHA/ESC guidelines and local ID consultation for treatment decisions.</p>
+    <p>© Culture-Negative IE Teaching Module · single-file, offline, no external resources.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var TOTAL = 9;
+  var LS_KEY = "cnie_progress_v1";
+
+  function store(){
+    try{ return window.localStorage; }catch(e){ return null; }
+  }
+  function loadState(){
+    var s = {done:[], quizScore:null, quizAnswered:{}};
+    var ls = store();
+    if(ls){
+      try{
+        var raw = ls.getItem(LS_KEY);
+        if(raw){ var p = JSON.parse(raw); if(p && p.done){ s.done = p.done; s.quizScore = p.quizScore; s.quizAnswered = p.quizAnswered||{}; } }
+      }catch(e){}
+    }
+    return s;
+  }
+  function saveState(state){
+    var ls = store();
+    if(!ls) return;
+    try{ ls.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState();
+
+  /* ---------- Progress ---------- */
+  function isDone(i){ return state.done.indexOf(i) !== -1; }
+  function renderProgress(){
+    var count = state.done.length;
+    var pct = Math.round((count/TOTAL)*100);
+    document.getElementById("pbarFill").style.width = pct + "%";
+    document.getElementById("pbarTrack").setAttribute("aria-valuenow", pct);
+    document.getElementById("pbarText").textContent = count + " of " + TOTAL + " sections complete";
+    var st = document.getElementById("scoreText");
+    if(state.quizScore === null || state.quizScore === undefined){
+      st.textContent = "Quiz: —";
+    } else {
+      st.textContent = "Quiz: " + state.quizScore + "/6";
+    }
+    var navBtns = document.querySelectorAll(".nav-btn");
+    for(var i=0;i<navBtns.length;i++){
+      var idx = parseInt(navBtns[i].getAttribute("data-idx"),10);
+      navBtns[i].classList.toggle("done", isDone(idx));
+    }
+  }
+
+  /* ---------- Nav ---------- */
+  var navTitles = ["Hook","Why","Groups","HACEK","NVS","Zoonotic","Toolkit","Quiz","Summary"];
+  var navInner = document.getElementById("navInner");
+  for(var n=0;n<TOTAL;n++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.className = "nav-btn";
+      b.type = "button";
+      b.setAttribute("data-idx", idx);
+      b.innerHTML = '<span class="num">'+(idx+1)+'</span>'+navTitles[idx];
+      b.addEventListener("click", function(){
+        var el = document.getElementById("s"+idx);
+        if(el){ el.scrollIntoView({behavior:"smooth", block:"start"}); }
+        setActiveNav(idx);
+      });
+      navInner.appendChild(b);
+    })(n);
+  }
+  function setActiveNav(idx){
+    var navBtns = document.querySelectorAll(".nav-btn");
+    for(var i=0;i<navBtns.length;i++){
+      navBtns[i].classList.toggle("active", parseInt(navBtns[i].getAttribute("data-idx"),10)===idx);
+    }
+  }
+  setActiveNav(0);
+
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var idx = parseInt(en.target.getAttribute("data-idx"),10);
+          setActiveNav(idx);
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px", threshold:0});
+    for(var si=0;si<TOTAL;si++){
+      var sec = document.getElementById("s"+si);
+      if(sec) io.observe(sec);
+    }
+  }
+
+  /* ---------- Reveal cards ---------- */
+  document.querySelectorAll(".reveal .q").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var reveal = btn.parentElement;
+      var open = reveal.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true":"false");
+    });
+  });
+
+  /* ---------- Group tiles ---------- */
+  document.querySelectorAll("#groupTiles .tile .tile-front").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      btn.closest(".tile").classList.toggle("flipped");
+    });
+  });
+
+  /* ---------- HACEK ---------- */
+  var HACEK = {
+    H:{org:"H — Haemophilus species", note:"Mainly H. parainfluenzae. Note: former H. aphrophilus & H. paraphrophilus reclassified into Aggregatibacter (A. aphrophilus)."},
+    A:{org:"A — Aggregatibacter actinomycetemcomitans", note:"Formerly Actinobacillus."},
+    C:{org:"C — Cardiobacterium hominis", note:"Fastidious gram-negative coccobacillus."},
+    E:{org:"E — Eikenella corrodens", note:"Classic association: human bite wounds / injection drug users who lick needles."},
+    K:{org:"K — Kingella kingae", note:"Pediatric osteoarticular infections in young children."}
+  };
+  var hacekEl = document.getElementById("hacek");
+  var hacekDetail = document.getElementById("hacekDetail");
+  "HACEK".split("").forEach(function(ch){
+    var b = document.createElement("button");
+    b.className = "hbtn";
+    b.type = "button";
+    b.textContent = ch;
+    b.setAttribute("aria-label","HACEK letter "+ch);
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#hacek .hbtn").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      var d = HACEK[ch];
+      hacekDetail.innerHTML = '<div class="org">'+d.org+'</div><div class="note">'+d.note+'</div>';
+    });
+    hacekEl.appendChild(b);
+  });
+
+  /* ---------- Satellite animation ---------- */
+  var satStage = document.getElementById("satStage");
+  document.getElementById("satBtn").addEventListener("click", function(){
+    satStage.classList.remove("animate");
+    void satStage.offsetWidth;
+    satStage.classList.add("animate");
+  });
+
+  /* ---------- Matching game ---------- */
+  var MATCH = [
+    {id:"coxiella", clue:"🐑 Sheep/goat farm, birth products", org:"Coxiella burnetii"},
+    {id:"bq", clue:"🏚️ Unhoused, body lice", org:"Bartonella quintana"},
+    {id:"bh", clue:"🐱 Cat scratches / fleas", org:"Bartonella henselae"},
+    {id:"brucella", clue:"🧀 Unpasteurized goat cheese", org:"Brucella"},
+    {id:"troph", clue:"🩺 Isolated IE, no GI symptoms", org:"Tropheryma whipplei"}
+  ];
+  var matchLeft = document.getElementById("matchLeft");
+  var matchRight = document.getElementById("matchRight");
+  var matchMsg = document.getElementById("matchMsg");
+  var skipBtn = document.getElementById("skipMatchBtn");
+  var zooFacts = document.getElementById("zooFacts");
+  var selClue = null;
+  var matchedCount = 0;
+  var shuffledOrgs = MATCH.slice().sort(function(){return Math.random()-0.5;});
+
+  MATCH.forEach(function(m){
+    var c = document.createElement("button");
+    c.className = "mcard"; c.type="button"; c.setAttribute("data-id", m.id);
+    var parts = m.clue.split(" ");
+    var emoji = parts[0];
+    var text = parts.slice(1).join(" ");
+    c.innerHTML = '<span class="em" aria-hidden="true">'+emoji+'</span><span>'+text+'</span>';
+    c.addEventListener("click", function(){
+      if(c.classList.contains("matched")) return;
+      document.querySelectorAll("#matchLeft .mcard").forEach(function(x){x.classList.remove("sel");});
+      c.classList.add("sel"); selClue = m.id;
+    });
+    matchLeft.appendChild(c);
+  });
+  shuffledOrgs.forEach(function(m){
+    var o = document.createElement("button");
+    o.className = "mcard"; o.type="button"; o.setAttribute("data-id", m.id);
+    o.textContent = m.org;
+    o.addEventListener("click", function(){
+      if(o.classList.contains("matched")) return;
+      if(!selClue){ setMsg("First tap an exposure clue on the left.", false); return; }
+      if(selClue === m.id){
+        o.classList.add("matched");
+        var clueCard = document.querySelector('#matchLeft .mcard[data-id="'+selClue+'"]');
+        if(clueCard){ clueCard.classList.remove("sel"); clueCard.classList.add("matched"); }
+        selClue = null; matchedCount++;
+        if(matchedCount === MATCH.length){
+          setMsg("🎉 All matched! You're a sharp detective.", true);
+          showZooFacts();
+          confetti();
+        } else {
+          setMsg("✅ Correct!", true);
+        }
+      } else {
+        setMsg("❌ Not quite — try that clue again.", false);
+      }
+    });
+    matchRight.appendChild(o);
+  });
+  function setMsg(text, ok){
+    matchMsg.style.display = "block";
+    matchMsg.textContent = text;
+    matchMsg.className = "match-msg " + (ok ? "ok":"no");
+  }
+  function showZooFacts(){
+    zooFacts.style.display = "block";
+    skipBtn.style.display = "none";
+  }
+  skipBtn.addEventListener("click", function(){
+    showZooFacts();
+  });
+
+  /* ---------- Quiz ---------- */
+  var QUIZ = [
+    {
+      stem:"A patient is started on antibiotics in urgent care, then 3 days later has negative blood cultures with an echo showing a vegetation. What is the MOST common reason for negative cultures?",
+      opts:["Intracellular organism","Fungal endocarditis","Antibiotics given before cultures were drawn","Inadequate echo window"],
+      ans:2,
+      exp:"Prior antibiotics are the #1 cause of culture-negative IE. Always draw ≥3 sets before starting antibiotics when stable."
+    },
+    {
+      stem:"A sheep farmer with a prosthetic valve has negative cultures. Which test is a MAJOR Duke criterion, and what is the treatment?",
+      opts:["Bartonella serology; doxycycline + gentamicin","Brucella serology; doxycycline + rifampin","T. whipplei PCR; ceftriaxone only","Coxiella phase I IgG ≥1:800; doxycycline + hydroxychloroquine ≥18 months"],
+      ans:3,
+      exp:"Coxiella burnetii: phase I IgG ≥1:800 is a major criterion; treat with doxycycline + hydroxychloroquine for ≥18 months (often 24 mo prosthetic)."
+    },
+    {
+      stem:"An unhoused man with body lice and a vegetation, negative cultures. Most likely organism?",
+      opts:["Bartonella quintana","Coxiella burnetii","Brucella melitensis","Tropheryma whipplei"],
+      ans:0,
+      exp:"Bartonella quintana is associated with homelessness, alcohol use disorder, and body lice ('trench fever')."
+    },
+    {
+      stem:"A patient with poor dentition has HACEK that grows by day 3. Best management point?",
+      opts:["Needs 21-day incubation to grow","Treat with ceftriaxone; prolonged incubation no longer routinely needed","Treat with vancomycin","Surgery is always required"],
+      ans:1,
+      exp:"Modern automated systems grow HACEK within 5 days; ceftriaxone is first-line. Prolonged incubation is generally no longer necessary."
+    },
+    {
+      stem:"Valve tissue shows PAS-positive macrophages; the patient had no GI symptoms. Diagnosis?",
+      opts:["Q fever","Bartonella endocarditis","Whipple disease (Tropheryma whipplei)","Marantic endocarditis"],
+      ans:2,
+      exp:"Tropheryma whipplei often causes isolated endocarditis without classic GI features; diagnosed by valve-tissue PCR and PAS-positive macrophages."
+    },
+    {
+      stem:"The lab notes an organism that grows only near an S. aureus streak and requires pyridoxal. How should it be treated?",
+      opts:["Doxycycline + hydroxychloroquine","Aspergillus antifungal therapy","Ceftriaxone alone","Like enterococcal IE (ampicillin/penicillin + gentamicin)"],
+      ans:3,
+      exp:"This describes NVS (Abiotrophia/Granulicatella). Treat like enterococcal IE per AHA guidance and involve ID."
+    }
+  ];
+
+  var quizRoot = document.getElementById("quizRoot");
+  var answered = {};
+  if(state.quizAnswered){
+    for(var k in state.quizAnswered){
+      if(state.quizAnswered.hasOwnProperty(k)) answered[k] = state.quizAnswered[k];
+    }
+  }
+
+  function scoreNow(){
+    var c = 0;
+    for(var i=0;i<QUIZ.length;i++){
+      var key = String(i);
+      if(answered[key] !== undefined && answered[key] === QUIZ[i].ans) c++;
+    }
+    return c;
+  }
+
+  function buildQuiz(){
+    quizRoot.innerHTML = "";
+    var labels = ["A","B","C","D"];
+    QUIZ.forEach(function(q, qi){
+      var block = document.createElement("div");
+      block.className = "q-block";
+      var stem = document.createElement("div");
+      stem.className = "stem";
+      stem.textContent = (qi+1)+". "+q.stem;
+      block.appendChild(stem);
+      var optsWrap = document.createElement("div");
+      q.opts.forEach(function(opt, oi){
+        var ob = document.createElement("button");
+        ob.className = "opt";
+        ob.type = "button";
+        ob.textContent = labels[oi]+". "+opt;
+        ob.setAttribute("data-oi", oi);
+        if(answered[qi] !== undefined && answered[qi] !== null){
+          ob.disabled = true;
+          if(oi === q.ans) ob.classList.add("correct");
+          if(oi === answered[qi] && oi !== q.ans) ob.classList.add("wrong");
+        }
+        ob.addEventListener("click", function(){
+          if(answered[qi] !== undefined) return;
+          var correct = (oi === q.ans);
+          answered[qi] = oi;
+          var opts = optsWrap.querySelectorAll(".opt");
+          for(var j=0;j<opts.length;j++){
+            opts[j].disabled = true;
+            if(j===q.ans) opts[j].classList.add("correct");
+            if(j===oi && !correct) opts[j].classList.add("wrong");
+          }
+          var ex = block.querySelector(".explain");
+          ex.classList.add("show");
+          state.quizScore = scoreNow();
+          state.quizAnswered = {};
+          for(var ak in answered){ if(answered.hasOwnProperty(ak)) state.quizAnswered[ak] = answered[ak]; }
+          saveState(state);
+          renderProgress();
+          if(allAnswered()) showFinal();
+        });
+        optsWrap.appendChild(ob);
+      });
+      block.appendChild(optsWrap);
+      var exp = document.createElement("div");
+      exp.className = "explain";
+      exp.textContent = "💡 " + q.exp;
+      if(answered[qi] !== undefined) exp.classList.add("show");
+      block.appendChild(exp);
+      quizRoot.appendChild(block);
+    });
+    if(allAnswered()) showFinal();
+  }
+  function allAnswered(){
+    for(var i=0;i<QUIZ.length;i++){ if(answered[i]===undefined) return false; }
+    return true;
+  }
+  function showFinal(){
+    if(document.getElementById("finalScreen")) return;
+    var sc = scoreNow();
+    var div = document.createElement("div");
+    div.className = "final-screen";
+    div.id = "finalScreen";
+    var msg = "Great work, resident!";
+    if(sc >= 5) msg = "🌟 Outstanding — you're ready to see these patients.";
+    else if(sc >= 3) msg = "👍 Solid! Review the pearls and you'll have it down.";
+    else msg = "📚 Good start — revisit the sections and try again.";
+    div.innerHTML = '<div class="big-emoji" aria-hidden="true">🏆</div>'+
+                    '<div class="score-line">Final score: '+sc+' / '+QUIZ.length+'</div>'+
+                    '<p style="color:var(--muted);">'+msg+'</p>'+
+                    '<div class="btn-row" style="justify-content:center;">'+
+                    '<button class="btn btn-ghost" id="retakeBtn" type="button">↻ Retake quiz</button>'+
+                    '<button class="btn btn-primary" id="toSummary" type="button">Go to summary →</button>'+
+                    '</div>';
+    quizRoot.appendChild(div);
+    document.getElementById("retakeBtn").addEventListener("click", function(){
+      state.quizScore = null;
+      state.quizAnswered = {};
+      answered = {};
+      saveState(state);
+      renderProgress();
+      buildQuiz();
+      var el = document.getElementById("s7"); if(el) el.scrollIntoView({behavior:"smooth"});
+    });
+    document.getElementById("toSummary").addEventListener("click", function(){
+      var el = document.getElementById("s8"); if(el) el.scrollIntoView({behavior:"smooth"});
+    });
+    confetti();
+  }
+  buildQuiz();
+
+  /* ---------- Complete / next ---------- */
+  document.querySelectorAll("[data-complete]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = parseInt(btn.getAttribute("data-complete"),10);
+      if(isDone(idx)){
+        goNext(idx);
+        return;
+      }
+      state.done.push(idx);
+      saveState(state);
+      renderProgress();
+      btn.innerHTML = "✅ Complete";
+      btn.classList.remove("btn-primary");
+      btn.classList.add("btn-ghost");
+      if(idx === TOTAL-1){ confetti(); }
+      goNext(idx);
+    });
+  });
+  function goNext(idx){
+    var next = idx+1;
+    if(next < TOTAL){
+      var el = document.getElementById("s"+next);
+      if(el){ el.scrollIntoView({behavior:"smooth", block:"start"}); }
+    } else {
+      confetti();
+    }
+  }
+
+  document.querySelectorAll("[data-complete]").forEach(function(btn){
+    var idx = parseInt(btn.getAttribute("data-complete"),10);
+    if(isDone(idx)){ btn.innerHTML = "✅ Complete"; btn.classList.remove("btn-primary"); btn.classList.add("btn-ghost"); }
+  });
+
+  /* ---------- Reset ---------- */
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if(!confirm("Reset all progress and quiz score? This cannot be undone.")) return;
+    state = {done:[], quizScore:null, quizAnswered:{}};
+    answered = {};
+    saveState(state);
+    renderProgress();
+    hacekDetail.innerHTML = '<div class="org">Select a letter above</div><div class="note">Each letter = an organism genus.</div>';
+    document.querySelectorAll("#hacek .hbtn").forEach(function(x){x.classList.remove("on");});
+    document.querySelectorAll("#groupTiles .tile").forEach(function(t){t.classList.remove("flipped");});
+    document.querySelectorAll(".reveal.open").forEach(function(r){r.classList.remove("open");});
+    document.querySelectorAll(".reveal .q").forEach(function(b){b.setAttribute("aria-expanded","false");});
+    quizRoot.innerHTML = "";
+    buildQuiz();
+    document.querySelectorAll("[data-complete]").forEach(function(btn){
+      var idx = parseInt(btn.getAttribute("data-complete"),10);
+      if(!isDone(idx)){
+        btn.innerHTML = (idx === TOTAL-1) ? "🎉 Mark complete &amp; finish" : "Mark complete → Next section";
+        btn.classList.add("btn-primary");
+        btn.classList.remove("btn-ghost");
+      }
+    });
+    matchedCount = 0; selClue = null;
+    document.querySelectorAll(".mcard").forEach(function(c){c.classList.remove("matched","sel");});
+    matchMsg.style.display = "none";
+    zooFacts.style.display = "none";
+    skipBtn.style.display = "inline-flex";
+    var top = document.getElementById("s0"); if(top) top.scrollIntoView({behavior:"smooth"});
+  });
+
+  /* ---------- Confetti ---------- */
+  function confetti(){
+    var colors = ["#0e9f8f","#3b5bdb","#f59e0b","#e11d48","#8b5cf6","#16a34a"];
+    var count = 60;
+    for(var i=0;i<count;i++){
+      var p = document.createElement("div");
+      p.className = "confetti-piece";
+      var left = Math.random()*100;
+      var dur = 2 + Math.random()*2.5;
+      var delay = Math.random()*0.6;
+      var rot = Math.random()*360;
+      p.style.left = left + "vw";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = dur + "s";
+      p.style.animationDelay = delay + "s";
+      p.style.transform = "rotate("+rot+"deg)";
+      document.body.appendChild(p);
+      (function(node){ setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, (dur+delay)*1000 + 200); })(p);
+    }
+  }
+
+  renderProgress();
+})();
+</script>
+</body>
+</html>

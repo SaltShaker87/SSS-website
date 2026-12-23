@@ -5,7 +5,7 @@
        /llms.txt is a text file for agents, not an HTML page, so it is not listed. -->
   <url>
     <loc>https://www.saltshakerstudio.net/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.saltshakerstudio.net/auc-detail.html</loc>
@@ -53,7 +53,19 @@
   </url>
   <url>
     <loc>https://www.saltshakerstudio.net/seasoning-lab/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saltshakerstudio.net/seasoning-lab/antibiotic-failure/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saltshakerstudio.net/seasoning-lab/culture-negative-endocarditis/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.saltshakerstudio.net/seasoning-lab/ticks-of-the-northeast/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.saltshakerstudio.net/papers/</loc>
