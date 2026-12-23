@@ -1067,7 +1067,13 @@ README.TXT          salt to taste</pre>
   }
   var fromHash = postFromHash();
   openPost(fromHash > -1 ? fromHash : 0, false);
-  if (fromHash > -1) document.getElementById('devblog').scrollIntoView();
+  if (fromHash > -1) {
+    /* The browser also jumps to the post itself once the page has loaded, which
+       pushed the heading off screen. This margin makes it stop at the heading. */
+    var linked = posts[fromHash], section = document.getElementById('devblog');
+    linked.style.scrollMarginTop = (linked.getBoundingClientRect().top - section.getBoundingClientRect().top) + 'px';
+    section.scrollIntoView();
+  }
   /* links to a post (e.g. #post-2026-03-10) also work once the page is open */
   window.addEventListener('hashchange', function () {
     var i = postFromHash();
