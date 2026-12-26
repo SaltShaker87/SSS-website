@@ -135,18 +135,31 @@
     }
   }
 
-  /* ---------- Visitor counter (this browser only) ---------- */
+  /* ---------- Visitor counter (shared, site-wide) ----------
+     One global count kept by the Abacus hit-counter service
+     (abacus.jasoncameron.dev, a free CountAPI successor). The home page
+     (data-increment) adds one per page load, like an old-school counter;
+     every other page just shows the current total. The last number seen is
+     cached locally only so the display isn't blank if the service is down. */
   var counter = document.getElementById('hit-counter');
   if (counter) {
-    try {
-      var visits = parseInt(localStorage.getItem('sss-visits') || '0', 10);
-      if (counter.hasAttribute('data-increment')) {
-        visits++;
-        localStorage.setItem('sss-visits', String(visits));
-      }
-      counter.textContent = String(Math.max(visits, 1)).padStart(8, '0');
-    } catch (err) {
-      counter.textContent = '00000001';   /* private browsing / storage blocked */
+    var COUNTER_URL = 'https://abacus.jasoncameron.dev/';
+    var COUNTER_KEY = 'saltshakerstudio.net/visits';
+    var show = function (n) { counter.textContent = String(n).padStart(8, '0'); };
+    var cached = null;
+    try { cached = localStorage.getItem('sss-visits-global'); } catch (err) {}
+    if (cached) show(cached); else counter.textContent = '--------';
+
+    var verb = counter.hasAttribute('data-increment') ? 'hit/' : 'get/';
+    if (window.fetch) {
+      fetch(COUNTER_URL + verb + COUNTER_KEY, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          if (typeof data.value !== 'number') return;
+          show(data.value);
+          try { localStorage.setItem('sss-visits-global', String(data.value)); } catch (err) {}
+        })
+        .catch(function () { /* keep the cached number (or dashes) */ });
     }
   }
 
