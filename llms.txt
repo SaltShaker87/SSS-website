@@ -17,8 +17,9 @@ The site is static HTML at https://www.saltshakerstudio.net/. Computer installer
 
 ## Optional
 
-- [Seasoning Lab](https://www.saltshakerstudio.net/seasoning-lab/): Free infectious-diseases learning corner. Landmark trials with a short video and charts redrawn from the data. Also three interactive chalk talks for students and residents.
+- [Seasoning Lab](https://www.saltshakerstudio.net/seasoning-lab/): Free infectious-diseases learning corner. Landmark trials with a short video and charts redrawn from the data. Also four interactive chalk talks for students and residents.
   - [Why Do Antibiotics Fail?](https://www.saltshakerstudio.net/seasoning-lab/antibiotic-failure/): Case-based map of antibiotic failure, with facilitator notes and a quiz.
   - [Culture-Negative Infective Endocarditis](https://www.saltshakerstudio.net/seasoning-lab/culture-negative-endocarditis/): Causes, exposures, diagnostic toolkit, empiric therapy principles, and a quiz.
   - [Ticks of the Northeast](https://www.saltshakerstudio.net/seasoning-lab/ticks-of-the-northeast/): Field guide to Lyme disease, babesiosis, anaplasmosis and other tickborne infections.
+  - [Prosthetic Joint Infection](https://www.saltshakerstudio.net/seasoning-lab/prosthetic-joint-infection/): MSSA hip PJI for internal medicine interns and residents. Biofilm, DAIR vs one- and two-stage exchange, rifampin, antibiotic duration, and a consult builder.
 - [Landmark papers](https://www.saltshakerstudio.net/papers/): Short pages on published trials, each with an animated video and recreated charts.

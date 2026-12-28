@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prosthetic Joint Infection: An Interactive Chalk Talk</title>
+<meta name="description" content="An interactive chalk talk for internal medicine interns and residents on prosthetic joint infection: biofilm, DAIR vs one- and two-stage exchange, rifampin, the 12-week question, and a consult builder.">
+<link rel="canonical" href="https://www.saltshakerstudio.net/seasoning-lab/prosthetic-joint-infection/">
+<meta property="og:title" content="Prosthetic Joint Infection: An Interactive Chalk Talk">
+<meta property="og:description" content="Biofilm, DAIR vs exchange, rifampin, and the 12-week question, for internal medicine interns and residents. Clickable hip, antibiotic timeline builder, case clinic and quiz.">
+<meta property="og:url" content="https://www.saltshakerstudio.net/seasoning-lab/prosthetic-joint-infection/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salt Shaker Studio">
+<meta property="og:image" content="https://www.saltshakerstudio.net/images/web/sss-logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prosthetic Joint Infection: An Interactive Chalk Talk">
+<meta name="twitter:description" content="Biofilm, DAIR vs exchange, rifampin, and the 12-week question, for internal medicine interns and residents.">
+<link rel="icon" href="/images/web/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/web/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/images/web/apple-touch-icon.png">
+<meta name="theme-color" content="#0a1218">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Theme: a radiology lightbox. Films on a dark wall, hardware glowing like a radiograph. */
+:root{
+  --wall:#0a1218;
+  --film:#101d26;
+  --film-2:#152733;
+  --film-3:#1b3241;
+  --edge:#27455a;
+  --ink:#e9f2f6;
+  --ink-2:#b4c7d1;
+  --muted:#8aa1ad;
+  --bone:#d9d3c1;
+  --metal:#c8d6de;
+  --cyan:#5fd4e6;
+  --amber:#f2b134;
+  --red:#ff7a7a;
+  --green:#74dd92;
+  --violet:#b9a2ff;
+  --pink:#ff9ec7;
+  --hip:#2ea3b8;   /* validated series pair on --film */
+  --knee:#d08a14;
+  --radius:14px;
+  --display:'Barlow Condensed',system-ui,sans-serif;
+  --body:'Source Sans 3',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  font:400 17px/1.55 var(--body);color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgba(95,212,230,.10), transparent 70%),
+    var(--wall);
+  min-height:100vh;padding:0 0 90px;
+}
+a{color:var(--cyan)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* progress + chapter nav */
+.progress-rail{position:fixed;top:0;left:0;right:0;height:6px;background:rgba(255,255,255,.06);z-index:60}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .5s ease;box-shadow:0 0 10px rgba(95,212,230,.6)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0 10px}
+.badge{font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:none;
+  font:600 15px/1 var(--body);color:var(--ink);
+  background:var(--film-2);border:1.5px solid var(--edge);border-radius:999px;padding:9px 15px;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.btn:hover{background:var(--film-3);border-color:var(--cyan)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--cyan);color:#05232a;border-color:var(--cyan)}
+.btn.primary:hover{background:#8be3f0}
+.btn.on{border-color:var(--amber);color:var(--amber);background:rgba(242,177,52,.12)}
+.btn.sm{font-size:13px;padding:6px 11px}
+
+.chapters{position:sticky;top:6px;z-index:50;margin:0 -16px;padding:8px 16px;background:rgba(10,18,24,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge);overflow-x:auto;scrollbar-width:thin}
+.chapters ol{list-style:none;display:flex;gap:6px;white-space:nowrap}
+.chapters a{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--mono);color:var(--muted);text-decoration:none;padding:7px 10px;border:1px solid transparent;border-radius:8px}
+.chapters a:hover{color:var(--ink);border-color:var(--edge)}
+.chapters a.here{color:var(--ink);background:var(--film-2);border-color:var(--edge)}
+.chapters a .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+.chapters a.done .dot{background:var(--green);border-color:var(--green)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:34px 0 10px}
+.kicker{font:600 14px/1 var(--mono);color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+h1{font:700 clamp(44px,7.5vw,84px)/.92 var(--display);letter-spacing:-.5px;margin:12px 0 14px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px rgba(95,212,230,.45)}
+.lede{font-size:19px;color:var(--ink-2);max-width:56ch}
+.hero-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.hero-meta b{color:var(--ink);font-weight:600}
+.hero-film{background:radial-gradient(circle at 50% 40%, #1c3646, #0d1a22 75%);border:1px solid var(--edge);border-radius:var(--radius);padding:12px;box-shadow:0 0 0 6px #0d171e, 0 20px 50px rgba(0,0,0,.5)}
+
+/* sections ("films") */
+.film{background:linear-gradient(180deg,var(--film),#0e1a22);border:1px solid var(--edge);border-radius:var(--radius);padding:26px 26px 24px;margin:26px 0;position:relative;scroll-margin-top:70px}
+.film > header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.film .num{font:700 15px/1 var(--mono);color:var(--wall);background:var(--cyan);border-radius:6px;padding:5px 8px}
+h2{font:700 clamp(30px,4vw,40px)/1.02 var(--display);letter-spacing:.2px}
+h3{font:700 23px/1.1 var(--display);letter-spacing:.3px;margin:4px 0 8px}
+.sub{color:var(--ink-2);max-width:72ch;margin-bottom:16px}
+p+p{margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--film-2);border:1px solid var(--edge);border-radius:12px;padding:16px}
+.tag{display:inline-block;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;border-radius:6px;border:1px solid currentColor}
+.tag.good{color:var(--green)} .tag.warn{color:var(--amber)} .tag.bad{color:var(--red)} .tag.info{color:var(--cyan)} .tag.vio{color:var(--violet)}
+.mono{font-family:var(--mono);font-size:.9em}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+ul.clean{list-style:none}
+ul.ticks li{padding-left:22px;position:relative;margin:5px 0}
+ul.ticks li::before{content:"▸";position:absolute;left:4px;color:var(--cyan)}
+.callout{border-left:4px solid var(--amber);background:rgba(242,177,52,.08);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
+.callout.cy{border-color:var(--cyan);background:rgba(95,212,230,.07)}
+.callout.red{border-color:var(--red);background:rgba(255,122,122,.08)}
+.cite{font-size:13px;color:var(--muted);margin-top:12px}
+.cite a{color:var(--ink-2)}
+
+/* facilitator */
+.fac{display:none;margin-top:16px;border:1.5px dashed var(--amber);border-radius:12px;padding:12px 16px;color:#f8d48a;background:rgba(242,177,52,.06);font-size:16px}
+.fac::before{content:"🎤 Facilitator: ";font-weight:700;color:var(--amber)}
+body.notes .fac{display:block}
+
+/* polls / options */
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;cursor:pointer;background:var(--film-2);border:1.5px solid var(--edge);border-radius:10px;padding:12px 14px;font-size:16px;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--cyan);transform:translateX(3px)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--green);background:rgba(116,221,146,.12)}
+.opt.wrong{border-color:var(--red);background:rgba(255,122,122,.10);animation:shake .35s}
+.opt.dim{opacity:.55}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:10px;background:var(--film-3);border:1px solid var(--edge)}
+.feedback.show{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* hip svg */
+svg.hip{width:100%;height:auto;display:block;max-height:520px}
+svg.hip .bone path{fill:rgba(217,211,193,.16);stroke:rgba(217,211,193,.55);stroke-width:1.5}
+svg.hip .part{cursor:pointer;transition:opacity .45s, filter .3s}
+svg.hip .part path, svg.hip .part circle{stroke-width:1.5;transition:fill .45s, stroke .45s}
+svg.hip [data-part=shell] path{fill:#a9bcc7;stroke:#eef6fa}
+svg.hip [data-part=liner] path{fill:#e8eef0;stroke:#ffffff;opacity:.9}
+svg.hip [data-part=head] circle{fill:url(#metalGrad);stroke:#ffffff}
+svg.hip [data-part=stem] path{fill:#b7c8d2;stroke:#eef6fa}
+svg.hip .part:hover, svg.hip .part.sel{filter:drop-shadow(0 0 8px var(--cyan))}
+svg.hip .part.sel path, svg.hip .part.sel circle{stroke:var(--cyan);stroke-width:2.5}
+svg.hip .part.gone{opacity:0;pointer-events:none}
+svg.hip .part.new path, svg.hip .part.new circle{stroke:var(--green);stroke-width:2.5}
+svg.hip .part.new{filter:drop-shadow(0 0 7px rgba(116,221,146,.8))}
+svg.hip .spacer{opacity:0;transition:opacity .45s;pointer-events:none}
+svg.hip .spacer.on{opacity:1}
+svg.hip .spacer path,svg.hip .spacer circle{fill:#ff9ec7;fill-opacity:.55;stroke:#ffc6de;stroke-width:1.5}
+svg.hip .bio circle{fill:var(--green);transition:opacity .5s, r .5s}
+svg.hip .lbl{font:600 11px var(--mono);fill:var(--ink-2);pointer-events:none}
+svg.hip .lbl-line{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+svg.hip .stamp{font:700 15px var(--display);letter-spacing:1px}
+.hip-legend{display:flex;gap:12px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.anatomy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.partbtns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.info{min-height:180px}
+.info h3{color:var(--cyan)}
+.slider-box{margin-top:16px;padding:14px 16px;border:1px solid var(--edge);border-radius:12px;background:var(--film-2)}
+input[type=range]{width:100%;accent-color:var(--cyan);height:28px}
+.range-labels{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--muted)}
+.stage-text{margin-top:8px;min-height:3.2em}
+
+/* two clocks */
+.clock-out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.lifebar{position:relative;height:46px;border-radius:10px;background:var(--film-3);border:1px solid var(--edge);overflow:hidden;margin-top:16px}
+.lifebar .implant{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(200,214,222,.25),rgba(200,214,222,.12))}
+.lifebar .sym{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,rgba(255,122,122,.75) 0 6px,rgba(255,122,122,.45) 6px 12px);transition:width .3s}
+.lifebar span{position:absolute;top:50%;transform:translateY(-50%);font:600 12px var(--mono);padding:0 10px}
+.lifebar .l1{left:0;color:var(--ink-2)} .lifebar .l2{right:0;color:#fff}
+.big-class{font:700 30px/1.05 var(--display);margin:6px 0}
+.gauge{display:flex;gap:4px;margin-top:8px}
+.gauge i{flex:1;height:10px;border-radius:3px;background:var(--film-3)}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;margin-top:12px}
+.toggle input{width:18px;height:18px;accent-color:var(--cyan)}
+
+/* pearls flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.flip{perspective:900px;min-height:200px;cursor:pointer;border:none;background:none;text-align:left;padding:0}
+.flip-inner{position:relative;display:grid;width:100%;height:100%;min-height:200px;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:12px;padding:16px;border:1px solid var(--edge);background:var(--film-2);display:flex;flex-direction:column;gap:8px}
+.face.back{transform:rotateY(180deg);background:var(--film-3);border-color:var(--cyan);font-size:15px}
+.face .fq{font:700 21px/1.15 var(--display)}
+.face .hint{margin-top:auto;font:500 12px var(--mono);color:var(--muted)}
+
+/* DAIR checklist */
+.factor{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--edge)}
+.factor:last-child{border-bottom:none}
+.factor .fname{font-weight:600}
+.factor .fname small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.seg{display:inline-flex;border:1.5px solid var(--edge);border-radius:999px;overflow:hidden}
+.seg button{cursor:pointer;background:transparent;border:none;padding:8px 12px;font:600 13px var(--body);color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed=true].f{background:rgba(116,221,146,.18);color:var(--green)}
+.seg button[aria-pressed=true].u{background:rgba(255,122,122,.18);color:var(--red)}
+.verdict{position:sticky;top:80px;align-self:start}
+.meter{height:16px;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--amber) 50%,var(--red));position:relative;margin:14px 0 6px}
+.meter .needle{position:absolute;top:-6px;width:4px;height:28px;background:#fff;border-radius:2px;left:0;transition:left .4s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 8px #fff}
+.verdict-title{font:700 28px/1.05 var(--display);margin:6px 0}
+
+/* strategies */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{cursor:pointer;font:700 18px/1 var(--display);letter-spacing:.4px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--edge);background:var(--film-2);color:var(--ink-2)}
+.tab[aria-selected=true]{background:var(--cyan);border-color:var(--cyan);color:#05232a}
+.strat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+.steps{counter-reset:s;list-style:none;display:grid;gap:6px;margin:10px 0}
+.steps li{counter-increment:s;padding:8px 12px 8px 42px;position:relative;background:var(--film-2);border-radius:8px;border:1px solid var(--edge);opacity:0;transform:translateY(6px);animation:rise .35s ease forwards}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--film-3);border:1px solid var(--cyan);color:var(--cyan);font:700 12px/20px var(--mono);text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.fact{background:var(--film-2);border:1px solid var(--edge);border-radius:10px;padding:10px}
+.fact small{display:block;font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.fact b{font:700 20px/1.1 var(--display)}
+.stagebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+/* antibiotic timeline */
+.tl-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-bottom:16px}
+.ctl label{display:block;font:600 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+select{width:100%;font:600 15px var(--body);color:var(--ink);background:var(--film-2);border:1.5px solid var(--edge);border-radius:10px;padding:10px 12px}
+.gantt{position:relative;border:1px solid var(--edge);border-radius:12px;background:var(--film-2);padding:12px 12px 8px;overflow-x:auto}
+.gantt-inner{min-width:640px;position:relative}
+.g-row{display:grid;grid-template-columns:190px 1fr;align-items:center;min-height:40px;border-bottom:1px dashed rgba(39,69,90,.7)}
+.g-row:last-child{border-bottom:none}
+.g-label{font:600 14px/1.2 var(--body);padding-right:10px}
+.g-label small{display:block;font:400 12px var(--mono);color:var(--muted)}
+.g-track{position:relative;height:40px}
+.g-bar{position:absolute;top:9px;height:22px;border-radius:4px;cursor:help;transition:left .45s ease,width .45s ease,opacity .3s;display:flex;align-items:center;padding:0 8px;font:600 11px var(--mono);color:#06222a;white-space:nowrap;overflow:hidden}
+.g-bar.range{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.0) 0 5px,rgba(255,255,255,.35) 5px 8px);opacity:.6;color:var(--ink)}
+.g-bar.c-iv{background-color:var(--cyan)}
+.g-bar.c-rif{background-color:#ff9a5c}
+.g-bar.c-oral{background-color:var(--violet)}
+.g-bar.c-sup{background-color:var(--green)}
+.g-bar.c-none{background-color:#56707e;color:var(--ink)}
+.g-axis{display:grid;grid-template-columns:190px 1fr;margin-top:4px}
+.g-ticks{position:relative;height:22px;font:500 11px var(--mono);color:var(--muted)}
+.g-ticks span{position:absolute;transform:translateX(-50%)}
+.g-grid{position:absolute;top:0;bottom:30px;left:190px;right:0;pointer-events:none}
+.g-grid i{position:absolute;top:0;bottom:0;border-left:1px solid rgba(39,69,90,.6)}
+.g-mark{position:absolute;top:0;bottom:30px;border-left:2px solid var(--amber);pointer-events:none}
+.g-mark span{position:absolute;top:-2px;left:4px;font:600 11px var(--mono);color:var(--amber);white-space:nowrap;background:var(--film-2);padding:0 3px}
+.g-empty{font:500 13px var(--mono);color:var(--muted);padding-left:6px}
+.tl-notes{margin-top:14px;display:grid;gap:8px}
+.tl-notes li{list-style:none;padding:10px 12px 10px 36px;border-radius:10px;background:var(--film-2);border:1px solid var(--edge);position:relative;font-size:15px}
+.tl-notes li::before{content:"ℹ";position:absolute;left:12px;top:9px;color:var(--cyan);font-weight:700}
+.tl-notes li.warn::before{content:"⚠";color:var(--amber)}
+.tl-legend{display:flex;gap:14px;flex-wrap:wrap;font:500 12px var(--mono);color:var(--muted);margin-top:10px}
+
+/* rifampin */
+.gate{display:grid;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--edge);border-radius:10px;background:var(--film-2);cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.chk:has(input:checked){border-color:var(--green)}
+.light{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border-radius:12px;background:var(--film-3)}
+.lamp{width:44px;height:44px;border-radius:50%;flex:none;background:#3a1f1f;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08);transition:all .4s}
+.lamp.red{background:var(--red);box-shadow:0 0 22px var(--red)}
+.lamp.amber{background:var(--amber);box-shadow:0 0 22px var(--amber)}
+.lamp.green{background:var(--green);box-shadow:0 0 26px var(--green)}
+.sorter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.bin{border:1.5px dashed var(--edge);border-radius:12px;padding:10px;min-height:130px;background:rgba(255,255,255,.015);transition:border-color .2s,background .2s}
+.bin.armed{border-color:var(--cyan);background:rgba(95,212,230,.06);cursor:pointer}
+.bin h4{font:700 17px var(--display);letter-spacing:.3px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer;font:600 14px var(--body);padding:8px 12px;border-radius:999px;background:var(--film-3);border:1.5px solid var(--edge);text-align:left}
+.chip.picked{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,212,230,.25)}
+.chip.ok{border-color:var(--green);color:var(--green)}
+.chip.no{border-color:var(--red);color:var(--red)}
+.meds{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.med.sel{border-color:var(--amber);background:rgba(242,177,52,.12)}
+.ddi{min-height:110px}
+.sev{display:inline-block;font:700 12px var(--mono);padding:4px 8px;border-radius:6px;margin-bottom:6px}
+.sev.major{background:rgba(255,122,122,.18);color:var(--red)}
+.sev.mod{background:rgba(242,177,52,.18);color:var(--amber)}
+.companions{display:grid;gap:8px;margin-top:10px}
+.comp{display:grid;grid-template-columns:130px 1fr auto;gap:10px;align-items:center;padding:8px 10px;background:var(--film-2);border:1px solid var(--edge);border-radius:10px;font-size:15px}
+.stars{font:600 13px var(--mono);color:var(--amber);white-space:nowrap}
+
+/* evidence */
+.ev-tabs{margin-bottom:14px}
+.waffles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:260px}
+.waffle i{aspect-ratio:1;border-radius:3px;background:var(--film-3);transition:background .25s}
+.waffle i.fail{background:var(--red)}
+.wf-head{font:700 22px var(--display);margin-bottom:2px}
+.wf-num{font:700 46px/1 var(--display)}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+.bar-row .lab{font-weight:600;font-size:15px}
+.bar-pair{display:grid;gap:4px}
+.hbar{height:22px;border-radius:0 4px 4px 0;position:relative;transition:width .7s cubic-bezier(.2,.9,.3,1);width:0;cursor:help}
+.hbar span{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font:600 13px var(--mono);color:var(--ink);white-space:nowrap}
+.hbar.hip{background:var(--hip)} .hbar.knee{background:var(--knee)}
+.hbar.c1{background:var(--hip)} .hbar.c2{background:var(--knee)}
+.hbar.dim{opacity:.18}
+table.tv{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+table.tv th,table.tv td{border-bottom:1px solid var(--edge);padding:6px 8px;text-align:left}
+table.tv th{font:600 12px var(--mono);color:var(--muted);text-transform:uppercase}
+details summary{cursor:pointer;color:var(--muted);font:500 13px var(--mono);margin-top:10px}
+.tip{position:fixed;z-index:80;pointer-events:none;background:#04090c;border:1px solid var(--cyan);color:var(--ink);padding:7px 10px;border-radius:8px;font:500 13px/1.35 var(--body);max-width:260px;opacity:0;transition:opacity .12s}
+.tip.show{opacity:1}
+
+/* bacteremia orders */
+.orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px}
+.order{display:flex;gap:10px;align-items:flex-start;text-align:left;cursor:pointer;padding:11px 12px;border-radius:10px;border:1.5px solid var(--edge);background:var(--film-2);font-size:15px}
+.order .box{width:20px;height:20px;border-radius:5px;border:2px solid var(--muted);flex:none;margin-top:1px;display:grid;place-items:center;font-size:13px}
+.order[aria-pressed=true]{border-color:var(--cyan)}
+.order[aria-pressed=true] .box{background:var(--cyan);border-color:var(--cyan);color:#05232a}
+.order[aria-pressed=true] .box::after{content:"✓"}
+.order.g-ok{border-color:var(--green)} .order.g-bad{border-color:var(--red)} .order.g-miss{border-color:var(--amber);border-style:dashed}
+.order .why{display:none;font-size:13px;color:var(--ink-2);margin-top:4px}
+.graded .order .why{display:block}
+
+/* after surgery */
+.branch{display:grid;gap:8px;margin-top:10px}
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-top:10px}
+.drug{padding:12px;border-radius:12px;border:1.5px solid var(--edge);background:var(--film-2)}
+.drug.pref{border-color:var(--green)}
+.drug b{font:700 20px var(--display);display:block}
+.drug .dose{font:600 13px var(--mono);color:var(--cyan)}
+
+/* case clinic */
+.case-card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.case-no{font:700 54px/1 var(--display);color:var(--cyan);opacity:.6}
+.case-vig{font-size:18px}
+.case-vig b{color:var(--amber);font-weight:600}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scorebox{display:flex;gap:6px;margin-top:12px}
+.scorebox i{width:28px;height:8px;border-radius:3px;background:var(--film-3)}
+.scorebox i.ok{background:var(--green)} .scorebox i.no{background:var(--red)}
+
+/* consult builder */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.q{padding:14px;border-radius:12px;background:var(--film-2);border:1px solid var(--edge)}
+.q .qn{font:700 12px var(--mono);color:var(--cyan)}
+.q h4{font:700 19px/1.15 var(--display);margin:4px 0 10px;letter-spacing:.2px}
+.q .pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{cursor:pointer;font:600 13px var(--body);padding:7px 11px;border-radius:999px;border:1.5px solid var(--edge);background:var(--film-3);color:var(--ink-2)}
+.pill[aria-pressed=true]{border-color:var(--cyan);color:#05232a;background:var(--cyan)}
+.note{margin-top:18px;border-radius:12px;border:1px solid var(--cyan);background:#07141a;padding:18px;font:400 14.5px/1.6 var(--mono);color:#d6ecf2;white-space:pre-wrap}
+.note .h{color:var(--cyan);font-weight:600}
+.note .w{color:var(--amber)}
+.note .r{color:var(--red)}
+.builder-top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+
+/* quiz */
+.qz{padding:16px 0;border-bottom:1px solid var(--edge)}
+.qz:last-of-type{border-bottom:none}
+.qz-q{font-weight:600;font-size:18px}
+.qz-score{font:700 28px var(--display);color:var(--cyan);margin-top:16px}
+
+footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
+footer .refs{text-align:left;max-width:860px;margin:0 auto 18px;font-size:13.5px}
+footer .refs li{margin:6px 0 6px 18px}
+
+@media (max-width:860px){
+  .hero,.anatomy,.strat,.grid2,.clock-out,.builder-top,.waffles{grid-template-columns:1fr}
+  .grid3,.facts{grid-template-columns:1fr 1fr}
+  .sorter{grid-template-columns:1fr}
+  .verdict{position:static}
+  .hero-film{max-width:420px;margin:0 auto}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .film{padding:18px 16px}
+  .grid3,.facts{grid-template-columns:1fr}
+  .factor{grid-template-columns:1fr}
+  .comp{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr}
+  .case-card{grid-template-columns:1fr}
+  .case-no{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .steps li{opacity:1;transform:none}
+}
+@media print{
+  .chapters,.controls,.progress-rail{display:none}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="badge">🦴 ID Chalk Talk · Prosthetic Joint Infection</span>
+    <div class="controls">
+      <a class="btn" href="/seasoning-lab/">‹ Seasoning Lab</a>
+      <button class="btn" id="notesToggle" type="button" aria-pressed="false">🎤 Facilitator mode: off</button>
+      <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+    </div>
+  </div>
+
+  <nav class="chapters" aria-label="Chapters">
+    <ol id="chapterNav"></ol>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <div class="kicker">For IM interns &amp; residents</div>
+      <h1 id="title">The bug is easy.<br>The <em>hardware</em> is not.</h1>
+      <p class="lede">Prosthetic joint infection (PJI) through the eyes of the medicine team: why biofilm changes everything, what orthopedics is actually doing in the OR, and how that one decision sets the antibiotic plan at <b>6 weeks, 12 weeks, or forever</b>.</p>
+      <div class="hero-meta">
+        <span>⏱ <b>35–50 min</b> to teach</span>
+        <span>🖱 <b>14</b> interactive stations</span>
+        <span>🧫 Worked example: <b>MSSA, right THA</b></span>
+      </div>
+    </div>
+    <div class="hero-film" id="heroFilm" aria-hidden="true"></div>
+  </section>
+
+  <!-- 01 CASE -->
+  <section class="film" id="s-case" data-ch="Case">
+    <header><span class="num">01</span><h2>The page at 2 a.m.</h2></header>
+    <p class="sub">A 71-year-old had a right total hip arthroplasty (THA) 8 years ago. The hip has been fine, with daily walks and no pain. Two days ago the right groin started to hurt badly enough that they can't bear weight. Temperature 38.9 °C. <b>Blood cultures from the ED are growing gram-positive cocci in clusters</b>, and the lab just called: <b>MSSA</b>.</p>
+    <h3>Your senior asks: “So is this six weeks of cefazolin?”</h3>
+    <p class="muted">What actually decides whether this patient gets 6 weeks, 12 weeks, or lifelong antibiotics?</p>
+    <div class="opts" id="casePoll">
+      <button class="opt" type="button" data-ok="0">The cefazolin MIC</button>
+      <button class="opt" type="button" data-ok="1">What happens to the prosthesis in the OR</button>
+      <button class="opt" type="button" data-ok="0">How high the CRP is</button>
+      <button class="opt" type="button" data-ok="0">Whether the fever breaks in 48 hours</button>
+    </div>
+    <div class="feedback" id="caseFb">
+      <b>The hardware decides.</b> Even a fully susceptible MSSA can be nearly impossible to eradicate once it lives in a mature <b>biofilm</b> on metal and plastic. Whether orthopedics <i>retains</i>, <i>exchanges</i>, or <i>removes</i> the prosthesis determines the drug, the duration, whether rifampin joins, and whether suppression follows. Keep this patient in mind; we'll build their consult note at the end.
+    </div>
+    <div class="fac">Ask the room for a duration before revealing. Most interns anchor on “MSSA bacteremia = 4–6 weeks.” Write their numbers on the board and come back to them at the consult builder (station 13). The punchline of the whole talk: <i>the antibiotic plan is downstream of the surgical plan.</i></div>
+  </section>
+
+  <!-- 02 HARDWARE -->
+  <section class="film" id="s-hardware" data-ch="Hardware">
+    <header><span class="num">02</span><h2>Know the hardware</h2></header>
+    <p class="sub">You can't follow the ortho conversation without knowing which pieces come apart. Click a component, then drag the biofilm slider to see why time matters.</p>
+    <div class="anatomy">
+      <div class="hero-film" style="box-shadow:none" id="anatFilm"></div>
+      <div>
+        <div class="partbtns" id="partBtns">
+          <button class="btn sm" type="button" data-part="shell">Acetabular shell</button>
+          <button class="btn sm" type="button" data-part="liner">Poly liner</button>
+          <button class="btn sm" type="button" data-part="head">Femoral head</button>
+          <button class="btn sm" type="button" data-part="stem">Femoral stem</button>
+          <button class="btn sm" type="button" data-part="bone">Bone &amp; soft tissue</button>
+        </div>
+        <div class="card info" id="partInfo" aria-live="polite">
+          <h3>Pick a part</h3>
+          <p class="muted">A THA has two <b>fixed</b> components anchored in bone and two <b>modular</b> components that snap on and off. That distinction is the whole basis of DAIR.</p>
+        </div>
+        <div class="slider-box">
+          <label for="bioSlider" class="mono muted small">BIOFILM AGE</label>
+          <input type="range" id="bioSlider" min="0" max="4" step="1" value="0" aria-describedby="bioText">
+          <div class="range-labels"><span>implant day 0</span><span>hours–days</span><span>days</span><span>weeks</span><span>chronic</span></div>
+          <p class="stage-text" id="bioText"></p>
+        </div>
+      </div>
+    </div>
+    <div class="fac">Have someone draw a hip on the whiteboard and label fixed vs modular. Then ask: “If you could only swap two parts, which would they be?” Modular exchange removes biofilm-coated surfaces <i>and</i> opens the space behind the liner and around the taper so the surgeon can actually debride it.</div>
+  </section>
+
+  <!-- 03 TWO CLOCKS -->
+  <section class="film" id="s-clocks" data-ch="Two clocks">
+    <header><span class="num">03</span><h2>Two clocks, not one</h2></header>
+    <p class="sub"><b>The age of the prosthesis and the age of the infection are different things.</b> Set both clocks and watch the classification and the DAIR window change.</p>
+    <div class="grid2">
+      <div class="slider-box" style="margin-top:0">
+        <label for="implantSlider" class="mono muted small">CLOCK 1 · TIME SINCE THE HIP WAS PLACED: <b id="implantVal" class="mono" style="color:var(--ink)"></b></label>
+        <input type="range" id="implantSlider" min="0" max="14" step="1" value="12">
+      </div>
+      <div class="slider-box" style="margin-top:0">
+        <label for="symSlider" class="mono muted small">CLOCK 2 · DURATION OF INFECTIOUS SYMPTOMS: <b id="symVal" class="mono" style="color:var(--ink)"></b></label>
+        <input type="range" id="symSlider" min="0" max="12" step="1" value="1">
+      </div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="wasFine" checked> The hip was working normally before these symptoms began</label>
+    <div class="lifebar" aria-hidden="true"><div class="implant" id="lbImplant" style="width:100%"></div><div class="sym" id="lbSym"></div><span class="l1">implant life →</span><span class="l2" id="lbSymLbl">symptoms</span></div>
+    <div class="clock-out">
+      <div class="card" aria-live="polite">
+        <span class="mono muted small">CLASSIFICATION</span>
+        <div class="big-class" id="clsName"></div>
+        <p id="clsText" class="small"></p>
+      </div>
+      <div class="card" aria-live="polite">
+        <span class="mono muted small">DAIR WINDOW (symptom duration)</span>
+        <div class="big-class" id="winName"></div>
+        <div class="gauge" id="winGauge"><i></i><i></i><i></i></div>
+        <p id="winText" class="small" style="margin-top:8px"></p>
+      </div>
+    </div>
+    <div class="callout cy small">Try the opening case: hip placed <b>8 years</b> ago, <b>2 days</b> of pain, working fine before. A decade-old hip can still be a DAIR candidate, because the infection is new.</div>
+    <div class="fac">Classic teaching trap: “The hip is old, so it has to come out.” Not necessarily. A late <b>acute hematogenous</b> PJI with a short symptom window can be approached with DAIR, though <i>S. aureus</i> hematogenous infections carry a higher failure risk. Flip the “working normally” box off to show how chronic pain since surgery changes the story (low-grade chronic infection).</div>
+  </section>
+
+  <!-- 04 PEARLS -->
+  <section class="film" id="s-pearls" data-ch="Intern pearls">
+    <header><span class="num">04</span><h2>Intern pearls: don't break the diagnosis</h2></header>
+    <p class="sub">Most PJI harm on the medicine service happens <i>before</i> ortho sees the patient. Tap each card.</p>
+    <div class="flips" id="flips">
+      <button class="flip" type="button"><div class="flip-inner"><div class="face"><span class="tag warn">Myth or fact?</span><span class="fq">“Stable patient, painful old hip, high CRP. Start vancomycin tonight to be safe.”</span><span class="hint">tap to flip ↻</span></div><div class="face back"><b>Usually myth.</b> In a <i>stable</i> patient with suspected chronic PJI, get blood cultures and call ortho for an <b>aspiration before antibiotics</b>. IDSA suggests holding antibiotics (ideally ≥2 weeks) when safe so cultures can grow. Septic or bacteremic? Treat now.</div></div></button>
+      <button class="flip" type="button"><div class="flip-inner"><div class="face"><span class="tag warn">Myth or fact?</span><span class="fq">“Swab the draining sinus tract to find the organism.”</span><span class="hint">tap to flip ↻</span></div><div class="face back"><b>Myth.</b> Superficial wound and sinus-tract swabs grow skin flora and mislead. But a <b>sinus tract communicating with the prosthesis</b> is, by itself, enough to diagnose definite PJI.</div></div></button>
+      <button class="flip" type="button"><div class="flip-inner"><div class="face"><span class="tag warn">Myth or fact?</span><span class="fq">“One operative culture is plenty.”</span><span class="hint">tap to flip ↻</span></div><div class="face back"><b>Myth.</b> Surgeons should send <b>multiple deep tissue specimens</b> (IDSA: at least 3, optimally 5–6). One positive skin commensal can be a contaminant, while the <i>same organism in ≥2 specimens</i> counts. <i>S. aureus</i> in any specimen is taken seriously.</div></div></button>
+      <button class="flip" type="button"><div class="flip-inner"><div class="face"><span class="tag warn">Myth or fact?</span><span class="fq">“Vancomycin covers MSSA just as well.”</span><span class="hint">tap to flip ↻</span></div><div class="face back"><b>Myth.</b> For MSSA, an anti-staphylococcal β-lactam (<b>cefazolin</b>, nafcillin, oxacillin) beats vancomycin. Narrow as soon as susceptibilities return.</div></div></button>
+      <button class="flip" type="button"><div class="flip-inner"><div class="face"><span class="tag warn">Myth or fact?</span><span class="fq">“DAIR can wait until Monday.”</span><span class="hint">tap to flip ↻</span></div><div class="face back"><b>Myth.</b> DAIR is time-sensitive. The 2025 EBJIS position paper recommends performing it urgently, <b>preferably within 7 days</b> of symptom onset. Call orthopedics early.</div></div></button>
+      <button class="flip" type="button"><div class="flip-inner"><div class="face"><span class="tag warn">Myth or fact?</span><span class="fq">“MSSA bacteremia + a joint replacement: just treat the bacteremia.”</span><span class="hint">tap to flip ↻</span></div><div class="face back"><b>Myth.</b> A confirmed PJI is a <b>deep-seated focus</b>. It takes the patient off any “uncomplicated bacteremia” pathway, and seeded hardware may need surgery. See station 10.</div></div></button>
+    </div>
+    <div class="fac">Run these as a rapid-fire vote: thumbs up for fact, down for myth. Every one of them is a myth, which itself is a teaching moment about ward reflexes.</div>
+  </section>
+
+  <!-- 05 DAIR CANDIDATE -->
+  <section class="film" id="s-dair" data-ch="DAIR?">
+    <header><span class="num">05</span><h2>Is this a DAIR candidate?</h2></header>
+    <p class="sub"><b>DAIR</b> = Debridement, Antibiotics, and Implant Retention. Flip each factor and watch the needle. <span class="muted">(A teaching heuristic built from the table of favorable and unfavorable features, not a validated score.)</span></p>
+    <div class="grid2">
+      <div class="card" id="factors"></div>
+      <div class="card verdict" aria-live="polite">
+        <span class="mono muted small">VERDICT</span>
+        <div class="meter"><div class="needle" id="needle"></div></div>
+        <div class="range-labels"><span>retain</span><span>borderline</span><span>exchange</span></div>
+        <div class="verdict-title" id="vTitle"></div>
+        <p id="vText" class="small"></p>
+        <ul class="ticks small" id="vFlags" style="margin-top:8px"></ul>
+      </div>
+    </div>
+    <div class="fac">Ask which single factor is a deal-breaker. A <b>loose</b> implant means there is no retaining it, since biofilm lives under the loose interface. Long symptom duration and a sinus tract mean the biofilm is mature. Then show that the “organism” row is where ID earns its keep: is there a biofilm-active option (rifampin) the patient can actually take?</div>
+  </section>
+
+  <!-- 06 STRATEGIES -->
+  <section class="film" id="s-strat" data-ch="Strategies">
+    <header><span class="num">06</span><h2>Five things ortho can do to the hip</h2></header>
+    <p class="sub">Pick a strategy. The radiograph shows what happens to each component, alongside what the medicine team needs to know.</p>
+    <div class="tabs" role="tablist" id="stratTabs">
+      <button class="tab" role="tab" type="button" data-s="dair" aria-selected="true">DAIR</button>
+      <button class="tab" role="tab" type="button" data-s="one">One-stage</button>
+      <button class="tab" role="tab" type="button" data-s="two">Two-stage</button>
+      <button class="tab" role="tab" type="button" data-s="res">Resection</button>
+      <button class="tab" role="tab" type="button" data-s="sup">Suppression</button>
+    </div>
+    <div class="strat">
+      <div>
+        <div class="hero-film" style="box-shadow:none" id="stratFilm"></div>
+        <div class="hip-legend"><span><i class="sw" style="background:#c8d6de"></i>retained</span><span><i class="sw" style="background:var(--green)"></i>new / exchanged</span><span><i class="sw" style="background:var(--pink)"></i>antibiotic spacer</span><span><i class="sw" style="background:var(--green);border-radius:50%"></i>biofilm</span></div>
+        <div class="stagebtns" id="stageBtns" hidden>
+          <button class="btn sm on" type="button" data-st="1">Stage 1: explant + spacer</button>
+          <button class="btn sm" type="button" data-st="2">Stage 2: reimplant</button>
+        </div>
+      </div>
+      <div id="stratBody" aria-live="polite"></div>
+    </div>
+    <div class="fac">Draw a 2×2 for the room: <i>hardware retained vs removed</i> × <i>goal cure vs control</i>. DAIR and suppression both retain hardware, but only DAIR aims to cure. That's why rifampin belongs in DAIR and not in suppression. Stress INFORM for the “why not always two-stage?” question.</div>
+  </section>
+
+  <!-- 07 TIMELINE -->
+  <section class="film" id="s-timeline" data-ch="Antibiotic timeline">
+    <header><span class="num">07</span><h2>Build the antibiotic timeline</h2></header>
+    <p class="sub">MSSA, normal renal and hepatic function, no allergies, no endocarditis unless you say so. Change the inputs and hover a bar for details. Hatched bars mean a range or an individualized decision.</p>
+    <div class="tl-controls">
+      <div class="ctl"><label for="tlStrat">Surgical strategy</label>
+        <select id="tlStrat">
+          <option value="dair">DAIR (head + liner exchange)</option>
+          <option value="one">One-stage exchange</option>
+          <option value="two">Two-stage exchange</option>
+          <option value="res">Permanent resection</option>
+          <option value="sup">Chronic suppression (no curative surgery)</option>
+        </select></div>
+      <div class="ctl"><label for="tlEra">IV course philosophy</label>
+        <select id="tlEra">
+          <option value="idsa">Traditional (IDSA 2013): 2–6 wk IV</option>
+          <option value="ebjis">Early oral (EBJIS 2025 / OVIVA-era)</option>
+        </select></div>
+      <div class="ctl"><label for="tlRif">Can the patient take rifampin?</label>
+        <select id="tlRif"><option value="yes">Yes</option><option value="no">No (interactions, intolerance, resistance)</option></select></div>
+      <div class="ctl"><label for="tlBact">Concurrent MSSA bacteremia?</label>
+        <select id="tlBact"><option value="no">No</option><option value="yes">Yes</option></select></div>
+    </div>
+    <div class="gantt"><div class="gantt-inner" id="gantt"></div></div>
+    <div class="tl-legend"><span><i class="sw" style="background:var(--cyan)"></i>IV β-lactam</span><span><i class="sw" style="background:#ff9a5c"></i>rifampin</span><span><i class="sw" style="background:var(--violet)"></i>oral companion</span><span><i class="sw" style="background:var(--green)"></i>suppression</span><span><i class="sw" style="background:repeating-linear-gradient(135deg,#56707e 0 3px,#8aa1ad 3px 5px)"></i>range / individualized</span></div>
+    <ul class="tl-notes" id="tlNotes"></ul>
+    <div class="fac">Toggle bacteremia on with DAIR and EBJIS selected, and point out that the early-oral pathway collapses. Then toggle rifampin off: the total stays about 12 weeks after DAIR (the author's preference given DATIPO), and the old IDSA rifampin-free alternative was 4–6 weeks IV.</div>
+  </section>
+
+  <!-- 08 RIFAMPIN -->
+  <section class="film" id="s-rif" data-ch="Rifampin">
+    <header><span class="num">08</span><h2>Rifampin: the biofilm drug with baggage</h2></header>
+    <p class="sub">Rifampin penetrates staphylococcal biofilm, which is why it matters when hardware stays in. Four stations: <b>when</b> to use it, <b>when to start</b>, <b>what it does to everything else</b> on the med list, and <b>what to pair it with</b>.</p>
+
+    <h3>A. Sort the scenarios</h3>
+    <p class="small muted">Tap a scenario, then tap the bin it belongs in. Then hit “Check.”</p>
+    <div class="chips" id="rifChips"></div>
+    <div class="sorter" id="rifBins">
+      <div class="bin" data-bin="use"><h4 style="color:var(--green)">✔ Use it</h4><div class="chips"></div></div>
+      <div class="bin" data-bin="no"><h4 style="color:var(--cyan)">○ Usually unnecessary</h4><div class="chips"></div></div>
+      <div class="bin" data-bin="avoid"><h4 style="color:var(--red)">✖ Avoid or delay</h4><div class="chips"></div></div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary sm" type="button" id="rifCheck">Check</button><button class="btn sm" type="button" id="rifResetBtn">Reset sort</button></div>
+    <div class="feedback" id="rifSortFb"></div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div>
+        <h3>B. Is it time to start?</h3>
+        <p class="small muted">Starting rifampin with a high bacterial burden selects for resistance. Check what's true for your patient.</p>
+        <div class="gate" id="gate">
+          <label class="chk"><input type="checkbox" data-g="debride"> Adequate surgical debridement has happened</label>
+          <label class="chk"><input type="checkbox" data-g="bcx"> Blood cultures have cleared (if bacteremic)</label>
+          <label class="chk"><input type="checkbox" data-g="wound"> The wound is dry and drains are out</label>
+          <label class="chk"><input type="checkbox" data-g="partner"> An effective companion antibiotic is on board</label>
+          <label class="chk"><input type="checkbox" data-g="ddi"> Drug interactions reviewed with pharmacy</label>
+        </div>
+        <div class="light" aria-live="polite"><div class="lamp red" id="lamp"></div><div id="lampText"></div></div>
+      </div>
+      <div>
+        <h3>C. Interaction scanner</h3>
+        <p class="small muted">Rifampin is a potent inducer of CYP3A4, other CYPs, and P-gp. Tap the patient's home meds.</p>
+        <div class="meds" id="meds"></div>
+        <div class="card ddi" id="ddi" aria-live="polite"><span class="muted small">Select a medication.</span></div>
+        <p class="small muted" style="margin-top:8px">Also counsel: orange-red urine, tears, and sweat (it stains soft contact lenses). Monitor CBC, renal function, and liver enzymes during prolonged therapy.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px">D. Never alone: pick a partner</h3>
+    <p class="small muted">Rifampin monotherapy breeds resistance fast. Oral companions for MSSA, ranked roughly by strength of supporting evidence:</p>
+    <div class="companions" id="companions"></div>
+    <div class="callout small"><b>Fluoroquinolone check:</b> methicillin susceptibility does <i>not</i> predict fluoroquinolone susceptibility, so check it separately. Before choosing levofloxacin, review QT prolongation, tendinopathy, neuropathy, and aortic aneurysm risk.</div>
+    <div class="fac">Station C is the one interns remember. Ask: “Who on our list right now is on apixaban?” Rifampin interactions often decide the regimen more than the bug does. Also stress that the interaction persists for about two weeks after rifampin stops, as induction wears off.</div>
+  </section>
+
+  <!-- 09 EVIDENCE -->
+  <section class="film" id="s-evidence" data-ch="Evidence">
+    <header><span class="num">09</span><h2>The numbers behind the plan</h2></header>
+    <div class="tabs ev-tabs" role="tablist" id="evTabs">
+      <button class="tab" role="tab" type="button" data-e="datipo" aria-selected="true">DATIPO: 6 vs 12 weeks</button>
+      <button class="tab" role="tab" type="button" data-e="meta">DAIR success by organism</button>
+      <button class="tab" role="tab" type="button" data-e="inform">INFORM: 1- vs 2-stage</button>
+    </div>
+
+    <div class="ev" id="ev-datipo">
+      <p class="sub">Randomized trial of <b>6 vs 12 weeks</b> of antibiotics after surgical management of PJI. Primary outcome: <b>persistent infection within 2 years</b>. Each square below represents about 1 in 100 patients.</p>
+      <div class="waffles">
+        <div><div class="wf-head">6 weeks</div><div class="wf-num" style="color:var(--red)" id="wf6n">0%</div><div class="waffle" id="wf6" role="img" aria-label="18.1% persistent infection with 6 weeks"></div></div>
+        <div><div class="wf-head">12 weeks</div><div class="wf-num" style="color:var(--red)" id="wf12n">0%</div><div class="waffle" id="wf12" role="img" aria-label="9.4% persistent infection with 12 weeks"></div></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn sm" type="button" id="wfPlay">▶ Replay</button></div>
+      <div class="callout cy small"><b>Six weeks failed to show noninferiority.</b> Much of the difference was driven by patients who underwent DAIR. That's why retained hardware usually gets ~12 weeks even when the patient looks great.</div>
+      <p class="cite">Bernard L, et al. Antibiotic therapy for 6 or 12 weeks for prosthetic joint infection (DATIPO). <i>N Engl J Med</i> 2021. Squares are rounded (18 and 9 of 100).</p>
+    </div>
+
+    <div class="ev" id="ev-meta" hidden>
+      <p class="sub">Pooled DAIR success in a systematic review and meta-analysis of <b>64 studies</b> of staphylococcal hip and knee PJI. Hover a bar.</p>
+      <div class="hip-legend" style="margin-bottom:6px"><span><i class="sw" style="background:var(--hip)"></i>Hip</span><span><i class="sw" style="background:var(--knee)"></i>Knee</span>
+        <span style="margin-left:auto"><button class="btn sm" type="button" data-joint="all">Both</button> <button class="btn sm" type="button" data-joint="hip">Hip only</button> <button class="btn sm" type="button" data-joint="knee">Knee only</button></span></div>
+      <div class="bars" id="metaBars"></div>
+      <div class="callout cy small">Across joints, MSSA and MRSA had similar pooled success: <b>60%</b> and <b>58%</b>. Even susceptible <i>S. aureus</i> fails DAIR roughly a third of the time in the hip. These are heterogeneous observational data, but the message holds: MSSA is a hard organism to cure with the implant in place.</div>
+      <details><summary>Table view</summary>
+        <table class="tv"><thead><tr><th>Organism</th><th>Hip</th><th>Knee</th></tr></thead><tbody><tr><td>S. aureus</td><td>69%</td><td>54%</td></tr><tr><td>Coagulase-negative staphylococci</td><td>83%</td><td>73%</td></tr></tbody></table>
+      </details>
+      <p class="cite"><a href="https://pubmed.ncbi.nlm.nih.gov/34258321/" target="_blank" rel="noopener">Outcome of DAIR for staphylococcal hip and knee PJI, focused on rifampicin use: a systematic review and meta-analysis</a> (PMID 34258321).</p>
+    </div>
+
+    <div class="ev" id="ev-inform" hidden>
+      <p class="sub"><b>140 patients</b> with hip PJI randomized to one-stage vs two-stage revision. Functional outcomes were similar at 18 months, and one-stage patients improved earlier.</p>
+      <h3>Intraoperative complications</h3>
+      <div class="bars" id="informBars"></div>
+      <div class="callout small"><b>Read it carefully:</b> INFORM was <i>not</i> powered to show equivalent infection eradication. It supports one-stage exchange as a reasonable option in the right patient. It does not prove the two strategies cure infection equally.</div>
+      <details><summary>Table view</summary>
+        <table class="tv"><thead><tr><th>Arm</th><th>Intraoperative complications</th></tr></thead><tbody><tr><td>One-stage</td><td>8%</td></tr><tr><td>Two-stage</td><td>27%</td></tr></tbody></table>
+      </details>
+      <p class="cite">Blom AW, et al. <a href="https://www.bmj.com/content/379/bmj-2022-071281" target="_blank" rel="noopener">Clinical and cost effectiveness of single stage compared with two stage revision for hip PJI (INFORM)</a>. <i>BMJ</i> 2022.</p>
+    </div>
+    <div class="fac">For DATIPO, ask the room to predict the 12-week failure rate before hitting replay. For the meta-analysis, toggle “Knee only” and ask why knees might do worse (less soft-tissue envelope, more exposed hardware). For INFORM, quiz the difference between “not powered for” and “showed no difference.”</div>
+  </section>
+
+  <!-- 10 BACTEREMIA -->
+  <section class="film" id="s-blood" data-ch="Bacteremia">
+    <header><span class="num">10</span><h2>Don't forget the blood</h2></header>
+    <p class="sub">Back to our patient: MSSA in 2 of 2 blood culture sets plus an acutely painful 8-year-old hip. You're writing admission orders. Select everything you'd order, then submit.</p>
+    <div class="orders" id="orders"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" id="ordersSubmit">Submit orders</button><button class="btn sm" type="button" id="ordersReset">Clear</button></div>
+    <div class="feedback" id="ordersFb"></div>
+    <div class="fac">Point out that the PJI can be either the <i>source</i> or a <i>metastatic target</i>, and the workup is the same either way. Back pain in a patient with SAB is an epidural abscess until proven otherwise. Link to the 2026 IDSA/ESCMID SAB consensus statements for the full risk stratification.</div>
+  </section>
+
+  <!-- 11 AFTER SURGERY -->
+  <section class="film" id="s-after" data-ch="After the OR">
+    <header><span class="num">11</span><h2>After the OR: the follow-up questions</h2></header>
+    <div class="grid2">
+      <div>
+        <h3>A. Two-stage: reimplantation cultures are back</h3>
+        <p class="small muted">The spacer is out, a new hip is in, and the micro lab calls. Do you restart a full course?</p>
+        <div class="branch" id="reimpl">
+          <button class="opt" type="button" data-r="neg">All reimplantation cultures negative; wound and exam look great</button>
+          <button class="opt" type="button" data-r="mssa">MSSA grows again in several specimens</button>
+          <button class="opt" type="button" data-r="one">1 of 5 specimens grows a coagulase-negative staph; the rest are negative</button>
+        </div>
+        <div class="feedback" id="reimplFb"></div>
+      </div>
+      <div>
+        <h3>B. After DAIR: does this patient need suppression?</h3>
+        <p class="small muted">DAIR is done with curative intent, and most patients do <i>not</i> need lifelong antibiotics. Check any risk factors that apply.</p>
+        <div class="gate" id="supRisk">
+          <label class="chk"><input type="checkbox"> Delayed or incomplete debridement</label>
+          <label class="chk"><input type="checkbox"> Modular components could not be exchanged</label>
+          <label class="chk"><input type="checkbox"> Significant immunosuppression</label>
+          <label class="chk"><input type="checkbox"> Previous PJI treatment failure</label>
+          <label class="chk"><input type="checkbox"> Could not tolerate another surgery if this fails</label>
+          <label class="chk"><input type="checkbox"> Other substantial risk factors for recurrence</label>
+        </div>
+        <div class="light" aria-live="polite"><div class="lamp green" id="supLamp"></div><div id="supText"></div></div>
+      </div>
+    </div>
+    <h3 style="margin-top:22px">C. Suppression menu for MSSA</h3>
+    <p class="small muted">Typical adult suppressive dosing, assuming susceptibility and normal organ function. Adjust for renal function and tolerability. Tap a drug.</p>
+    <div class="sup-grid" id="supDrugs"></div>
+    <div class="card small" id="supDetail" style="margin-top:10px" aria-live="polite">The goal of suppression is <b>control, not cure</b>: preserve function and prevent symptomatic progression or recurrent bacteremia.</div>
+    <div class="callout red small"><b>Rifampin monotherapy: never.</b> Rifampin combinations are generally avoided for indefinite suppression.</div>
+    <div class="fac">For A, the key nuance: a lone coagulase-negative staph in one of five specimens is often a contaminant, but MSSA growing again is a red flag. For B, emphasize that the evidence for routine suppression after successful DAIR is limited, so this is shared decision-making, not a reflex.</div>
+  </section>
+
+  <!-- 12 CASE CLINIC -->
+  <section class="film" id="s-clinic" data-ch="Case clinic">
+    <header><span class="num">12</span><h2>Case clinic: pick the strategy</h2></header>
+    <p class="sub">Six patients, all with confirmed MSSA infection of a right THA. Choose the approach you'd favor.</p>
+    <div class="card case-card" id="clinicCard"></div>
+    <div class="scorebox" id="clinicScore" aria-label="Case clinic progress"></div>
+    <div class="fac">Split the room into “ortho” and “ID” teams; each team commits before the reveal. Case 2 is the opening case, so connect it back to the bacteremia workup.</div>
+  </section>
+
+  <!-- 13 CONSULT BUILDER -->
+  <section class="film" id="s-builder" data-ch="Consult builder">
+    <header><span class="num">13</span><h2>The six questions: build the consult</h2></header>
+    <div class="builder-top">
+      <p class="sub" style="margin:0">For a real patient, these six answers decide whether you're thinking about <b>6 weeks of cefazolin</b>, <b>3 months of rifampin-based combination therapy</b>, or <b>lifelong oral suppression</b>. Answer them, and the assessment &amp; plan writes itself.</p>
+      <div style="display:grid;gap:8px"><button class="btn" type="button" id="loadCase">⤓ Load the 2 a.m. case</button><button class="btn sm" type="button" id="copyNote">⧉ Copy note</button></div>
+    </div>
+    <div class="qgrid" id="qgrid" style="margin-top:16px"></div>
+    <div class="note" id="note" aria-live="polite"></div>
+    <p class="small muted" style="margin-top:8px">A teaching scaffold, not a decision tool. Real plans depend on susceptibilities, allergies, renal and hepatic function, interactions, endocarditis, and your ID and orthopedic teams.</p>
+    <div class="fac">Have a resident read the generated note out loud as if presenting to the attending, then ask the room what's missing. (Answers usually include allergies, renal dosing, OPAT logistics, and goals of care.)</div>
+  </section>
+
+  <!-- 14 QUIZ -->
+  <section class="film" id="s-quiz" data-ch="Quiz">
+    <header><span class="num">14</span><h2>Sign-out quiz</h2></header>
+    <div id="quiz"></div>
+    <div class="qz-score" id="quizScore" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <div class="refs">
+      <h3 style="color:var(--ink)">Sources</h3>
+      <ol>
+        <li>Osmon DR, et al. <a href="https://www.idsociety.org/practice-guideline/prosthetic-joint-infection/" target="_blank" rel="noopener">Diagnosis and management of prosthetic joint infection: clinical practice guidelines by the IDSA</a>. <i>Clin Infect Dis</i> 2013.</li>
+        <li><a href="https://jbji.copernicus.org/articles/10/101/2025/" target="_blank" rel="noopener">DAIR as curative strategy for acute periprosthetic hip and knee infections: a position paper of the EBJIS</a>. <i>J Bone Jt Infect</i> 2025.</li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11004930/" target="_blank" rel="noopener">Periprosthetic joint infection: current clinical challenges</a> (review).</li>
+        <li>Bernard L, et al. Antibiotic therapy for 6 or 12 weeks for prosthetic joint infection (DATIPO). <i>N Engl J Med</i> 2021.</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/34258321/" target="_blank" rel="noopener">Outcome of DAIR for staphylococcal hip and knee PJI, focused on rifampicin use: systematic review and meta-analysis</a>.</li>
+        <li>Blom AW, et al. <a href="https://www.bmj.com/content/379/bmj-2022-071281" target="_blank" rel="noopener">Single- vs two-stage revision for hip PJI (INFORM)</a>. <i>BMJ</i> 2022.</li>
+        <li><a href="https://www.idsociety.org/practice-guideline/staphylococcus-aureus-bacteremia/" target="_blank" rel="noopener">IDSA/ESCMID consensus statements on <i>Staphylococcus aureus</i> bacteremia</a>, 2026.</li>
+        <li><a href="https://www.idsociety.org/practice-guideline/outpatient-antimicrobial-parenteral-therapy" target="_blank" rel="noopener">IDSA 2018 clinical practice guideline for OPAT</a>.</li>
+        <li>Related on this site: <a href="/papers/oviva-2019/">OVIVA, oral vs IV antibiotics for bone and joint infection</a> · <a href="/seasoning-lab/antibiotic-failure/">Why do antibiotics fail?</a></li>
+      </ol>
+    </div>
+    <p>— the bug is easy, the hardware is not —</p>
+    <p style="margin-top:8px">Educational content for medical professionals. Not medical advice. Doses assume adult patients with normal renal and hepatic function. Verify against current guidelines and local ID consultation.</p>
+    <p style="margin-top:8px"><a href="/seasoning-lab/">‹ Back to the Seasoning Lab</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ---------- progress: a chapter counts once you interact with it ---------- */
+var sections=$$('section.film');
+var done={};
+var nav=$('#chapterNav');
+sections.forEach(function(s,i){
+  var li=document.createElement('li');
+  li.innerHTML='<a href="#'+s.id+'"><span class="dot"></span>'+String(i+1).padStart(2,'0')+' '+esc(s.dataset.ch)+'</a>';
+  nav.appendChild(li);
+});
+function mark(id){
+  if(done[id]) return; done[id]=1;
+  var a=$('#chapterNav a[href="#'+id+'"]'); if(a) a.classList.add('done');
+  $('#progressFill').style.width=(Object.keys(done).length/sections.length*100)+'%';
+}
+sections.forEach(function(s){
+  s.addEventListener('click',function(e){ if(e.target.closest('button,input,select,label,a')) mark(s.id); });
+  s.addEventListener('input',function(){ mark(s.id); });
+});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){
+      $$('#chapterNav a').forEach(function(a){a.classList.toggle('here',a.getAttribute('href')==='#'+e.target.id);});
+      var here=$('#chapterNav a.here'); if(here&&here.scrollIntoView){ var p=here.parentNode.parentNode.parentNode; p.scrollLeft=here.offsetLeft-p.clientWidth/2+here.clientWidth/2; }
+    }});
+  },{rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(function(s){io.observe(s);});
+}
+
+/* ---------- facilitator + reset ---------- */
+$('#notesToggle').addEventListener('click',function(){
+  var on=document.body.classList.toggle('notes');
+  this.classList.toggle('on',on); this.setAttribute('aria-pressed',on);
+  this.textContent='🎤 Facilitator mode: '+(on?'on':'off');
+});
+$('#resetBtn').addEventListener('click',function(){ location.hash=''; location.reload(); });
+
+/* ---------- tooltip ---------- */
+var tip=$('#tip');
+document.addEventListener('mousemove',function(e){
+  var t=e.target.closest('[data-tip]');
+  if(!t){tip.classList.remove('show');return;}
+  tip.innerHTML=t.getAttribute('data-tip'); tip.classList.add('show');
+  var x=e.clientX+14, y=e.clientY+14, w=tip.offsetWidth, h=tip.offsetHeight;
+  if(x+w>innerWidth-8) x=e.clientX-w-14; if(y+h>innerHeight-8) y=e.clientY-h-14;
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+});
+
+/* ---------- the hip radiograph (one drawing, reused three times) ---------- */
+function rng(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280;};}
+var BIO=(function(){
+  var r=rng(7), pts=[], i, t;
+  for(i=0;i<22;i++){ t=Math.PI+Math.PI*(i+0.5)/22; pts.push([150+63*Math.cos(t)+(r()-.5)*4,150+63*Math.sin(t)+(r()-.5)*4]); }
+  for(i=0;i<16;i++){ t=i/15; pts.push([226-10*t+(r()-.5)*4+3,240+165*t]); }
+  for(i=0;i<16;i++){ t=i/15; pts.push([186+16*t-(r()-.5)*4-3,250+155*t]); }
+  for(i=0;i<8;i++){ t=i/7; pts.push([166+36*t+(r()-.5)*6,152+50*t+(r()-.5)*6]); }
+  for(i=0;i<8;i++){ t=Math.PI*(0.15+0.7*i/7); pts.push([150+44*Math.cos(t+Math.PI),150+44*Math.sin(t+Math.PI)]); }
+  return pts.map(function(p){return {x:p[0].toFixed(1),y:p[1].toFixed(1),th:1+Math.floor(r()*4),rr:2+r()*2.6,zone:p[1]<200&&p[0]<215?'cup':'stem'};});
+})();
+function hipSVG(id,labels){
+  var bio=BIO.map(function(b){return '<circle cx="'+b.x+'" cy="'+b.y+'" r="'+b.rr.toFixed(1)+'" data-th="'+b.th+'" data-zone="'+b.zone+'" opacity="0"/>';}).join('');
+  var lb=labels?
+    '<line class="lbl-line" x1="96" y1="96" x2="40" y2="30"/><text class="lbl" x="6" y="24">SHELL</text>'+
+    '<line class="lbl-line" x1="112" y1="128" x2="40" y2="196"/><text class="lbl" x="6" y="210">LINER</text>'+
+    '<line class="lbl-line" x1="150" y1="150" x2="96" y2="250"/><text class="lbl" x="58" y="264">HEAD</text>'+
+    '<line class="lbl-line" x1="214" y1="320" x2="268" y2="330"/><text class="lbl" x="252" y="346">STEM</text>':'';
+  return '<svg class="hip" id="'+id+'" viewBox="0 0 300 430" role="img" aria-label="Schematic radiograph of a total hip arthroplasty">'+
+    '<defs><radialGradient id="metalGrad" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9d7df"/><stop offset="1" stop-color="#7f97a3"/></radialGradient></defs>'+
+    '<g class="bone" data-part="bone"><path d="M0,60 C70,40 120,55 150,62 C185,55 235,38 300,58 L300,150 C268,160 240,175 222,168 L210,150 L90,150 L78,168 C58,175 30,160 0,150 Z"/>'+
+    '<path d="M140,205 C150,190 180,182 205,172 C222,160 246,158 252,178 C258,205 246,240 242,270 L240,425 L172,425 L170,290 C168,255 160,228 140,205 Z"/></g>'+
+    '<g class="part" data-part="stem"><path d="M150,158 L162,140 L210,198 L194,214 Z"/><path d="M192,204 C206,200 222,214 226,240 L216,405 C215,416 203,416 202,405 L186,250 C184,232 186,214 192,204 Z"/></g>'+
+    '<g class="spacer"><path d="M195,206 C207,203 219,216 222,240 L214,360 C213,370 205,370 204,360 L190,250 C188,232 189,214 195,206 Z"/><path d="M152,158 L163,143 L207,199 L195,210 Z"/><circle cx="150" cy="150" r="42"/></g>'+
+    '<g class="part" data-part="shell"><path d="M88,150 A62,62 0 0 1 212,150 L203,150 A53,53 0 0 0 97,150 Z"/></g>'+
+    '<g class="part" data-part="liner"><path d="M97,150 A53,53 0 0 1 203,150 L193,150 A43,43 0 0 0 107,150 Z"/></g>'+
+    '<g class="part" data-part="head"><circle cx="150" cy="150" r="41"/></g>'+
+    '<g class="bio">'+bio+'</g>'+lb+
+    '<text class="stamp" x="292" y="22" text-anchor="end" fill="#8aa1ad" id="'+id+'-stamp">R</text>'+
+  '</svg>';
+}
+function setBio(svg,level,keep){ /* keep: 'all' | 'stem' | 'none' */
+  $$('.bio circle',svg).forEach(function(c){
+    var on=+c.dataset.th<=level && (keep==='all' || (keep==='stem'&&c.dataset.zone==='stem' && +c.dataset.th<=2) || (keep==='cupstem'));
+    c.setAttribute('opacity',on?(.45+level*.12).toFixed(2):'0');
+  });
+}
+$('#heroFilm').innerHTML=hipSVG('hipHero',false);
+$('#anatFilm').innerHTML=hipSVG('hipAnat',true);
+$('#stratFilm').innerHTML=hipSVG('hipStrat',false);
+setBio($('#hipHero'),3,'all');
+/* hero biofilm breathes slowly */
+(function(){var lv=1,dir=1,h=$('#hipHero');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;setInterval(function(){lv+=dir;if(lv>=4||lv<=1)dir=-dir;setBio(h,lv,'all');},1400);})();
+
+/* ---------- 01 case poll ---------- */
+function poll(container,fb,onDone){
+  $$('.opt',container).forEach(function(b){
+    b.addEventListener('click',function(){
+      if(container.dataset.done) return; container.dataset.done='1';
+      $$('.opt',container).forEach(function(o){o.disabled=true; if(o.dataset.ok==='1') o.classList.add('right'); else if(o!==b) o.classList.add('dim');});
+      if(b.dataset.ok!=='1') b.classList.add('wrong');
+      if(fb) fb.classList.add('show');
+      if(onDone) onDone(b.dataset.ok==='1');
+    });
+  });
+}
+poll($('#casePoll'),$('#caseFb'));
+
+/* ---------- 02 anatomy ---------- */
+var PARTS={
+  shell:{t:'Acetabular shell (cup)',k:'FIXED',c:'bad',d:'A metal hemisphere anchored in the pelvis by bone ingrowth (or cement). In DAIR a well-fixed shell is <b>retained</b>. Removing it sacrifices pelvic bone stock, which is why surgeons are reluctant unless it is loose or the infection is chronic.'},
+  liner:{t:'Polyethylene liner',k:'MODULAR',c:'good',d:'The plastic bearing that snaps into the shell. <b>Exchanged during DAIR</b>: it removes a biofilm-coated surface and lets the surgeon debride behind it, an otherwise inaccessible space.'},
+  head:{t:'Femoral head',k:'MODULAR',c:'good',d:'The metal or ceramic ball seated on the stem\'s taper (trunnion). <b>Exchanged during DAIR</b>. Taking it off exposes the taper and neck for debridement.'},
+  stem:{t:'Femoral stem',k:'FIXED',c:'bad',d:'Anchored in the femoral canal. Retained in DAIR <b>only if well fixed</b>. A <b>loose</b> stem means bacteria live in the interface, and retention will fail. Loose = exchange.'},
+  bone:{t:'Bone & soft tissue',k:'THE TERRAIN',c:'info',d:'Bone stock and soft-tissue coverage often decide between one-stage, two-stage, and resection. Good bone and healthy tissue favor one-stage; extensive loss or a draining sinus pushes toward two-stage or, rarely, resection (Girdlestone).'}
+};
+function selectPart(p){
+  var svg=$('#hipAnat');
+  $$('.part',svg).forEach(function(g){g.classList.toggle('sel',g.dataset.part===p);});
+  $$('#partBtns .btn').forEach(function(b){b.classList.toggle('on',b.dataset.part===p);});
+  var P=PARTS[p];
+  $('#partInfo').innerHTML='<span class="tag '+P.c+'">'+P.k+'</span><h3 style="margin-top:8px">'+P.t+'</h3><p>'+P.d+'</p>';
+}
+$$('#partBtns .btn').forEach(function(b){b.addEventListener('click',function(){selectPart(b.dataset.part);});});
+$$('#hipAnat .part, #hipAnat .bone').forEach(function(g){g.style.cursor='pointer';g.addEventListener('click',function(){selectPart(g.dataset.part);mark('s-hardware');});});
+var BIOSTAGES=[
+  '<b>Day 0.</b> The implant goes in sterile (hopefully). Most early PJIs start with bacteria introduced at surgery.',
+  '<b>Hours to days.</b> Bacteria land on metal and polyethylene and adhere. They are still mostly planktonic and susceptible.',
+  '<b>Days.</b> Microcolonies form and start secreting matrix. Antibiotics still reach many cells. <span style="color:var(--green)">This is the DAIR window.</span>',
+  '<b>Weeks.</b> The biofilm matures. Dormant “persister” cells tolerate antibiotics <i>regardless of the MIC</i>. Retention gets much harder.',
+  '<b>Chronic.</b> A mature, established biofilm. Antibiotics alone essentially never cure it. The implant usually needs to come out (exchange), or the goal shifts to suppression.'
+];
+function bioUpdate(){var v=+$('#bioSlider').value;setBio($('#hipAnat'),v,'all');$('#bioText').innerHTML=BIOSTAGES[v];}
+$('#bioSlider').addEventListener('input',bioUpdate); bioUpdate();
+
+/* ---------- 03 two clocks ---------- */
+var IMPL=[[3,'3 days'],[7,'1 week'],[14,'2 weeks'],[21,'3 weeks'],[28,'4 weeks'],[42,'6 weeks'],[60,'2 months'],[90,'3 months'],[180,'6 months'],[365,'1 year'],[730,'2 years'],[1825,'5 years'],[2920,'8 years'],[3650,'10 years'],[5475,'15 years']];
+var SYM=[[1,'1 day'],[2,'2 days'],[3,'3 days'],[5,'5 days'],[7,'1 week'],[10,'10 days'],[14,'2 weeks'],[21,'3 weeks'],[28,'4 weeks'],[42,'6 weeks'],[60,'2 months'],[90,'3 months'],[180,'6 months']];
+function clocks(){
+  var iEl=$('#implantSlider'), sEl=$('#symSlider');
+  var imp=IMPL[+iEl.value], sym=SYM[+sEl.value];
+  if(sym[0]>imp[0]){ /* symptoms can't predate the implant */
+    var k=0; while(k<SYM.length-1 && SYM[k+1][0]<=imp[0]) k++; sEl.value=k; sym=SYM[k];
+  }
+  var fine=$('#wasFine').checked, d=imp[0], s=sym[0];
+  $('#implantVal').textContent=imp[1]; $('#symVal').textContent=sym[1];
+  var frac=Math.max(.06,Math.min(1,Math.log(1+s)/Math.log(1+d)*(d<60?1:.6)));
+  if(d<=s) frac=1;
+  $('#lbSym').style.width=(frac*100)+'%'; $('#lbSymLbl').textContent=sym[1]+' of symptoms';
+  var name,text,col;
+  if(d<=30 && s<21){name='Early postoperative PJI';col='var(--green)';text='Infection within about the first month after surgery, usually seeded in the OR. Biofilm is young. <b>Classic DAIR territory</b>, if the components are stable.';}
+  else if(s<21 && fine){name='Acute hematogenous PJI';col='var(--amber)';text='A well-functioning hip seeded through the bloodstream (here, a likely MSSA bacteremia). The prosthesis is old, but the <b>infection is new</b>, so DAIR can still be considered. Staphylococcal hematogenous infections carry a higher failure risk. <b>Work up the bacteremia.</b>';}
+  else if(!fine && d>30){name='Chronic (low-grade) PJI';col='var(--red)';text='Pain or dysfunction since the index surgery suggests an indolent infection, often from organisms seeded at implantation, with a mature biofilm. Think <b>exchange</b> (one- or two-stage), not retention.';}
+  else {name='Chronic PJI';col='var(--red)';text='Symptoms for 3 weeks or more mean an established biofilm. Retention rarely cures. Think <b>one- or two-stage exchange</b>, or suppression if the patient isn\'t a surgical candidate.';}
+  $('#clsName').textContent=name; $('#clsName').style.color=col; $('#clsText').innerHTML=text;
+  var g=$$('#winGauge i'), wn, wt, wc;
+  if(!fine && d>30){wn='Not applicable';wc='var(--red)';wt='The real onset was likely at surgery, so the window has long closed.';g.forEach(function(x){x.style.background='var(--film-3)';});}
+  else if(s<7){wn='Ideal: under 7 days';wc='var(--green)';wt='Best chance of success with DAIR. Call ortho <b>today</b>.';}
+  else if(s<21){wn='Possible: 1–3 weeks';wc='var(--amber)';wt='DAIR is still generally feasible, but success falls as the biofilm matures.';}
+  else {wn='Closed: over 3 weeks';wc='var(--red)';wt='Outside the usual DAIR window. Retention is unfavorable.';}
+  $('#winName').textContent=wn; $('#winName').style.color=wc; $('#winText').innerHTML=wt;
+  if(fine||d<=30){var n=s<7?1:s<21?2:3, cols=['var(--green)','var(--amber)','var(--red)'];g.forEach(function(x,i){x.style.background=i<n?cols[n-1]:'var(--film-3)';});}
+}
+['#implantSlider','#symSlider','#wasFine'].forEach(function(s){$(s).addEventListener('input',clocks);});
+clocks();
+
+/* ---------- 04 flips ---------- */
+$$('#flips .flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on');});});
+
+/* ---------- 05 DAIR candidacy ---------- */
+var FACTORS=[
+  {k:'sym',n:'Symptom duration',s:'Ideally under 7 days, generally under 3 weeks',f:'< 3 weeks',u:'≥ 3 weeks',w:2,flag:'Symptoms ≥3 weeks: mature biofilm.'},
+  {k:'fix',n:'Implant fixation',s:'From imaging and the surgeon\'s exam in the OR',f:'Well fixed',u:'Loose',w:3,flag:'Loose components: retention is off the table.'},
+  {k:'sinus',n:'Sinus tract',s:'A tract communicating with the joint',f:'Absent',u:'Present',w:2,flag:'Sinus tract: implies a chronic, established infection.'},
+  {k:'soft',n:'Soft tissue',s:'Coverage and wound health',f:'Healthy',u:'Compromised',w:1,flag:'Poor soft tissue: limits debridement and healing.'},
+  {k:'org',n:'Organism and options',s:'Susceptible, with a biofilm-active drug the patient can take',f:'Good options',u:'Limited',w:1,flag:'No usable biofilm-active option (e.g., rifampin not possible).'},
+  {k:'bact',n:'Bacteremia',s:'If present, does it clear quickly?',f:'None / cleared',u:'Persistent',w:2,flag:'Persistent bacteremia: uncontrolled source, so find it first.'},
+  {k:'prior',n:'Previous treatment',s:'First episode, or a prior failed DAIR?',f:'First episode',u:'Prior failed DAIR',w:2,flag:'Prior failed DAIR: a repeat DAIR does poorly.'}
+];
+var fstate={};
+FACTORS.forEach(function(F){
+  fstate[F.k]='f';
+  var row=document.createElement('div'); row.className='factor';
+  row.innerHTML='<div class="fname">'+F.n+'<small>'+F.s+'</small></div><div class="seg" role="group" aria-label="'+F.n+'"><button type="button" class="f" aria-pressed="true">'+F.f+'</button><button type="button" class="u" aria-pressed="false">'+F.u+'</button></div>';
+  var b=$$('button',row);
+  b[0].addEventListener('click',function(){fstate[F.k]='f';b[0].setAttribute('aria-pressed','true');b[1].setAttribute('aria-pressed','false');dairUpdate();});
+  b[1].addEventListener('click',function(){fstate[F.k]='u';b[1].setAttribute('aria-pressed','true');b[0].setAttribute('aria-pressed','false');dairUpdate();});
+  $('#factors').appendChild(row);
+});
+function dairUpdate(){
+  var score=0,flags=[],hard=false;
+  FACTORS.forEach(function(F){ if(fstate[F.k]==='u'){score+=F.w;flags.push(F.flag); if(F.w>=3) hard=true;} });
+  var pos=Math.min(1,score/6); if(hard) pos=Math.max(pos,.92);
+  $('#needle').style.left='calc('+(pos*100)+'% - 2px)';
+  var t,x,c;
+  if(score===0){t='Good DAIR candidate';c='var(--green)';x='Call orthopedics now. DAIR is time-sensitive. Plan for head and liner exchange, multiple deep cultures, then ~12 weeks of therapy with rifampin if feasible.';}
+  else if(hard){t='Retention will fail';c='var(--red)';x='A loose implant cannot be salvaged by debridement. This is exchange territory (one- or two-stage), or suppression if the patient cannot have surgery.';}
+  else if(score<=2){t='Borderline';c='var(--amber)';x='DAIR may still be reasonable, but the failure risk is higher. Have an explicit conversation with ortho and the patient, and consider suppression afterward.';}
+  else {t='Think exchange';c='var(--red)';x='Several unfavorable features. Retention is unlikely to cure. Favor one- or two-stage exchange if the patient is a surgical candidate, or chronic suppression if not.';}
+  $('#vTitle').textContent=t; $('#vTitle').style.color=c; $('#vText').textContent=x;
+  $('#vFlags').innerHTML=flags.map(function(f){return '<li>'+f+'</li>';}).join('');
+}
+dairUpdate();
+
+/* ---------- 06 strategies ---------- */
+var STRAT={
+  dair:{name:'DAIR',goal:'Cure',dur:'12 weeks',rif:'Yes, if feasible',
+    steps:['Open the joint and perform extensive irrigation and debridement','Remove infected and necrotic tissue, including synovectomy','Exchange the femoral head and polyethylene liner','Retain the well-fixed femoral stem and acetabular shell','Send multiple deep operative cultures'],
+    med:'Biofilm stays on the retained shell and stem, which is why DAIR gets a biofilm-active drug (rifampin) and a long course. Best for early postoperative or acute hematogenous infection with stable components, ideally within 7 days of symptoms.',
+    ev:'DAIR success with <i>S. aureus</i>: 69% in hips and 54% in knees (pooled data).'},
+  one:{name:'One-stage exchange',goal:'Cure',dur:'6–12 weeks (traditionally 3 months for staph)',rif:'Often',
+    steps:['Remove the entire prosthesis and any cement','Perform extensive debridement','Implant a completely new prosthesis in the same operation'],
+    med:'The ideal candidate has a known, susceptible organism before surgery (like MSSA), good soft tissue and bone stock, effective antibiotic options, and an experienced revision surgeon. It\'s a reasonable option for <b>chronic MSSA hip PJI with favorable anatomy</b>.',
+    ev:'INFORM (BMJ 2022, n=140): similar function at 18 months, earlier improvement, and fewer intraoperative complications (8% vs 27%) than two-stage. Not powered for equivalent eradication.'},
+  two:{name:'Two-stage exchange',goal:'Cure',dur:'~6 weeks after explant',rif:'Generally unnecessary',
+    steps:['<b>Stage 1:</b> remove the entire prosthesis and cement, debride, and obtain deep cultures','Place an antibiotic-impregnated cement spacer (articulating when feasible)','Treat with ~6 weeks of systemic therapy (cefazolin 2 g IV q8h for MSSA)','<b>Stage 2:</b> once infection appears controlled, remove the spacer, re-debride, re-culture, and implant a new prosthesis'],
+    med:'Traditionally the US standard for chronic PJI, especially with a sinus tract, loose components, or tissue compromise. Because all infected hardware is removed, rifampin is generally unnecessary. No single test confirms eradication before reimplantation. The decision combines wound healing, exam, inflammatory marker trends, and sometimes aspiration.',
+    ev:'An antibiotic-free interval before reimplantation is traditional, but whether it is necessary remains controversial.'},
+  res:{name:'Permanent resection (Girdlestone)',goal:'Cure',dur:'4–6 weeks',rif:'Generally no',
+    steps:['Remove the prosthesis','Debride','Do <b>not</b> reconstruct: leave the hip without a joint replacement'],
+    med:'For multiple failed revisions, severe bone loss, poor soft tissue, prohibitive operative risk for reconstruction, or limited baseline mobility. The trade-off is major functional loss: leg shortening, instability, and difficulty walking. Chronic suppression is usually unnecessary if source control is achieved.',
+    ev:'Pathogen-directed therapy for 4–6 weeks after adequate resection.'},
+  sup:{name:'Chronic suppression',goal:'Control',dur:'Indefinite, often lifelong',rif:'Generally no',
+    steps:['No curative surgery: the infected prosthesis stays in','Initial directed treatment as clinically indicated','Then indefinite oral suppression (for MSSA: cephalexin or cefadroxil)'],
+    med:'For the frail patient with prohibitive surgical risk, a patient who declines revision, multiple prior failures, or when further surgery would cost unacceptable function. The goal is to <b>preserve function and prevent progression or recurrent bacteremia</b>, not to cure. This is different from DAIR.',
+    ev:'Rifampin monotherapy should never be used. Rifampin combinations are generally avoided for indefinite suppression.'}
+};
+var curStrat='dair', curStage=1;
+function hipState(svg,s,stage){
+  var parts={}; $$('.part',svg).forEach(function(g){parts[g.dataset.part]=g; g.classList.remove('gone','new','sel');});
+  var sp=$('.spacer',svg); sp.classList.remove('on');
+  var stamp=$('#'+svg.id+'-stamp');
+  if(s==='dair'){parts.head.classList.add('new');parts.liner.classList.add('new');setBio(svg,2,'stem');stamp.textContent='HEAD + LINER EXCHANGED';}
+  else if(s==='one'){['head','liner','shell','stem'].forEach(function(p){parts[p].classList.add('new');});setBio(svg,0,'none');stamp.textContent='ALL NEW · SAME DAY';}
+  else if(s==='two'){
+    if(stage===1){['head','liner','shell','stem'].forEach(function(p){parts[p].classList.add('gone');});sp.classList.add('on');setBio(svg,0,'none');stamp.textContent='SPACER IN';}
+    else {['head','liner','shell','stem'].forEach(function(p){parts[p].classList.add('new');});setBio(svg,0,'none');stamp.textContent='REIMPLANTED';}
+  }
+  else if(s==='res'){['head','liner','shell','stem'].forEach(function(p){parts[p].classList.add('gone');});setBio(svg,0,'none');stamp.textContent='NO PROSTHESIS';}
+  else if(s==='sup'){setBio(svg,4,'all');stamp.textContent='RETAINED · SUPPRESSED';}
+}
+function renderStrat(){
+  var S=STRAT[curStrat];
+  $$('#stratTabs .tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.s===curStrat);});
+  $('#stageBtns').hidden=curStrat!=='two';
+  $$('#stageBtns .btn').forEach(function(b){b.classList.toggle('on',+b.dataset.st===curStage);});
+  hipState($('#hipStrat'),curStrat,curStage);
+  $('#stratBody').innerHTML='<h3>'+S.name+'</h3>'+
+    '<div class="facts"><div class="fact"><small>Goal</small><b style="color:'+(S.goal==='Cure'?'var(--green)':'var(--amber)')+'">'+S.goal+'</b></div><div class="fact"><small>Typical duration</small><b>'+S.dur+'</b></div><div class="fact"><small>Rifampin?</small><b>'+S.rif+'</b></div></div>'+
+    '<span class="mono muted small">WHAT ORTHO DOES</span><ol class="steps">'+S.steps.map(function(x,i){return '<li style="animation-delay:'+(i*.08)+'s">'+x+'</li>';}).join('')+'</ol>'+
+    '<p>'+S.med+'</p><div class="callout cy small">'+S.ev+'</div>'+
+    '<p style="margin-top:12px"><button class="btn sm" type="button" data-goto="'+curStrat+'">See this antibiotic timeline ↓</button></p>';
+  var g=$('#stratBody [data-goto]'); g.addEventListener('click',function(){ $('#tlStrat').value=g.dataset.goto; renderTL(); $('#s-timeline').scrollIntoView({behavior:'smooth'}); mark('s-timeline'); });
+}
+$$('#stratTabs .tab').forEach(function(t){t.addEventListener('click',function(){curStrat=t.dataset.s;curStage=1;renderStrat();});});
+$$('#stageBtns .btn').forEach(function(b){b.addEventListener('click',function(){curStage=+b.dataset.st;renderStrat();});});
+renderStrat();
+
+/* ---------- 07 antibiotic timeline ---------- */
+var MAXW=16, INF=2; /* weeks on the axis + an "indefinite" tail */
+function pct(w){return (Math.min(w,MAXW+INF)/(MAXW+INF)*100);}
+function bar(from,to,cls,label,tipText,range){return {from:from,to:to,cls:cls,label:label||'',tip:tipText,range:!!range};}
+function planTL(s,era,rif,bact){
+  var rows=[],marks=[],notes=[];
+  var early=era==='ebjis' && !bact;
+  var cef='Cefazolin 2 g IV q8h<br><span class="muted">Nafcillin or oxacillin are alternatives.</span>';
+  if(era==='ebjis'&&bact) notes.push({w:1,t:'<b>Bacteremia overrides the early-oral pathway.</b> Concurrent MSSA bacteremia, or another deep focus, can substantially change the IV plan. Don\'t apply an uncomplicated-bacteremia or routine early-oral PJI pathway.'});
+  if(s==='dair'||s==='one'){
+    marks.push({at:0,l:s==='dair'?'DAIR':'One-stage exchange'});
+    var iv=early?[bar(0,1,'c-iv','IV',cef+'<br>~1 week in suitable patients (EBJIS 2025)')]:[bar(0,2,'c-iv','IV',cef+'<br>IDSA: 2–6 weeks IV'),bar(2,6,'c-iv','',cef+'<br>Anywhere from 2 to 6 weeks (IDSA); longer if bacteremia dictates',true)];
+    rows.push({l:'IV β-lactam',sub:'cefazolin',bars:iv});
+    var oralStart=early?1:2;
+    if(rif==='yes'){
+      var rstart=bact?1.2:0.5;
+      rows.push({l:'Rifampin',sub:'300–450 mg PO BID',bars:[bar(rstart,12,'c-rif','rifampin','Rifampin 300–450 mg PO BID, added once debridement is done, cultures have cleared, the wound is dry, and a companion is on board.'+(bact?'<br><b>Delayed until blood cultures clear.</b>':''))]});
+      if(bact) marks.push({at:1.2,l:'BCx cleared → add rifampin'});
+      var ob=early?[bar(1,12,'c-oral','levofloxacin + rifampin','Levofloxacin 750 mg PO daily + rifampin (if FQ-susceptible)')]:[bar(2,6,'c-oral','','Oral switch somewhere between weeks 2 and 6',true),bar(6,12,'c-oral','levofloxacin + rifampin','Levofloxacin 750 mg PO daily + rifampin, to complete ~12 weeks total')];
+      if(s==='one'){ob[ob.length-1]=bar(early?1:6,6,'c-oral','oral combo','Oral companion + rifampin');ob.push(bar(6,12,'c-oral','to 12 wk?','Traditionally 3 months total for staph. Growing evidence that 6 weeks may be enough in selected patients after a complete one-stage exchange (DATIPO subgroup, underpowered).',true));
+        if(early) ob=[ob[ob.length-2],ob[ob.length-1]];}
+      rows.push({l:'Oral companion',sub:'e.g., levofloxacin 750 mg daily',bars:ob});
+    } else {
+      rows.push({l:'Rifampin',sub:'not possible',bars:[],empty:'— not used —'});
+      rows.push({l:'Oral anti-staph agent',sub:'e.g., cephalexin, cefadroxil',bars:[bar(oralStart,12,'c-oral','oral, to ~12 wk total','Pathogen-directed oral therapy. The author favors ~12 weeks of total active therapy after DAIR even without rifampin; the optimal rifampin-free regimen is less well established.')]});
+      notes.push({w:1,t:'<b>No rifampin?</b> The older IDSA alternative is 4–6 weeks of pathogen-directed IV therapy. Given DATIPO, many ID physicians still aim for <b>~12 weeks of total active therapy</b> after DAIR and consider suppression afterward in high-risk cases.'});
+    }
+    if(s==='dair') rows.push({l:'Suppression?',sub:'only if high risk',bars:[bar(12,MAXW+INF,'c-sup','consider if high risk','Not routine. Consider after delayed or incomplete debridement, no modular exchange, immunosuppression, prior failure, or inability to tolerate another surgery.',true)]});
+    notes.push({t:s==='dair'?'Total ≈ <b>12 weeks</b> for a hip (IDSA: a total of 3 months for a hip). DATIPO: 6 weeks failed noninferiority, driven largely by DAIR patients.':'One-stage: the traditional IDSA plan mirrors DAIR (cefazolin + rifampin for 2–6 weeks, then oral + rifampin to 3 months). The evidence for rifampin is less compelling here than with retained infected hardware.'});
+  }
+  else if(s==='two'){
+    marks.push({at:0,l:'Stage 1: explant + spacer'});
+    marks.push({at:9,l:'Stage 2: reimplant (timing individualized)'});
+    rows.push({l:'IV β-lactam',sub:'cefazolin',bars:early?[bar(0,1,'c-iv','IV',cef),]:[bar(0,6,'c-iv','cefazolin × 6 weeks',cef+'<br>~6 weeks, adjusted for renal function')]});
+    if(early) rows.push({l:'Oral step-down',sub:'highly bioavailable',bars:[bar(1,6,'c-oral','oral to 6 wk','Highly bioavailable oral therapy may be appropriate in selected patients.')]});
+    rows.push({l:'Rifampin',sub:'',bars:[],empty:'— generally unnecessary after complete explant —'});
+    rows.push({l:'Antibiotic holiday',sub:'traditional, debated',bars:[bar(6,9,'c-none','off antibiotics?','A traditional antibiotic-free interval before reimplantation. Whether it is necessary remains controversial.',true)]});
+    rows.push({l:'After reimplant',sub:'depends on cultures',bars:[bar(9,12,'c-oral','?','Negative reimplant cultures: another full therapeutic course is generally unnecessary (some centers give a short oral course). Positive MSSA: further directed treatment.',true)]});
+    notes.push({t:'Reimplant only once the infection appears controlled: a healed wound, a reassuring exam, and inflammatory markers trending down. No single test confirms eradication. See station 11A for culture results.'});
+  }
+  else if(s==='res'){
+    marks.push({at:0,l:'Resection arthroplasty'});
+    rows.push({l:'Pathogen-directed',sub:'cefazolin for MSSA',bars:early?[bar(0,1,'c-iv','IV',cef),bar(1,4,'c-oral','oral','Oral step-down in selected patients'),bar(4,6,'c-oral','','4–6 weeks total',true)]:[bar(0,4,'c-iv','cefazolin',cef),bar(4,6,'c-iv','','4–6 weeks total',true)]});
+    rows.push({l:'Rifampin',sub:'',bars:[],empty:'— generally unnecessary —'});
+    rows.push({l:'Suppression',sub:'',bars:[],empty:'— usually unnecessary with adequate source control —'});
+  }
+  else if(s==='sup'){
+    marks.push({at:0,l:'Decision: no curative surgery'});
+    rows.push({l:'Initial directed',sub:'as clinically indicated',bars:[bar(0,bact?6:4,'c-iv','induction','Initial pathogen-directed treatment as clinically indicated, driven by bacteremia, sepsis, or an abscess. Duration is individualized.',true)]});
+    rows.push({l:'Oral suppression',sub:'cefadroxil 500 mg BID',bars:[bar(bact?6:4,MAXW+INF,'c-sup','cefadroxil or cephalexin → indefinitely','Cefadroxil 500 mg PO BID or cephalexin 500 mg PO TID–QID, indefinitely (often lifelong). Adjust for renal function.')]});
+    rows.push({l:'Rifampin',sub:'',bars:[],empty:'— avoid for indefinite suppression; never monotherapy —'});
+    notes.push({t:'The goal is <b>control</b>: preserve function and prevent symptomatic progression or recurrent bacteremia.'});
+  }
+  if(bact) notes.push({w:1,t:'<b>Bacteremia to-dos:</b> repeat blood cultures until clear, TTE (TEE when indicated), look for metastatic foci, and reassess source control if cultures stay positive. See station 10.'});
+  return {rows:rows,marks:marks,notes:notes};
+}
+function renderTL(){
+  var P=planTL($('#tlStrat').value,$('#tlEra').value,$('#tlRif').value,$('#tlBact').value==='yes');
+  var h='';
+  P.rows.forEach(function(r){
+    h+='<div class="g-row"><div class="g-label">'+r.l+(r.sub?'<small>'+r.sub+'</small>':'')+'</div><div class="g-track">';
+    if(!r.bars.length) h+='<div class="g-empty" style="line-height:40px">'+(r.empty||'')+'</div>';
+    r.bars.forEach(function(b){
+      var tail=b.to>MAXW?' → ∞':'';
+      h+='<div class="g-bar '+b.cls+(b.range?' range':'')+'" style="left:'+pct(b.from)+'%;width:'+Math.max(1.2,pct(b.to)-pct(b.from))+'%" data-tip="<b>wk '+b.from+'–'+(b.to>MAXW?'∞':b.to)+'</b><br>'+b.tip.replace(/"/g,'&quot;')+'">'+b.label+tail+'</div>';
+    });
+    h+='</div></div>';
+  });
+  var ticks=''; for(var w=0;w<=MAXW;w+=2) ticks+='<span style="left:'+pct(w)+'%">'+w+'</span>';
+  ticks+='<span style="left:'+pct(MAXW+INF-.4)+'%">∞</span>';
+  h+='<div class="g-axis"><div class="mono muted small">weeks →</div><div class="g-ticks">'+ticks+'</div></div>';
+  var pad=P.marks.length*16+6;
+  var grid='<div class="g-grid" style="top:'+pad+'px">'; for(w=0;w<=MAXW;w+=2) grid+='<i style="left:'+pct(w)+'%"></i>'; grid+='</div>';
+  var marks='<div class="g-grid" style="top:'+pad+'px">'+P.marks.map(function(m,i){return '<div class="g-mark" style="left:'+pct(m.at)+'%;bottom:0"><span style="top:'+(-(P.marks.length-i)*16)+'px'+(m.at>MAXW*0.6?';left:auto;right:4px':'')+'">'+m.l+'</span></div>';}).join('')+'</div>';
+  $('#gantt').innerHTML=grid+h+marks; $('#gantt').style.paddingTop=pad+'px';
+  $('#tlNotes').innerHTML=P.notes.map(function(n){return '<li class="'+(n.w?'warn':'')+'">'+n.t+'</li>';}).join('');
+}
+['#tlStrat','#tlEra','#tlRif','#tlBact'].forEach(function(s){$(s).addEventListener('change',renderTL);});
+renderTL();
+
+/* ---------- 08 rifampin ---------- */
+var RIFS=[
+  {t:'DAIR with retained stem and shell',b:'use',x:'Preferred if feasible. Biofilm remains on retained hardware.'},
+  {t:'One-stage exchange',b:'use',x:'Reasonable and guideline-supported, though the evidence is less compelling than with retained hardware.'},
+  {t:'Two-stage after complete explant',b:'no',x:'Usually unnecessary: the infected hardware is gone. Some centers use it in selected high-risk staphylococcal cases.'},
+  {t:'Permanent resection',b:'no',x:'Generally unnecessary once the hardware is removed.'},
+  {t:'Lifelong oral suppression',b:'avoid',x:'Generally avoided for indefinite suppression. Never monotherapy.'},
+  {t:'Active, uncontrolled MSSA bacteremia',b:'avoid',x:'Delay it: a high bacterial burden selects for rifampin resistance. Add it once cultures clear.'}
+];
+var picked=null, placed={};
+function rifRender(){
+  var pool=$('#rifChips'); pool.innerHTML='';
+  $$('#rifBins .bin .chips').forEach(function(c){c.innerHTML='';});
+  RIFS.forEach(function(r,i){
+    var c=document.createElement('button'); c.type='button'; c.className='chip'+(picked===i?' picked':''); c.textContent=r.t; c.dataset.i=i;
+    c.addEventListener('click',function(e){e.stopPropagation(); picked=(picked===i?null:i); rifRender();});
+    if(placed[i]) $('#rifBins .bin[data-bin='+placed[i]+'] .chips').appendChild(c); else pool.appendChild(c);
+  });
+  $$('#rifBins .bin').forEach(function(b){b.classList.toggle('armed',picked!==null);});
+  if(!pool.children.length) pool.innerHTML='<span class="muted small">All sorted. Hit Check.</span>';
+}
+$$('#rifBins .bin').forEach(function(b){b.addEventListener('click',function(){ if(picked===null) return; placed[picked]=b.dataset.bin; picked=null; $('#rifSortFb').classList.remove('show'); rifRender(); });});
+$('#rifCheck').addEventListener('click',function(){
+  var right=0,h='';
+  RIFS.forEach(function(r,i){
+    var ok=placed[i]===r.b; if(ok) right++;
+    var chip=$('[data-i="'+i+'"]'); if(chip&&placed[i]) chip.classList.add(ok?'ok':'no');
+    h+='<li>'+(ok?'✅':'❌')+' <b>'+r.t+'</b>: '+r.x+'</li>';
+  });
+  $('#rifSortFb').innerHTML='<b>'+right+' / '+RIFS.length+' correct.</b><ul class="clean small" style="margin-top:8px;display:grid;gap:4px">'+h+'</ul>';
+  $('#rifSortFb').classList.add('show');
+});
+$('#rifResetBtn').addEventListener('click',function(){placed={};picked=null;$('#rifSortFb').classList.remove('show');rifRender();});
+rifRender();
+
+var GATE_TXT={debride:'debridement',bcx:'cleared blood cultures',wound:'a dry wound',partner:'a companion drug',ddi:'an interaction review'};
+function gate(){
+  var missing=$$('#gate input').filter(function(i){return !i.checked;}).map(function(i){return GATE_TXT[i.dataset.g];});
+  var L=$('#lamp');
+  L.className='lamp '+(missing.length===0?'green':missing.length<=2?'amber':'red');
+  $('#lampText').innerHTML=missing.length===0?'<b style="color:var(--green)">Green light.</b> Start rifampin 300–450 mg PO BID <i>with</i> its companion, and continue through the end of combination therapy.':'<b>Not yet.</b> Still waiting on: '+missing.join(', ')+'.';
+}
+$$('#gate input').forEach(function(i){i.addEventListener('change',gate);}); gate();
+
+var MEDS=[
+  {n:'Apixaban / rivaroxaban',s:'major',x:'Rifampin markedly lowers DOAC levels, with real stroke and VTE risk. Combined use is generally avoided. Discuss alternative anticoagulation, or a regimen without rifampin, with pharmacy and the primary team.'},
+  {n:'Warfarin',s:'major',x:'Expect a large drop in INR and much higher dose requirements. If combined, monitor the INR closely, and again when rifampin stops, because the INR climbs as induction wears off over about 2 weeks.'},
+  {n:'Tacrolimus / cyclosporine',s:'major',x:'Levels can plummet, risking rejection. Usually avoided, or managed only with the transplant team and intensive drug-level monitoring.'},
+  {n:'Methadone / oxycodone',s:'major',x:'Reduced opioid exposure can precipitate withdrawal or loss of pain control. This matters in a post-op orthopedic patient. Coordinate with the pain or addiction team.'},
+  {n:'Hormonal contraception',s:'major',x:'Contraceptive failure. Counsel on non-hormonal or backup contraception during therapy and for weeks afterward.'},
+  {n:'HIV antiretrovirals',s:'major',x:'Many protease inhibitors, NNRTIs, and integrase inhibitors are contraindicated or need dose changes. Check every agent with an HIV pharmacist. Rifabutin is sometimes substituted.'},
+  {n:'Voriconazole / azoles',s:'major',x:'Azole levels can become subtherapeutic. Rifampin with voriconazole is contraindicated.'},
+  {n:'Statins, CCBs, steroids',s:'mod',x:'Reduced exposure to many CYP3A4 substrates, such as atorvastatin, amlodipine, nifedipine, and prednisone. Watch blood pressure, lipids, and adrenal or disease control.'}
+];
+MEDS.forEach(function(m){
+  var b=document.createElement('button'); b.type='button'; b.className='chip med'; b.textContent=m.n;
+  b.addEventListener('click',function(){
+    $$('#meds .med').forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel');
+    $('#ddi').innerHTML='<span class="sev '+m.s+'">'+(m.s==='major'?'MAJOR':'MODERATE')+'</span><h3 style="font-size:20px">Rifampin + '+m.n+'</h3><p class="small">'+m.x+'</p>';
+  });
+  $('#meds').appendChild(b);
+});
+var COMPS=[
+  ['Levofloxacin',5,'Among the best-supported combinations. Check FQ susceptibility separately.'],
+  ['Ciprofloxacin',4,'Also guideline-preferred if susceptible.'],
+  ['TMP-SMX',3,'Reasonable alternative.'],
+  ['Cephalexin',2,'Reasonable MSSA alternative; less robust evidence.'],
+  ['Dicloxacillin',2,'Another MSSA option.'],
+  ['Doxycycline',2,'Alternative; less robust evidence.']
+];
+$('#companions').innerHTML=COMPS.map(function(c){return '<div class="comp"><b>'+c[0]+'</b><span class="small muted">'+c[2]+'</span><span class="stars" aria-label="evidence '+c[1]+' of 5">'+'●'.repeat(c[1])+'<span style="opacity:.25">'+'●'.repeat(5-c[1])+'</span></span></div>';}).join('');
+
+/* ---------- 09 evidence ---------- */
+var wfGen=0;
+function waffle(el,numEl,n,val,gen){
+  el.innerHTML=''; for(var i=0;i<100;i++){var c=document.createElement('i'); c.setAttribute('data-tip',i<n?'Persistent infection':'No persistent infection'); el.appendChild(c);}
+  var cells=$$('i',el), k=0;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function step(){ if(gen!==wfGen) return; if(k<n){cells[k].classList.add('fail'); numEl.textContent=(val*(k+1)/n).toFixed(1)+'%'; k++; if(reduce) step(); else setTimeout(step,70);} else numEl.textContent=val.toFixed(1)+'%'; })();
+}
+function playWaffles(){var g=++wfGen;waffle($('#wf6'),$('#wf6n'),18,18.1,g);waffle($('#wf12'),$('#wf12n'),9,9.4,g);}
+$('#wfPlay').addEventListener('click',playWaffles);
+var played=false;
+if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!played){played=true;playWaffles();o.disconnect();}});},{threshold:.4}).observe($('#ev-datipo')); } else playWaffles();
+
+var META=[['S. aureus',69,54],['Coagulase-negative staph',83,73]];
+$('#metaBars').innerHTML=META.map(function(m){return '<div class="bar-row"><div class="lab">'+m[0]+'</div><div class="bar-pair"><div class="hbar hip" data-w="'+m[1]+'" data-tip="<b>'+m[0]+' · hip</b><br>Pooled DAIR success '+m[1]+'%"><span>'+m[1]+'% hip</span></div><div class="hbar knee" data-w="'+m[2]+'" data-tip="<b>'+m[0]+' · knee</b><br>Pooled DAIR success '+m[2]+'%"><span>'+m[2]+'% knee</span></div></div></div>';}).join('')+
+  '<div class="bar-row"><div></div><div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div></div>';
+$('#informBars').innerHTML=[['One-stage',8,'c1'],['Two-stage',27,'c2']].map(function(m){return '<div class="bar-row"><div class="lab">'+m[0]+'</div><div class="bar-pair"><div class="hbar '+m[2]+'" data-w="'+m[1]+'" data-tip="<b>'+m[0]+'</b><br>Intraoperative complications '+m[1]+'%"><span>'+m[1]+'%</span></div></div></div>';}).join('')+
+  '<div class="bar-row"><div></div><div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div></div>';
+function growBars(scope){ $$('.hbar',scope).forEach(function(b){ b.style.width='0'; requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.width=(+b.dataset.w*0.85)+'%';});}); }); }
+$$('[data-joint]').forEach(function(b){b.addEventListener('click',function(){var j=b.dataset.joint;$$('#metaBars .hbar').forEach(function(h){h.classList.toggle('dim',j!=='all'&&!h.classList.contains(j));});$$('[data-joint]').forEach(function(x){x.classList.toggle('on',x===b);});});});
+$$('#evTabs .tab').forEach(function(t){t.addEventListener('click',function(){
+  $$('#evTabs .tab').forEach(function(x){x.setAttribute('aria-selected',x===t);});
+  $$('.ev').forEach(function(e){e.hidden=e.id!=='ev-'+t.dataset.e;});
+  if(t.dataset.e==='datipo') playWaffles(); else growBars($('#ev-'+t.dataset.e));
+});});
+
+/* ---------- 10 bacteremia orders ---------- */
+var ORDERS=[
+  {t:'Repeat blood cultures at 48 h, then every 24–48 h until clear',g:1,w:'Yes. Document clearance; persistent bacteremia changes everything.'},
+  {t:'Cefazolin 2 g IV q8h',g:1,w:'Yes. A β-lactam is the backbone for MSSA (nafcillin or oxacillin are alternatives).'},
+  {t:'Transthoracic echocardiogram (TTE)',g:1,w:'Yes. Obtain a TTE in <i>S. aureus</i> bacteremia.'},
+  {t:'TEE if persistent bacteremia, a cardiac device, valve disease, emboli, or multiple foci',g:1,w:'Yes. These features raise the endocarditis risk. A TEE changes duration and route.'},
+  {t:'Urgent orthopedic consult for possible DAIR',g:1,w:'Yes. 2 days of symptoms: the DAIR window is open, so move fast.'},
+  {t:'Examine the spine and other joints; image if there is back pain or new focal findings',g:1,w:'Yes. Look for vertebral osteomyelitis, epidural abscess, and other septic joints as clinically indicated.'},
+  {t:'Infectious diseases consult',g:1,w:'Yes. ID consultation improves outcomes in <i>S. aureus</i> bacteremia.'},
+  {t:'Start rifampin now to get ahead of the biofilm',g:0,w:'No. Wait for debridement and cleared cultures. Rifampin against a high bacterial burden selects resistance.'},
+  {t:'Vancomycin instead of cefazolin, “broader is safer”',g:0,w:'No. For MSSA, a β-lactam beats vancomycin.'},
+  {t:'Plan oral step-down on day 3 if afebrile',g:0,w:'No. With bacteremia and a deep focus, don\'t use an uncomplicated-bacteremia or early-oral pathway.'},
+  {t:'Swab the hip incision for culture',g:0,w:'No. Superficial swabs mislead. Ortho will send deep tissue specimens.'},
+  {t:'Treat 14 days as uncomplicated SAB',g:0,w:'No. A confirmed PJI is a deep-seated focus, so this is complicated SAB by definition.'}
+];
+var ordState={};
+(function(){var r=rng(3),a=ORDERS.map(function(o,i){return i;});for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+a.forEach(function(i){var o=ORDERS[i];var b=document.createElement('button');b.type='button';b.className='order';b.setAttribute('aria-pressed','false');b.dataset.i=i;
+  b.innerHTML='<span class="box" aria-hidden="true"></span><span>'+o.t+'<span class="why">'+o.w+'</span></span>';
+  b.addEventListener('click',function(){if($('#orders').classList.contains('graded'))return;ordState[i]=!ordState[i];b.setAttribute('aria-pressed',!!ordState[i]);});
+  $('#orders').appendChild(b);});})();
+$('#ordersSubmit').addEventListener('click',function(){
+  var good=0,bad=0,miss=0;
+  $$('#orders .order').forEach(function(b){var o=ORDERS[+b.dataset.i],on=!!ordState[b.dataset.i];
+    if(o.g&&on){good++;b.classList.add('g-ok');} else if(!o.g&&on){bad++;b.classList.add('g-bad');} else if(o.g&&!on){miss++;b.classList.add('g-miss');}});
+  $('#orders').classList.add('graded');
+  var total=ORDERS.filter(function(o){return o.g;}).length;
+  $('#ordersFb').innerHTML='<b>'+good+' of '+total+' essential orders placed</b>'+(bad?' · <span style="color:var(--red)">'+bad+' harmful or unnecessary</span>':'')+(miss?' · <span style="color:var(--amber)">'+miss+' missed (dashed)</span>':'')+'.<br><span class="small">Green: correct. Red: shouldn\'t be ordered. Dashed amber: missed. Explanations appear under each order.</span>';
+  $('#ordersFb').classList.add('show');
+});
+$('#ordersReset').addEventListener('click',function(){ordState={};$('#orders').classList.remove('graded');$$('#orders .order').forEach(function(b){b.className='order';b.setAttribute('aria-pressed','false');});$('#ordersFb').classList.remove('show');});
+
+/* ---------- 11 after surgery ---------- */
+var REIMPL={
+  neg:'<b>Generally no new therapeutic course.</b> With negative reimplantation cultures and favorable clinical findings, another full course is generally unnecessary. Some centers give a short or extended oral prophylactic course. The optimal duration is unsettled, and any benefit is weighed against antimicrobial resistance.',
+  mssa:'<b>Concerning: treat.</b> Repeat growth of MSSA suggests persistent infection and generally warrants further directed treatment, effectively a new prosthesis with possible retained infection. Think DAIR-like logic: a long course, often with rifampin.',
+  one:'<b>Interpret in context.</b> Assess the organism, how many specimens grew it, and the likelihood of persistent infection. A single coagulase-negative staph in 1 of 5 specimens is often a contaminant, but discuss it with the team before dismissing it.'
+};
+$$('#reimpl .opt').forEach(function(b){b.addEventListener('click',function(){$$('#reimpl .opt').forEach(function(x){x.classList.toggle('right',x===b);});$('#reimplFb').innerHTML=REIMPL[b.dataset.r];$('#reimplFb').classList.add('show');});});
+function supRisk(){
+  var n=$$('#supRisk input').filter(function(i){return i.checked;}).length, L=$('#supLamp');
+  L.className='lamp '+(n===0?'green':n<=1?'amber':'red');
+  $('#supText').innerHTML=n===0?'<b style="color:var(--green)">Suppression not routinely needed.</b> Finish the curative course and follow clinically.':n===1?'<b style="color:var(--amber)">Discuss suppression.</b> One risk factor: a shared decision.':'<b style="color:var(--red)">More strongly consider suppression</b> after the curative course. Evidence remains limited, so weigh it against side effects and resistance.';
+}
+$$('#supRisk input').forEach(function(i){i.addEventListener('change',supRisk);}); supRisk();
+var SUPD=[
+  ['Cephalexin','500 mg PO TID–QID',1,'Preferred for susceptible MSSA. Inexpensive and well tolerated; frequent dosing is the downside.'],
+  ['Cefadroxil','500 mg PO BID',1,'Preferred for susceptible MSSA. BID dosing helps long-term adherence. Adjust for renal function.'],
+  ['Dicloxacillin','500 mg PO TID–QID',0,'An option. Frequent dosing and GI intolerance limit long-term use.'],
+  ['Doxycycline','100 mg PO BID',0,'An alternative. Watch photosensitivity and esophagitis.'],
+  ['TMP-SMX','1 DS tab PO BID',0,'An alternative. Watch potassium, creatinine, and cytopenias with long-term use.']
+];
+$('#supDrugs').innerHTML=SUPD.map(function(d,i){return '<button type="button" class="drug'+(d[2]?' pref':'')+'" data-i="'+i+'" style="text-align:left;cursor:pointer"><b>'+d[0]+'</b><span class="dose">'+d[1]+'</span>'+(d[2]?'<div class="tag good" style="margin-top:6px">preferred</div>':'')+'</button>';}).join('');
+$$('#supDrugs .drug').forEach(function(b){b.addEventListener('click',function(){var d=SUPD[+b.dataset.i];$('#supDetail').innerHTML='<b>'+d[0]+' '+d[1]+'</b>: '+d[3];});});
+
+/* ---------- 12 case clinic ---------- */
+var CASES=[
+  {v:'THA placed <b>2 weeks ago</b>. <b>3 days</b> of pain and wound drainage. Components stable.',a:'dair',x:'Early postoperative PJI inside the DAIR window. Plan an <b>urgent DAIR with head and liner exchange</b>, then cefazolin followed by rifampin-based combination therapy for <b>12 weeks total</b>.'},
+  {v:'THA <b>8 years ago</b>, previously asymptomatic. <b>MSSA bacteremia</b> and <b>2 days</b> of hip pain.',a:'dair',x:'Acute hematogenous PJI: an old hip with a new infection. <b>Consider urgent DAIR</b>, a full bacteremia evaluation, and targeted antibiotics, <b>adding rifampin once cultures clear</b>. (This is our 2 a.m. patient.)'},
+  {v:'THA 8 years ago. <b>3 months</b> of progressive hip pain. MSSA on aspirate. <b>Good bone and soft tissue.</b>',a:'one',x:'A chronic infection with favorable anatomy and a known, susceptible organism. <b>Consider one-stage exchange</b> if technically appropriate (see INFORM).'},
+  {v:'Chronic pain, a <b>draining sinus tract</b>, a <b>loose femoral stem</b>, and substantial tissue compromise.',a:'two',x:'Every unfavorable feature at once. <b>Favor two-stage exchange</b> if the hip is reconstructable, with ~6 weeks of cefazolin while the spacer is in.'},
+  {v:'A <b>frail</b> patient with chronic MSSA infection who <b>cannot tolerate revision</b>.',a:'sup',x:'Initial directed treatment as clinically indicated, then <b>indefinite oral suppression</b> with cefadroxil or cephalexin. The goal is control.'},
+  {v:'<b>Repeated failed revisions</b> with extensive bone destruction.',a:'res',x:'Reconstruction is unlikely to succeed. <b>Consider permanent resection arthroplasty</b> (Girdlestone), then 4–6 weeks of directed therapy.'}
+];
+var CN={dair:'DAIR',one:'One-stage',two:'Two-stage',res:'Resection',sup:'Suppression'};
+var ci=0, cres=[];
+function clinic(){
+  var sb=$('#clinicScore'); sb.innerHTML=CASES.map(function(c,i){return '<i class="'+(cres[i]===true?'ok':cres[i]===false?'no':'')+'"></i>';}).join('');
+  if(ci>=CASES.length){
+    var r=cres.filter(Boolean).length;
+    $('#clinicCard').innerHTML='<div class="case-no">'+r+'/6</div><div><h3>'+(r===6?'Attending-level. 🦴':r>=4?'Solid. Review the ones you missed.':'Revisit stations 3, 5 and 6, then try again.')+'</h3><p class="muted">The pattern: <b>infection age + fixation + soft tissue + host</b> pick the operation, and the operation picks the antibiotics.</p><p style="margin-top:12px"><button class="btn primary" type="button" id="clinicAgain">Run the clinic again</button></p></div>';
+    $('#clinicAgain').addEventListener('click',function(){ci=0;cres=[];clinic();});
+    return;
+  }
+  var C=CASES[ci];
+  $('#clinicCard').innerHTML='<div class="case-no">'+(ci+1)+'</div><div><p class="case-vig">'+C.v+'</p><div class="choice-row">'+Object.keys(CN).map(function(k){return '<button class="btn" type="button" data-k="'+k+'">'+CN[k]+'</button>';}).join('')+'</div><div class="feedback" id="clinicFb"></div></div>';
+  $$('#clinicCard [data-k]').forEach(function(b){b.addEventListener('click',function(){
+    if(cres[ci]!==undefined) return;
+    var ok=b.dataset.k===C.a; cres[ci]=ok;
+    $$('#clinicCard [data-k]').forEach(function(x){x.disabled=true; if(x.dataset.k===C.a){x.style.borderColor='var(--green)';x.style.color='var(--green)';} else if(x===b){x.style.borderColor='var(--red)';x.style.color='var(--red)';}});
+    $('#clinicFb').innerHTML=(ok?'✅ ':'❌ Best answer: <b>'+CN[C.a]+'</b>. ')+C.x+'<p style="margin-top:10px"><button class="btn primary sm" type="button" id="clinicNext">Next case →</button></p>';
+    $('#clinicFb').classList.add('show');
+    $('#clinicNext').addEventListener('click',function(){ci++;clinic();});
+    sb.children[ci].className=ok?'ok':'no';
+  });});
+}
+clinic();
+
+/* ---------- 13 consult builder ---------- */
+var QS=[
+  {k:'imp',q:'When was the hip replaced?',o:[['early','≤ 30 days ago'],['mid','1–12 months ago'],['late','> 1 year ago']]},
+  {k:'sym',q:'How long have infectious symptoms been present? Was the hip working normally before?',o:[['lt7','< 7 days, hip was fine'],['1to3','1–3 weeks, hip was fine'],['gt3','> 3 weeks'],['never','Never right since surgery']]},
+  {k:'sinus',q:'Is there a draining sinus tract or persistent wound drainage?',o:[['no','No'],['drain','Wound drainage (early post-op)'],['sinus','Sinus tract']]},
+  {k:'fix',q:'Are the femoral stem and acetabular components well fixed?',o:[['fixed','Well fixed'],['loose','Loose'],['unk','Unknown yet']]},
+  {k:'bcx',q:'Are blood cultures positive for MSSA, and have they cleared?',o:[['neg','Negative'],['cleared','Positive, now cleared'],['persist','Positive, persistent']]},
+  {k:'or',q:'What has orthopedics done or proposed?',o:[['dair','Washout + head/liner exchange'],['wash','Washout only, no modular exchange'],['one','One-stage exchange'],['two','Two-stage (explant + spacer)'],['res','Resection'],['none','No surgery (not a candidate / declines)']]}
+];
+var ans={};
+$('#qgrid').innerHTML=QS.map(function(Q,i){return '<div class="q"><span class="qn">Q'+(i+1)+'</span><h4>'+Q.q+'</h4><div class="pills" data-k="'+Q.k+'">'+Q.o.map(function(o){return '<button type="button" class="pill" aria-pressed="false" data-v="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div></div>';}).join('');
+$$('#qgrid .pills').forEach(function(p){$$('.pill',p).forEach(function(b){b.addEventListener('click',function(){ans[p.dataset.k]=b.dataset.v;$$('.pill',p).forEach(function(x){x.setAttribute('aria-pressed',x===b);});buildNote();});});});
+function setAns(o){ans=o;$$('#qgrid .pills').forEach(function(p){$$('.pill',p).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===ans[p.dataset.k]);});});buildNote();}
+$('#loadCase').addEventListener('click',function(){setAns({imp:'late',sym:'lt7',sinus:'no',fix:'fixed',bcx:'cleared',or:'dair'});});
+function buildNote(){
+  var need=QS.filter(function(Q){return !ans[Q.k];});
+  var out=[];
+  function H(t){out.push('<span class="h">'+t+'</span>');}
+  function L(t,c){out.push(c?'<span class="'+c+'">'+t+'</span>':t);}
+  if(need.length===QS.length){$('#note').innerHTML='<span class="muted">Answer the six questions (or load the 2 a.m. case) to generate an assessment &amp; plan.</span>';return;}
+  var chronic=ans.sym==='gt3'||ans.sym==='never'||ans.sinus==='sinus';
+  var cls=!ans.imp||!ans.sym?'PJI, timing not yet defined':chronic?'chronic PJI':ans.imp==='early'?'early postoperative PJI':'acute hematogenous (late acute) PJI';
+  var bact=ans.bcx==='cleared'||ans.bcx==='persist';
+  H('ASSESSMENT');
+  L('MSSA prosthetic joint infection of the right THA, consistent with '+cls+(bact?', with concurrent MSSA bacteremia'+(ans.bcx==='persist'?' (PERSISTENT)':' (cleared)'):'')+'.');
+  var red=[];
+  if(chronic) red.push(ans.sinus==='sinus'?'sinus tract':'symptoms > 3 weeks / chronic course');
+  if(ans.fix==='loose') red.push('loose components');
+  if(ans.bcx==='persist') red.push('persistent bacteremia');
+  if(red.length) L('Features unfavorable for implant retention: '+red.join(', ')+'.','w');
+  L('');
+  H('SURGICAL PLAN');
+  var or=ans.or;
+  if(!or) L('Pending orthopedic recommendation. This decision sets the antibiotic plan.','w');
+  else if(or==='dair'||or==='wash'){
+    L(or==='dair'?'DAIR with femoral head and polyethylene liner exchange, multiple deep cultures.':'Irrigation and debridement WITHOUT modular component exchange.');
+    if(or==='wash') L('↳ Without modular exchange, biofilm burden and inaccessible spaces remain, so the failure risk is higher. Ask whether head and liner exchange is possible.','w');
+    if(ans.fix==='loose') L('↳ MISMATCH: retention is not appropriate with loose components. Recommend discussing exchange.','r');
+    else if(chronic) L('↳ Chronic features make retention unlikely to cure. Recommend discussing one- or two-stage exchange.','r');
+    if(ans.fix==='unk') L('↳ Fixation to be confirmed intraoperatively.','w');
+  }
+  else if(or==='one') L('One-stage exchange: complete removal, debridement, and new prosthesis in the same operation.');
+  else if(or==='two') L('Two-stage exchange: explant, antibiotic spacer, delayed reimplantation once infection appears controlled.');
+  else if(or==='res') L('Permanent resection arthroplasty (Girdlestone).');
+  else if(or==='none') L('No curative surgery: the infected prosthesis will be retained. Goal is control, not cure.');
+  L('');
+  H('ANTIBIOTICS');
+  if(or==='dair'||or==='wash'||or==='one'){
+    L('• Cefazolin 2 g IV q8h (adjust for renal function); nafcillin or oxacillin are alternatives.');
+    L(bact?'• IV duration driven by the bacteremia evaluation. Do not use an early-oral pathway.':'• IV phase: 2–6 weeks (IDSA), or ~1 week then oral in suitable patients (EBJIS 2025).');
+    L('• Add rifampin 300–450 mg PO BID once debridement is done, '+(bact?'blood cultures have cleared, ':'')+'the wound is dry, drains are out, a companion is established, and interactions are reviewed.');
+    L('• Oral continuation: levofloxacin 750 mg PO daily (if FQ-susceptible) + rifampin.');
+    L(or==='one'?'• Total: traditionally 3 months for staph. 6 weeks may suffice in selected patients after a complete one-stage exchange.':'• Total: ~12 weeks for a hip (DATIPO: 6 weeks was not noninferior, driven largely by DAIR).');
+    L('• If rifampin is not possible: still favor ~12 weeks of total active therapy after DAIR, and consider suppression afterward.');
+  } else if(or==='two'){
+    L('• Cefazolin 2 g IV q8h × ~6 weeks after explant (highly bioavailable oral therapy may be appropriate in selected patients).');
+    L('• Rifampin generally unnecessary after complete explant.');
+    L('• Reimplantation timing based on wound, exam, and inflammatory marker trends. No test confirms eradication.');
+    L('• After reimplant: if cultures are negative, no new full course is needed; if MSSA grows again, give further directed treatment.');
+  } else if(or==='res'){
+    L('• Pathogen-directed therapy (cefazolin) for 4–6 weeks after adequate resection.');
+    L('• Rifampin and chronic suppression generally unnecessary with adequate source control.');
+  } else if(or==='none'){
+    L('• Initial directed treatment as clinically indicated'+(bact?' (full IV treatment for the bacteremia first)':'')+'.');
+    L('• Then indefinite oral suppression: cefadroxil 500 mg PO BID or cephalexin 500 mg PO TID–QID (adjust for renal function).');
+    L('• Avoid rifampin for indefinite suppression; never use rifampin monotherapy.');
+  } else L('• To be defined once the surgical plan is known.','w');
+  if(or==='dair'||or==='wash'){
+    var risk=or==='wash'||ans.sym==='1to3'||ans.fix==='unk';
+    L('');H('SUPPRESSION AFTER THE COURSE');
+    L(risk?'Consider suppression after the curative course given risk factors (e.g., '+(or==='wash'?'no modular exchange':ans.sym==='1to3'?'delayed debridement':'uncertain fixation')+'). Evidence is limited, so make it a shared decision.':'Not routinely needed after a successful DAIR. Reassess if new risk factors emerge.');
+  }
+  if(bact){
+    L('');H('BACTEREMIA');
+    L('• Repeat blood cultures at 48 h and every 24–48 h until clear. TTE; TEE if indicated.');
+    L('• Evaluate for metastatic foci (spine, epidural space, other joints) as clinically indicated.');
+    if(ans.bcx==='persist') L('• PERSISTENT bacteremia: obtain a TEE, hunt for undrained foci, reassess source control, and hold rifampin until clearance.','r');
+  }
+  L('');H('MONITORING');
+  L('• Weekly CBC, renal function, and LFTs during prolonged therapy. Review QT, tendon, and aortic risk before a fluoroquinolone.');
+  if(need.length) {L('');L('Still unanswered: '+need.map(function(Q){return 'Q'+(QS.indexOf(Q)+1);}).join(', ')+'.','w');}
+  $('#note').innerHTML=out.join('\n');
+}
+buildNote();
+$('#copyNote').addEventListener('click',function(){
+  var t=$('#note').innerText, b=this;
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){b.textContent='✓ Copied';setTimeout(function(){b.textContent='⧉ Copy note';},1600);},function(){});
+});
+
+/* ---------- 14 quiz ---------- */
+var QUIZ=[
+  {q:'A 74-year-old with a THA placed 10 years ago develops MSSA bacteremia and 3 days of hip pain. The hip was fine before. Best classification?',o:['Chronic PJI: the hip is too old for DAIR','Acute hematogenous PJI: DAIR can be considered','Early postoperative PJI','Not PJI until a sinus tract appears'],a:1,x:'The prosthesis age and the infection age are different clocks. A short symptom window in a previously well-functioning hip means acute hematogenous PJI.'},
+  {q:'In DATIPO, persistent infection within 2 years with 6 vs 12 weeks of antibiotics was:',o:['9.4% vs 18.1%: 6 weeks was better','Equal in both arms','18.1% vs 9.4%: 6 weeks failed noninferiority','Not reported'],a:2,x:'18.1% with 6 weeks vs 9.4% with 12 weeks. The difference was driven largely by DAIR patients.'},
+  {q:'After DAIR for MSSA with bacteremia, when do you add rifampin?',o:['On admission, before surgery','After debridement, once blood cultures clear, with a dry wound and an established companion','Only if cefazolin fails','Never in staphylococcal PJI'],a:1,x:'Starting rifampin against a high bacterial burden selects resistance. Gate it behind source control and clearance.'},
+  {q:'After complete explant with a spacer (stage 1 of a two-stage) for MSSA, the usual antibiotic plan is:',o:['Cefazolin ~6 weeks; rifampin generally unnecessary','Cefazolin + rifampin for 12 weeks','Lifelong cefadroxil','No antibiotics; the spacer is enough'],a:0,x:'With all infected hardware removed, there is no retained biofilm to target. About 6 weeks of cefazolin is typical.'},
+  {q:'A frail patient with chronic MSSA PJI declines revision. Best long-term plan after initial treatment?',o:['Rifampin monotherapy','Cefadroxil 500 mg BID (or cephalexin) indefinitely','Six more weeks of IV cefazolin, then stop','Levofloxacin + rifampin for life'],a:1,x:'Suppression with an oral β-lactam. Never use rifampin monotherapy, and rifampin combinations are generally avoided for indefinite suppression.'},
+  {q:'Your DAIR patient takes apixaban for atrial fibrillation. What\'s the key issue with rifampin?',o:['None: rifampin raises apixaban levels slightly','Rifampin markedly lowers apixaban levels, so combined use is generally avoided','Apixaban inactivates rifampin','Only matters for warfarin'],a:1,x:'Rifampin is a potent CYP3A4 and P-gp inducer. Interactions frequently determine the regimen. Involve pharmacy.'},
+  {q:'Which statement about INFORM (one- vs two-stage hip revision) is correct?',o:['One-stage cured more infections','It proved equivalent eradication','Similar function at 18 months and fewer intraoperative complications with one-stage; not powered for eradication','Two-stage had fewer complications'],a:2,x:'Function was similar, one-stage patients improved earlier, and intraoperative complications were 8% vs 27%. It was not powered for infection eradication.'}
+];
+var qRight=0,qDone=0;
+$('#quiz').innerHTML=QUIZ.map(function(Q,i){return '<div class="qz" data-i="'+i+'"><div class="qz-q">'+(i+1)+'. '+Q.q+'</div><div class="opts">'+Q.o.map(function(o,j){return '<button class="opt" type="button" data-j="'+j+'">'+o+'</button>';}).join('')+'</div><div class="feedback">'+Q.x+'</div></div>';}).join('');
+$$('#quiz .qz').forEach(function(z){
+  var Q=QUIZ[+z.dataset.i];
+  $$('.opt',z).forEach(function(b){b.addEventListener('click',function(){
+    if(z.dataset.done) return; z.dataset.done='1';
+    var j=+b.dataset.j;
+    $$('.opt',z).forEach(function(o,k){o.disabled=true; if(k===Q.a) o.classList.add('right'); else if(o===b) o.classList.add('wrong'); else o.classList.add('dim');});
+    $('.feedback',z).classList.add('show');
+    qDone++; if(j===Q.a) qRight++;
+    $('#quizScore').textContent='Score: '+qRight+' / '+qDone+(qDone===QUIZ.length?(qRight===QUIZ.length?' · Perfect. You\'re ready to staff the hip. 🦴':qRight>=5?' · Strong sign-out.':' · Scroll back through the stations you missed.'):'');
+  });});
+});
+
+})();
+</script>
+</body>
+</html>
